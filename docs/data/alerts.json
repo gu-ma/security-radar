@@ -1,47 +1,6 @@
 {
-  "alerts": [
-    {
-      "affected": [
-        "Red Hat Quay"
-      ],
-      "aliases": [
-        "CVE-2026-137952"
-      ],
-      "attention_score": 105,
-      "categories": [
-        "containers"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-11-28T07:50:05Z",
-      "id": "CVE-2026-137952",
-      "last_seen": "2026-11-28T07:50:05Z",
-      "matched_topics": [
-        "Quay"
-      ],
-      "modified": "2026-11-27T15:22:31Z",
-      "priority": "review",
-      "published": "2026-11-27T15:22:31Z",
-      "security_topics": [
-        "Denial of service"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "Red Hat Security Data API",
-          "url": "https://access.redhat.com/security/cve/CVE-2026-137952"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "A flaw was found in svglib. A remote attacker could cause a Denial of Service (DoS) by supplying a specially crafted Scalable Vector Graphics (SVG) file containing circular or deeply nested internal image references. Because the renderer processes these references without depth limits or cycle detection, parsing the file leads to excessive resource consumption or an application crash.",
-      "title": "svglib: svglib: Denial of Service via recursive SVG image references",
-      "why_it_matters": "A flaw was found in svglib. A remote attacker could cause a Denial of Service (DoS) by supplying a specially crafted Scalable Vector Graphics (SVG) file containing circular or deeply nested internal image references. Because the renderer processes these references without depth limits or cycle detection, parsing the file leads to excessive resource consumption or an application crash."
-    }
-  ],
-  "generated_at": "2026-11-28T07:50:05Z",
+  "alerts": [],
+  "generated_at": "2026-11-28T20:03:45Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
