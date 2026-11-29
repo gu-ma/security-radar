@@ -8,7 +8,27 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-11-27T18:30:35Z</atom:updated>
+  <atom:updated>2026-11-29T00:30:22Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+nfsd: preflight SEQUENCE...</atom:title>
+    <atom:published>2026-11-19T15:31:22Z</atom:published>
+    <atom:updated>2026-11-29T00:30:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-cvg6-q922-q66p" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: nfsd: preflight SEQUENCE replies before accepting a slot nfsd4_sequence() narrows the reply buffer to the session's cached reply limit before it accepts the slot seqid. A client may negotiate ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and nfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A COMPOUND tag can fill that narrowed buffer until it holds the SEQUENCE opcode but not the status word that follows. nfsd4_encode_operation() returns without running nfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves op-&gt;status at nfs_ok as well, so the COMPOUND is treated as having succeeded. nfsd4_store_cache_entry() declines to cache a lone SEQUENCE that returned an error. That test reads the status the operation reported, so it passes here. The copy starts at offset zero and takes the wh
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cvg6-q922-q66p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-137964#findings</atom:id>
     <atom:title>ToolJet before 3.21.96-LTS contains a command injection vulnerability in its GitHub Actions...</atom:title>
@@ -55,7 +75,7 @@ Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-137952" type="text/html" />
     <atom:summary type="text">Severity: HIGH / CVSS 7.5
 
-Summary: A flaw was found in svglib. A remote attacker could cause a Denial of Service (DoS) by supplying a specially crafted Scalable Vector Graphics (SVG) file containing circular or deeply nested internal image references. Because the renderer processes these references without depth limits or cycle detection, parsing the file leads to excessive resource consumption or an application crash.
+Summary: svglib before 2.5.0 contains a denial of service vulnerability in SvgRenderer.renderNode() that recursively renders internal &lt;image&gt; href fragment references without expansion limits or cycle detection. Attackers can supply crafted SVGs to svg2rlg() with nested groups referencing each other twice or self-referencing images to cause exponential resource consumption or RecursionError crashes.
 
 Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
 
@@ -105,26 +125,6 @@ Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Servers &amp; infrastructure" />
     <atom:category term="Remote code execution" />
     <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-nfsd: preflight SEQUENCE...</atom:title>
-    <atom:published>2026-11-19T15:31:22Z</atom:published>
-    <atom:updated>2026-11-27T12:30:56Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-cvg6-q922-q66p" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: nfsd: preflight SEQUENCE replies before accepting a slot nfsd4_sequence() narrows the reply buffer to the session's cached reply limit before it accepts the slot seqid. A client may negotiate ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and nfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A COMPOUND tag can fill that narrowed buffer until it holds the SEQUENCE opcode but not the status word that follows. nfsd4_encode_operation() returns without running nfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves op-&gt;status at nfs_ok as well, so the COMPOUND is treated as having succeeded. nfsd4_store_cache_entry() declines to cache a lone SEQUENCE that returned an error. That test reads the status the operation reported, so it passes here. The copy starts at offset zero and takes the wh
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cvg6-q922-q66p
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
   </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-34002#findings</atom:id>
