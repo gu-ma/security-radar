@@ -202,7 +202,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2026-136716",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T21:31:57Z",
     "priority": "information",
@@ -245,7 +245,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-24T22:27:08Z",
     "id": "CVE-2026-132165",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T15:31:33Z",
     "priority": "information",
@@ -294,7 +294,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-19T20:38:33Z",
     "id": "CVE-2026-133303",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:33:54.470",
     "priority": "information",
@@ -341,7 +341,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-19T20:38:33Z",
     "id": "CVE-2026-133323",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:33:49.180",
     "priority": "information",
@@ -1098,7 +1098,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T07:50:05Z",
     "id": "CVE-2026-137952",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "Quay"
     ],
@@ -1629,7 +1629,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T07:50:05Z",
     "id": "CVE-2026-120705",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T00:00:00Z",
     "priority": "information",
@@ -1668,7 +1668,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T07:50:05Z",
     "id": "CVE-2026-129243",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T00:00:00Z",
     "priority": "information",
@@ -2418,7 +2418,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-22T19:41:14Z",
     "id": "CVE-2026-99362",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "Linux"
     ],
@@ -2455,7 +2455,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2026-137964",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "GitHub Actions"
     ],
@@ -2500,7 +2500,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2026-4810",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "Python"
     ],
@@ -2600,7 +2600,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-13T10:25:09Z",
     "id": "CVE-2026-111497",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "Linux",
       "Microsoft",
@@ -8641,7 +8641,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-104850",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "npm"
     ],
@@ -8682,7 +8682,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2024-45801",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [
       "npm"
     ],
@@ -12084,6 +12084,317 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-138392"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.4,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138392",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T07:16:46.797",
+    "priority": "information",
+    "published": "2026-11-30T07:16:46.450",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138392"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely.",
+    "title": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation re",
+    "why_it_matters": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138391",
+      "GHSA-5mh7-fpf4-wchv"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138391",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T06:33:12Z",
+    "priority": "information",
+    "published": "2026-11-30T06:17:25.487",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-5mh7-fpf4-wchv"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+    "title": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the...",
+    "why_it_matters": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138366",
+      "GHSA-gwcr-8v9x-v65m"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138366",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T06:33:07Z",
+    "priority": "information",
+    "published": "2026-11-30T04:17:16.037",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-gwcr-8v9x-v65m"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138366"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function GetDeviceSettings_put of the component httpd. Executing a manipulation of the argument Target can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized.",
+    "title": "A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function...",
+    "why_it_matters": "A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function GetDeviceSettings_put of the component httpd. Executing a manipulation of the argument Target can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138365",
+      "GHSA-v95p-785q-27qr"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138365",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T06:33:07Z",
+    "priority": "information",
+    "published": "2026-11-30T04:17:15.837",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-v95p-785q-27qr"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138365"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid of the file /bin/httpd. Performing a manipulation results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used.",
+    "title": "A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid...",
+    "why_it_matters": "A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid of the file /bin/httpd. Performing a manipulation results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138355",
+      "GHSA-crpm-cwq3-q3q2"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138355",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T03:30:27Z",
+    "priority": "information",
+    "published": "2026-11-30T01:17:04.677",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-crpm-cwq3-q3q2"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138355"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
+    "title": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function...",
+    "why_it_matters": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138362",
+      "GHSA-6cj4-94c8-6mfh"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138362",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T03:30:22Z",
+    "priority": "information",
+    "published": "2026-11-30T03:17:28.790",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-6cj4-94c8-6mfh"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138362"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
+    "title": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function...",
+    "why_it_matters": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138361",
+      "GHSA-gr5v-vccm-hrxm"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138361",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T03:30:22Z",
+    "priority": "information",
+    "published": "2026-11-30T03:17:28.590",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-gr5v-vccm-hrxm"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138361"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.",
+    "title": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the...",
+    "why_it_matters": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138445",
+      "GHSA-ccj2-m35r-34fc"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.9,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138445",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T00:30:37Z",
+    "priority": "information",
+    "published": "2026-11-29T23:17:01.870",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-ccj2-m35r-34fc"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquoted into Postgres WHERE clauses, to read or modify data beyond the requested website.",
+    "title": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or...",
+    "why_it_matters": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquoted into Postgres WHERE clauses, to read or modify data beyond the requested website."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-138290",
       "GHSA-5pxv-mpf4-28vc"
     ],
@@ -12098,7 +12409,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138290",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T18:31:37Z",
     "priority": "information",
@@ -12139,7 +12450,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138286",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T18:31:37Z",
     "priority": "information",
@@ -12178,7 +12489,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138288",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T18:31:37Z",
     "priority": "information",
@@ -12219,7 +12530,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138287",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T18:31:36Z",
     "priority": "information",
@@ -12260,7 +12571,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2017-20292",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T18:31:31Z",
     "priority": "information",
@@ -12299,7 +12610,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138280",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12338,7 +12649,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138274",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12377,7 +12688,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138278",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12416,7 +12727,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138378",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12451,7 +12762,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138225",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12492,7 +12803,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138279",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12533,7 +12844,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138226",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12574,7 +12885,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138227",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12615,7 +12926,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138223",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T15:30:27Z",
     "priority": "information",
@@ -12654,7 +12965,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138165",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T06:30:23Z",
     "priority": "information",
@@ -12695,7 +13006,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138091",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T00:30:30Z",
     "priority": "information",
@@ -12734,7 +13045,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138090",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T00:30:30Z",
     "priority": "information",
@@ -12775,7 +13086,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138082",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-28T21:30:30Z",
     "priority": "information",
@@ -12853,7 +13164,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T20:03:45Z",
     "id": "CVE-2026-138005",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-28T12:31:12Z",
     "priority": "information",
@@ -12929,7 +13240,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T07:50:05Z",
     "id": "CVE-2026-138004",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-28T00:30:20Z",
     "priority": "information",
@@ -12970,7 +13281,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-28T07:50:05Z",
     "id": "CVE-2026-138003",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-28T00:30:19Z",
     "priority": "information",
@@ -13082,7 +13393,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2025-30012",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T18:46:27.073",
     "priority": "information",
@@ -13118,7 +13429,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2023-53771",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T17:17:34.453",
     "priority": "information",
@@ -13480,7 +13791,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2022-40189",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:18.673",
     "priority": "information",
@@ -13519,7 +13830,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2022-38649",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:18.260",
     "priority": "information",
@@ -13557,7 +13868,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2022-38054",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:17.800",
     "priority": "information",
@@ -13593,7 +13904,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2021-38540",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:16.947",
     "priority": "information",
@@ -13633,7 +13944,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2020-13927",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:14.960",
     "priority": "information",
@@ -13669,7 +13980,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2020-11982",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:14.703",
     "priority": "information",
@@ -13707,7 +14018,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2020-11981",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:14.567",
     "priority": "information",
@@ -13743,7 +14054,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2017-17836",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T13:17:13.150",
     "priority": "information",
@@ -45323,6 +45634,188 @@
     "why_it_matters": "Traefik is an HTTP reverse proxy and load balancer. Prior to 2.11.46, 3.6.17, and 3.7.1, Traefik's Kubernetes Gateway API provider allows a tenant with HTTPRoute creation permissions to expose the REST provider handler, bypassing the providers.rest.insecure=false setting. The Gateway provider accepts any TraefikService backend reference whose name ends with @internal, making it possible to route traffic to rest@internal in addition to the intended api@internal. In shared Gateway deployments where the REST provider is enabled, this allows a low-privileged actor to gain live dynamic configuration write access to Traefik, enabling unauthorized reconfiguration of routers and services. This vulnerability is fixed in 2.11.46, 3.6.17, and 3.7.1."
   },
   {
+    "affected": [
+      "yard"
+    ],
+    "aliases": [
+      "CVE-2019-1020001",
+      "GHSA-xfhh-rx56-rxcr"
+    ],
+    "attention_score": 25,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 7.5,
+    "cvss_version": "3.0",
+    "ecosystems": [
+      "rubygems"
+    ],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2019-1020001",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T07:04:17Z",
+    "priority": "information",
+    "published": "2019-07-02T15:28:38Z",
+    "security_topics": [],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-xfhh-rx56-rxcr"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "## Possible arbitrary path traversal and file access via `yard server` ### Impact A path traversal vulnerability was discovered in YARD <= 0.9.19 when using `yard server` to serve documentation. This bug would allow unsanitized HTTP requests to access arbitrary files on the machine of a yard server host under certain conditions. Thanks to CuongMX from Viettel Cyber Security for discovering this vulnerability. ### Patches Please upgrade to YARD v0.9.20 immediately if you are relying on yard server to host documentation in any untrusted environments. ### Workarounds For users who cannot upgrade, it is possible to perform path sanitization of HTTP requests at your webserver level. WEBrick, for example, can perform such sanitization by default (which you can use via `yard server -s webrick`), as can certain rules in your webserver configuration.",
+    "title": "Path Traversal vulnerability that affects yard",
+    "why_it_matters": "## Possible arbitrary path traversal and file access via `yard server` ### Impact A path traversal vulnerability was discovered in YARD <= 0.9.19 when using `yard server` to serve documentation. This bug would allow unsanitized HTTP requests to access arbitrary files on the machine of a yard server host under certain conditions. Thanks to CuongMX from Viettel Cyber Security for discovering this vulnerability. ### Patches Please upgrade to YARD v0.9.20 immediately if you are relying on yard server to host documentation in any untrusted environments. ### Workarounds For users who cannot upgrade, it is possible to perform path sanitization of HTTP requests at your webserver level. WEBrick, for example, can perform such sanitization by default (which you can use via `yard server -s webrick`), as can certain rules in your webserver configuration."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138358"
+    ],
+    "attention_score": 25,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.6,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138358",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T02:17:49.277",
+    "priority": "information",
+    "published": "2026-11-30T02:17:49.133",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138358"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+    "title": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile o",
+    "why_it_matters": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138357"
+    ],
+    "attention_score": 25,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.6,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138357",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T02:17:49.087",
+    "priority": "information",
+    "published": "2026-11-30T02:17:48.933",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138357"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
+    "title": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_s",
+    "why_it_matters": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138356"
+    ],
+    "attention_score": 25,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.5,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138356",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T02:17:48.887",
+    "priority": "information",
+    "published": "2026-11-30T02:17:48.737",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138356"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+    "title": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369",
+    "why_it_matters": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-138354"
+    ],
+    "attention_score": 25,
+    "categories": [
+      "dependencies",
+      "infrastructure"
+    ],
+    "cvss": 8.6,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-30T08:23:59Z",
+    "id": "CVE-2026-138354",
+    "last_seen": "2026-11-30T08:23:59Z",
+    "matched_topics": [],
+    "modified": "2026-11-30T01:17:04.620",
+    "priority": "information",
+    "published": "2026-11-30T01:17:04.463",
+    "security_topics": [],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138354"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used.",
+    "title": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Co",
+    "why_it_matters": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used."
+  },
+  {
     "affected": [],
     "aliases": [
       "CVE-2026-138289"
@@ -45338,7 +45831,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T20:32:03Z",
     "id": "CVE-2026-138289",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T17:17:28.810",
     "priority": "information",
@@ -45374,7 +45867,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138201",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T07:17:59.850",
     "priority": "information",
@@ -45410,7 +45903,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138199",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T06:17:52.513",
     "priority": "information",
@@ -45446,7 +45939,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-29T07:28:02Z",
     "id": "CVE-2026-138102",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-29T02:18:08.417",
     "priority": "information",
@@ -52211,7 +52704,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-27T21:17:23Z",
     "id": "CVE-2023-53774",
-    "last_seen": "2026-11-29T20:32:03Z",
+    "last_seen": "2026-11-30T08:23:59Z",
     "matched_topics": [],
     "modified": "2026-11-27T17:17:34.883",
     "priority": "information",
