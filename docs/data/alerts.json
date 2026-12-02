@@ -2,523 +2,782 @@
   "alerts": [
     {
       "affected": [
-        "isomorphic-git"
+        "Red Hat Quay",
+        "react-router"
       ],
       "aliases": [
-        "CVE-2026-77355",
-        "GHSA-6fxm-h49m-4fg3"
+        "CVE-2026-139996",
+        "GHSA-qhgm-jj2j-75wj"
       ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 8.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-77355",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-11-30T19:23:00Z",
-      "priority": "review",
-      "published": "2026-11-30T19:22:58Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6fxm-h49m-4fg3"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary `isomorphic-git@1.38.6` incompletely implements Git's reserved `.git` pathname validation. Its tree parser rejects literal and normalized `.git` names and selected NTFS 8.3 aliases, but it does not reject a colon after `.git`. On Windows NTFS, the directory name: ```text .git::$INDEX_ALLOCATION ``` aliases the real `.git` directory. A repository containing that tree entry can therefore cause `clone()` or checkout to write attacker-controlled files into trusted repository metadata. In the demonstrated proof, the clone replaces the real `.git/config` and writes a batch file under the real `.git/hooks` directory. A subsequent ordinary native `git status` reads the poisoned `core.fsmonitor` value and executes the marker-only batch file. The guaranteed vulnerability is the gitdir write during isomorphic-git checkout. The command-execution step is a follow-on action by native Git or",
-      "title": "isomorphic-git: NTFS .git::$INDEX_ALLOCATION alias bypass writes into the active gitdir",
-      "why_it_matters": "## Summary `isomorphic-git@1.38.6` incompletely implements Git's reserved `.git` pathname validation. Its tree parser rejects literal and normalized `.git` names and selected NTFS 8.3 aliases, but it does not reject a colon after `.git`. On Windows NTFS, the directory name: ```text .git::$INDEX_ALLOCATION ``` aliases the real `.git` directory. A repository containing that tree entry can therefore cause `clone()` or checkout to write attacker-controlled files into trusted repository metadata. In the demonstrated proof, the clone replaces the real `.git/config` and writes a batch file under the real `.git/hooks` directory. A subsequent ordinary native `git status` reads the poisoned `core.fsmonitor` value and executes the marker-only batch file. The guaranteed vulnerability is the gitdir write during isomorphic-git checkout. The command-execution step is a follow-on action by native Git or"
-    },
-    {
-      "affected": [
-        "mcp-ssh-manager"
-      ],
-      "aliases": [
-        "CVE-2026-77383",
-        "GHSA-4jx9-2fwj-pg4j"
-      ],
-      "attention_score": 55,
+      "attention_score": 105,
       "categories": [
         "dependencies",
-        "infrastructure"
+        "containers"
       ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-77383",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-11-30T19:52:14Z",
-      "priority": "review",
-      "published": "2026-11-30T19:52:11Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-4jx9-2fwj-pg4j"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Impact Every `ssh_db_*` tool argument  -  `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields  -  arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manager.js`. A caller able to invoke a database tool with a crafted value (`$(...)`, backticks, `; cmd`, `| cmd`, `&& cmd`, bare `> file`) achieves **arbitrary command execution on the configured SSH target**, under the account the MCP server uses. The strongest path is **`ssh_db_list`**: it is documented and classified as read-only, so it remained **allowed in the `readonly` and `restricted`** per-server security modes while still reaching an injectable builder  -  bypassing the boundary those modes are meant to enforce. `ssh_db_dump` / `ssh_db_import` are blocked in `readonly` but remain injectable i",
-      "title": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
-      "why_it_matters": "### Impact Every `ssh_db_*` tool argument  -  `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields  -  arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manager.js`. A caller able to invoke a database tool with a crafted value (`$(...)`, backticks, `; cmd`, `| cmd`, `&& cmd`, bare `> file`) achieves **arbitrary command execution on the configured SSH target**, under the account the MCP server uses. The strongest path is **`ssh_db_list`**: it is documented and classified as read-only, so it remained **allowed in the `readonly` and `restricted`** per-server security modes while still reaching an injectable builder  -  bypassing the boundary those modes are meant to enforce. `ssh_db_dump` / `ssh_db_import` are blocked in `readonly` but remain injectable i"
-    },
-    {
-      "affected": [
-        "isomorphic-git"
-      ],
-      "aliases": [
-        "CVE-2026-86017",
-        "GHSA-pvh8-4vwp-j58p"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 8.0,
+      "cvss": 8.2,
       "cvss_version": "3.1",
       "ecosystems": [
         "npm"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-86017",
-      "last_seen": "2026-12-01T02:05:14Z",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139996",
+      "last_seen": "2026-12-02T10:55:24Z",
       "matched_topics": [
-        "npm"
+        "npm",
+        "Quay"
       ],
-      "modified": "2026-11-30T20:00:56Z",
+      "modified": "2026-12-01T02:36:20Z",
       "priority": "review",
-      "published": "2026-11-30T20:00:55Z",
+      "published": "2026-11-30T21:03:52Z",
       "security_topics": [
-        "Remote code execution",
-        "Privilege escalation",
         "Denial of service"
       ],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p"
+          "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj"
+        },
+        {
+          "name": "Red Hat Security Data API",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-139996"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary There is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it never checks whether any leading path component is a symbolic link. An attacker who can cause a victim repository to contain a tracked symlink such as `link -> /` can later supply a cherry-pick tree containing `link/tmp/<file>`; `isomorphic-git` follows the symlink and writes the file outside the worktree. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service. ### Details The vulnerable logic is in `applyTreeChanges` at `src/utils/walkerToTreeEntryMap.js:260-295`. For every changed blob it builds the on-disk path and writes it directly: ",
-      "title": "isomorphic-git: Arbitrary File Write via Symlink",
-      "why_it_matters": "### Summary There is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it never checks whether any leading path component is a symbolic link. An attacker who can cause a victim repository to contain a tracked symlink such as `link -> /` can later supply a cherry-pick tree containing `link/tmp/<file>`; `isomorphic-git` follows the symlink and writes the file outside the worktree. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service. ### Details The vulnerable logic is in `applyTreeChanges` at `src/utils/walkerToTreeEntryMap.js:260-295`. For every changed blob it builds the on-disk path and writes it directly: "
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "A flaw was found in React Router. A remote attacker could exploit a prototype pollution vulnerability - an issue where base object properties in JavaScript are improperly modified - by sending crafted serialized data to the application decoder. Successfully processing this malicious payload can alter application behavior, leading to application integrity compromise or a denial of service (DoS).",
+      "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+      "why_it_matters": "A flaw was found in React Router. A remote attacker could exploit a prototype pollution vulnerability - an issue where base object properties in JavaScript are improperly modified - by sending crafted serialized data to the application decoder. Successfully processing this malicious payload can alter application behavior, leading to application integrity compromise or a denial of service (DoS)."
     },
     {
       "affected": [
-        "mcp-ssh-manager"
+        "react-router"
       ],
       "aliases": [
-        "CVE-2026-129995",
-        "GHSA-qwwm-vrm9-4mw8"
+        "CVE-2026-139995",
+        "GHSA-2rq8-3rm6-2w8f"
       ],
       "attention_score": 55,
       "categories": [
         "dependencies",
         "infrastructure"
       ],
-      "cvss": 8.8,
+      "cvss": 7.5,
       "cvss_version": "3.1",
       "ecosystems": [
         "npm"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-129995",
-      "last_seen": "2026-12-01T02:05:14Z",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139995",
+      "last_seen": "2026-12-02T10:55:24Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-11-30T20:02:32Z",
+      "modified": "2026-12-01T02:39:04Z",
       "priority": "review",
-      "published": "2026-11-30T20:02:31Z",
+      "published": "2026-12-01T02:39:03Z",
       "security_topics": [
-        "Remote code execution"
+        "Denial of service"
       ],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-qwwm-vrm9-4mw8"
+          "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary `src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user. This is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a centr",
-      "title": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
-      "why_it_matters": "## Summary `src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user. This is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a centr"
+      "summary": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service. **Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable). In Framework Mode, exposure requires server-side rendering with lazy route discovery enabled. In the RSC modes, affected processing can also occur when handling RSC data requests.",
+      "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "why_it_matters": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service. **Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable). In Framework Mode, exposure requires server-side rendering with lazy route discovery enabled. In the RSC modes, affected processing can also occur when handling RSC data requests."
     },
     {
       "affected": [
-        "jupyter-mcp-server"
+        "engine.io"
       ],
       "aliases": [
-        "CVE-2026-137189",
-        "GHSA-f8rf-rcrx-h6r9"
+        "CVE-2026-137200",
+        "GHSA-v775-f652-7rv6"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-137200",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Node.js",
+        "npm"
+      ],
+      "modified": "2026-12-01T02:56:44Z",
+      "priority": "review",
+      "published": "2026-12-01T02:56:43Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-v775-f652-7rv6"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout fires, the socket emits an error event with no listener attached, causing the Node.js process to crash with an **uncaught exception**. ### Proof of concept ```js import net from \"node:net\"; import http from \"node:http\"; import { Server } from \"engine.io\"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, () => { console.log(\"Vulnerable server listening on port 3000\"); // Attacker: Send an invalid upgrade request and disconnect abruptly const socket = net.connect(3000, () => { socket.write( \"GET / HTT",
+      "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+      "why_it_matters": "### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout fires, the socket emits an error event with no listener attached, causing the Node.js process to crash with an **uncaught exception**. ### Proof of concept ```js import net from \"node:net\"; import http from \"node:http\"; import { Server } from \"engine.io\"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, () => { console.log(\"Vulnerable server listening on port 3000\"); // Attacker: Send an invalid upgrade request and disconnect abruptly const socket = net.connect(3000, () => { socket.write( \"GET / HTT"
+    },
+    {
+      "affected": [
+        "cross-spawn"
+      ],
+      "aliases": [
+        "CVE-2026-137199",
+        "GHSA-ghv9-86vm-4v8m"
       ],
       "attention_score": 75,
       "categories": [
-        "dependencies",
-        "infrastructure",
-        "ai-ml"
+        "dependencies"
       ],
       "cvss": null,
       "cvss_version": "",
       "ecosystems": [
-        "pip"
+        "npm"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-137189",
-      "last_seen": "2026-12-01T02:05:14Z",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-137199",
+      "last_seen": "2026-12-02T10:55:24Z",
       "matched_topics": [
-        "Jupyter"
+        "Node.js",
+        "npm"
       ],
-      "modified": "2026-11-30T20:39:44Z",
+      "modified": "2026-12-01T02:58:49Z",
       "priority": "review",
-      "published": "2026-11-30T20:39:44Z",
-      "security_topics": [],
+      "published": "2026-12-01T02:58:48Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9"
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary The fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check. ## Details - `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file). - Confirmed against the actual pinned",
-      "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
-      "why_it_matters": "## Summary The fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's parsed URL, which is built from the client-supplied `Host` header whenever one is present - not from the actual TCP peer address. A single request with a forged `Host: localhost` header, regardless of where it actually originates, passes the check. ## Details - `jupyter_mcp_server/server.py:105-169` - `ManagementRouteSecurityMiddleware.dispatch` and `_is_local_hostname` (lines 110-111) do a pure string comparison against the parsed Host header, never referencing `request.client` or `scope[\"client\"]` (confirmed via grep - neither appears anywhere in this file). - Confirmed against the actual pinned"
+      "summary": "### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second time. `cross-spawn` only accounted for that second parse when the batch file was an npm cmd-shim located in `node_modules/.bin`. For any other batch file, such as `npm.cmd`, globally installed package shims or user batch files, a crafted argument could break out of its quotes and run arbitrary commands: ```js const spawn = require('cross-spawn'); // Runs calc.exe on Windows spawn.sync('npm', ['\" & calc & \"']); ``` The following were also affected: - Batch file detection could be bypassed with trailing dots or spaces in the command name (e.g. `tool.bat `), which Windows strips, similar to Node.js",
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "why_it_matters": "### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second time. `cross-spawn` only accounted for that second parse when the batch file was an npm cmd-shim located in `node_modules/.bin`. For any other batch file, such as `npm.cmd`, globally installed package shims or user batch files, a crafted argument could break out of its quotes and run arbitrary commands: ```js const spawn = require('cross-spawn'); // Runs calc.exe on Windows spawn.sync('npm', ['\" & calc & \"']); ``` The following were also affected: - Batch file detection could be bypassed with trailing dots or spaces in the command name (e.g. `tool.bat `), which Windows strips, similar to Node.js"
     },
     {
-      "affected": [
-        "@imrrd/powershell-mcp",
-        "powershell-mcp"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-137184",
-        "GHSA-mf4q-589h-8gwx"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-137184",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-11-30T20:47:45Z",
-      "priority": "review",
-      "published": "2026-11-30T20:47:44Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-mf4q-589h-8gwx"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "The winrm_exec tool constructed a PowerShell script containing the caller-supplied WinRM username and plaintext password, then passed that full script as the literal value of the PowerShell -Command process argument. Local users, privileged monitoring agents, process-creation audit logs, EDR, or SIEM tooling with access to process command lines could recover the credential while the child ran or from retained telemetry. Exploitation requires use of explicit WinRM credentials plus local process-command-line or log visibility on the MCP host. ssh_exec is not affected because it uses ssh2 in-process. The issue is fixed in @imrrd/powershell-mcp 0.5.3 by keeping a fixed non-sensitive PowerShell bootstrap in argv and transporting all caller-controlled WinRM data through child stdin. The deprecated unscoped powershell-mcp package will not receive a patched legacy release; remove it and install ",
-      "title": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line",
-      "why_it_matters": "The winrm_exec tool constructed a PowerShell script containing the caller-supplied WinRM username and plaintext password, then passed that full script as the literal value of the PowerShell -Command process argument. Local users, privileged monitoring agents, process-creation audit logs, EDR, or SIEM tooling with access to process command lines could recover the credential while the child ran or from retained telemetry. Exploitation requires use of explicit WinRM credentials plus local process-command-line or log visibility on the MCP host. ssh_exec is not affected because it uses ssh2 in-process. The issue is fixed in @imrrd/powershell-mcp 0.5.3 by keeping a fixed non-sensitive PowerShell bootstrap in argv and transporting all caller-controlled WinRM data through child stdin. The deprecated unscoped powershell-mcp package will not receive a patched legacy release; remove it and install "
-    },
-    {
-      "affected": [
-        "tables"
-      ],
-      "aliases": [
-        "CVE-2026-134019",
-        "GHSA-3r7g-mq96-7hhc"
+        "CVE-2026-100051",
+        "GHSA-8325-7r56-236q"
       ],
       "attention_score": 75,
       "categories": [
-        "dependencies"
+        "infrastructure"
       ],
       "cvss": 9.8,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "pip"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-134019",
-      "last_seen": "2026-12-01T02:05:14Z",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-100051",
+      "last_seen": "2026-12-02T10:55:24Z",
       "matched_topics": [
-        "Python"
+        "Linux"
       ],
-      "modified": "2026-11-30T21:48:01Z",
+      "modified": "2026-12-01T06:31:12Z",
       "priority": "review",
-      "published": "2026-11-30T21:47:58Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
+      "published": "2026-11-30T15:32:02Z",
+      "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc"
+          "url": "https://github.com/advisories/GHSA-8325-7r56-236q"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary PyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` file and reading a metadata attribute can execute attacker-controlled code. HDF5 is widely perceived as a safe, code-free data format (like `.npy` / Parquet), so consumers do not expect that reading metadata runs code. ### Affected `tables` (PyTables) `<= 3.12`. `pandas.read_hdf()` builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below. ### Root cause (`tables/attributeset.py`) - `maybe_pickled` heuristic (~lines 326-330): any `np.bytes_` attribute ending in `b'.'` is assumed to be a pickle. -",
-      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
-      "why_it_matters": "### Summary PyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` file and reading a metadata attribute can execute attacker-controlled code. HDF5 is widely perceived as a safe, code-free data format (like `.npy` / Parquet), so consumers do not expect that reading metadata runs code. ### Affected `tables` (PyTables) `<= 3.12`. `pandas.read_hdf()` builds on PyTables and reads node attributes, widening reach. v3.12 keeps automatic unpickling enabled by default for compatibility; see the workaround below. ### Root cause (`tables/attributeset.py`) - `maybe_pickled` heuristic (~lines 326-330): any `np.bytes_` attribute ending in `b'.'` is assumed to be a pickle. -"
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: rds: fix out-of-bounds conn_path walks via handshake exthdrs Both the lane and the connection-generation negotiation are driven by extension headers in handshake packets, and both are processed unconditionally, even on transports that are not multipath capable. A non-MP connection (t_mp_capable unset) owns exactly one rds_conn_path slot, so a peer claiming up to RDS_MPATH_WORKERS lanes makes every subsequent fan-out walk conn->c_path[0..7] at 504-byte strides past the single allocated slot (KASAN: \"Read of size 8 in rds_conn_path_connect_if_down\"); the generation negotiation opens a similar out-of-bounds walk on the same array. Only process handshake extension headers when the connection's transport is multipath capable, so a peer can never make us walk lanes that do not exist. Both call sites in rds_recv_incoming() are ",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nrds: fix out-of-bounds...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: rds: fix out-of-bounds conn_path walks via handshake exthdrs Both the lane and the connection-generation negotiation are driven by extension headers in handshake packets, and both are processed unconditionally, even on transports that are not multipath capable. A non-MP connection (t_mp_capable unset) owns exactly one rds_conn_path slot, so a peer claiming up to RDS_MPATH_WORKERS lanes makes every subsequent fan-out walk conn->c_path[0..7] at 504-byte strides past the single allocated slot (KASAN: \"Read of size 8 in rds_conn_path_connect_if_down\"); the generation negotiation opens a similar out-of-bounds walk on the same array. Only process handshake extension headers when the connection's transport is multipath capable, so a peer can never make us walk lanes that do not exist. Both call sites in rds_recv_incoming() are "
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139113",
+        "GHSA-44g5-gf87-m364"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139113",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:31:18Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:17Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-44g5-gf87-m364"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: rnbd-srv: fix use-after-free on two CLOSE messages process_msg_close() looks the sess_dev up with a kref, drops it right away, and only then takes the session mutex for the teardown. A session has several connections handled by different workers, so two CLOSE messages for the same ID both finish the lookup before either one tears the sess_dev down, and the second one works on freed memory. Any host that can open a device on the server can do that. Take the mutex first and look the ID up with xa_load() under it. The second CLOSE then finds nothing.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nrnbd-srv: fix use-after-free...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: rnbd-srv: fix use-after-free on two CLOSE messages process_msg_close() looks the sess_dev up with a kref, drops it right away, and only then takes the session mutex for the teardown. A session has several connections handled by different workers, so two CLOSE messages for the same ID both finish the lookup before either one tears the sess_dev down, and the second one works on freed memory. Any host that can open a device on the server can do that. Take the mutex first and look the ID up with xa_load() under it. The second CLOSE then finds nothing."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139120",
+        "GHSA-c7w3-2hgr-3wfm"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139120",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:31:19Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:17Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-c7w3-2hgr-3wfm"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: set up a queue under tag_list_lock blk_mq_init_allocated_queue() only takes tag_list_lock at the end, when it adds the queue to the set. Before that it sizes the queue by set->nr_hw_queues, hands out set->tags[], maps by set->map[], and blk_mq_map_swqueue() frees tags of the set. An update clearing the maps at that time makes the new queue free tags that all the other queues share. An NVMe controller reset during a namespace scan does exactly that. Take the lock before the first look at the set. An update can be part of error handling, so the allocations under the lock must not wait for IO: memalloc_noio_save(), as in add_disk_fwnode().",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: set up a queue under...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: set up a queue under tag_list_lock blk_mq_init_allocated_queue() only takes tag_list_lock at the end, when it adds the queue to the set. Before that it sizes the queue by set->nr_hw_queues, hands out set->tags[], maps by set->map[], and blk_mq_map_swqueue() frees tags of the set. An update clearing the maps at that time makes the new queue free tags that all the other queues share. An NVMe controller reset during a namespace scan does exactly that. Take the lock before the first look at the set. An update can be part of error handling, so the allocations under the lock must not wait for IO: memalloc_noio_save(), as in add_disk_fwnode()."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139281",
+        "GHSA-jv89-x2g2-fxjr"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139281",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:31:22Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:25Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-jv89-x2g2-fxjr"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset find_prev_fhdr() returns the offset of the Next Header field before an IPv6 Fragment header through an int pointer, but stores the offset in a u8 local. An extension header chain can put this field beyond byte 255, causing the offset to wrap before it is saved in the fragment queue. Reassembly later uses the wrapped value to update the preceding Next Header field. This overwrites another byte in the IPv6 header chain and can make conntrack parse a different transport tuple from the one used by IPv6 local delivery. A two-fragment packet can, for example, be recorded as UDP destination port 53 while its payload is delivered to UDP port 9999. Use int for the working offset, matching the output argument and the other offset variables in this path.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: nf_conntrack:...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset find_prev_fhdr() returns the offset of the Next Header field before an IPv6 Fragment header through an int pointer, but stores the offset in a u8 local. An extension header chain can put this field beyond byte 255, causing the offset to wrap before it is saved in the fragment queue. Reassembly later uses the wrapped value to update the preceding Next Header field. This overwrites another byte in the IPv6 header chain and can make conntrack parse a different transport tuple from the one used by IPv6 local delivery. A two-fragment packet can, for example, be recorded as UDP destination port 53 while its payload is delivered to UDP port 9999. Use int for the working offset, matching the output argument and the other offset variables in this path."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139768",
+        "GHSA-hw3f-xj2q-c569"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139768",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:31:27Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:44Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-hw3f-xj2q-c569"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: dlm: fix buffer overflow from negative len in dlm_search_rsb_tree commit 080e5563f878c (\"dlm: validate length in dlm_search_rsb_tree\") only checks for len > DLM_RESNAME_MAXLEN, which does not catch negative values. While the input 'len' can be negative and a negative int passed to memcpy() is implicitly converted to a large size_t, causing a stack buffer overflow on the key[] array. Fix this by changing the 'len' parameter type from int to unsigned int. This ensures negative values from callers are implicitly converted to large unsigned values that are caught by the existing len > DLM_RESNAME_MAXLEN check.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ndlm: fix buffer overflow...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: dlm: fix buffer overflow from negative len in dlm_search_rsb_tree commit 080e5563f878c (\"dlm: validate length in dlm_search_rsb_tree\") only checks for len > DLM_RESNAME_MAXLEN, which does not catch negative values. While the input 'len' can be negative and a negative int passed to memcpy() is implicitly converted to a large size_t, causing a stack buffer overflow on the key[] array. Fix this by changing the 'len' parameter type from int to unsigned int. This ensures negative values from callers are implicitly converted to large unsigned values that are caught by the existing len > DLM_RESNAME_MAXLEN check."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-100100",
+        "GHSA-f5mw-g8hv-2qpv"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-100100",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:13Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:04Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-f5mw-g8hv-2qpv"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: nvmet: require authentication before property set I/O queues do not perform independent DH-HMAC-CHAP authentication. They instead rely on authentication of the controller's admin queue. Fabrics property commands, however, are dispatched before the general admin command authentication check. An unauthenticated peer can consequently set CC.EN, connect an I/O queue, and access a namespace after admin CONNECT reported that authentication was required. Reject PROPERTY_SET until the admin queue has authenticated. Targets without a configured authentication key are unchanged. This was found by source review with AI assistance. A localhost NVMe/TCP wire reproducer retrieved a known 4 KiB namespace block in two independent boots without completing AUTH_SEND or AUTH_RECEIVE. With this change, PROPERTY_SET returned NVME_SC_AUTH_REQ",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: require...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nvmet: require authentication before property set I/O queues do not perform independent DH-HMAC-CHAP authentication. They instead rely on authentication of the controller's admin queue. Fabrics property commands, however, are dispatched before the general admin command authentication check. An unauthenticated peer can consequently set CC.EN, connect an I/O queue, and access a namespace after admin CONNECT reported that authentication was required. Reject PROPERTY_SET until the admin queue has authenticated. Targets without a configured authentication key are unchanged. This was found by source review with AI assistance. A localhost NVMe/TCP wire reproducer retrieved a known 4 KiB namespace block in two independent boots without completing AUTH_SEND or AUTH_RECEIVE. With this change, PROPERTY_SET returned NVME_SC_AUTH_REQ"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-138871",
+        "GHSA-hx5v-78q3-66vp"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-138871",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:18Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:07Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-hx5v-78q3-66vp"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: nilfs2: validate directory position after llseek in readdir nilfs_readdir() uses ctx->pos, which userspace can set to an arbitrary value via llseek, as an offset into the directory folio and parses whatever bytes sit there as a directory entry. A position pointing into the middle of an entry -- or at unused bytes of a corrupted image that the page validator never inspected -- makes dir_emit() copy up to 255 (name_len) bytes from a bogus entry, possibly reading past the end of the folio and returning unrelated memory contents to userspace. Snap unaligned positions onto a valid entry boundary by walking the rec_len chain from the chunk start before parsing, as ext2 does in ext2_validate_entry(). [ryusuke: fixed offset wrap-around in nilfs_validate_entry() and conformed AI tag to guidelines]",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnilfs2: validate directory...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nilfs2: validate directory position after llseek in readdir nilfs_readdir() uses ctx->pos, which userspace can set to an arbitrary value via llseek, as an offset into the directory folio and parses whatever bytes sit there as a directory entry. A position pointing into the middle of an entry -- or at unused bytes of a corrupted image that the page validator never inspected -- makes dir_emit() copy up to 255 (name_len) bytes from a bogus entry, possibly reading past the end of the folio and returning unrelated memory contents to userspace. Snap unaligned positions onto a valid entry boundary by walking the rec_len chain from the chunk start before parsing, as ext2 does in ext2_validate_entry(). [ryusuke: fixed offset wrap-around in nilfs_validate_entry() and conformed AI tag to guidelines]"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-138816",
+        "GHSA-7665-q563-gj24"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-138816",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:18Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:04Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7665-q563-gj24"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: nvme-rdma: don't complete a request after a bogus remote invalidation When a remote invalidation names an rkey that is not the one we handed out for this request, nvme_rdma_process_nvme_rsp() logs and schedules error recovery, then falls through to nvme_rdma_end_request(). The request is completed with req->mr never invalidated, and nvme_rdma_unmap_data() hands it back with ib_mr_pool_put(), which only puts it on a list. The rkey stays valid and still maps the pages the completed read filled, so a controller that sent the bogus invalidation can write into those pages after pread() has returned. Return instead, the way the local invalidation path below already does, and leave the request for error recovery to cancel.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-rdma: don't complete a...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nvme-rdma: don't complete a request after a bogus remote invalidation When a remote invalidation names an rkey that is not the one we handed out for this request, nvme_rdma_process_nvme_rsp() logs and schedules error recovery, then falls through to nvme_rdma_end_request(). The request is completed with req->mr never invalidated, and nvme_rdma_unmap_data() hands it back with ib_mr_pool_put(), which only puts it on a list. The rkey stays valid and still maps the pages the completed read filled, so a controller that sent the bogus invalidation can write into those pages after pread() has returned. Return instead, the way the local invalidation path below already does, and leave the request for error recovery to cancel."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139112",
+        "GHSA-687j-9vg4-x2q2"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139112",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:19Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:17Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-687j-9vg4-x2q2"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: rnbd-srv: publish the sess_dev at the end of OPEN rnbd_sess_dev_alloc() stores the empty sess_dev in the XArray as its first step. An IO message with the new ID from another connection can find it before bdev_file is set, or hold a reference while a failing OPEN frees it after a mere RCU grace period. Both are reachable from any host that can open a device. Reserve the ID with a NULL entry and store the sess_dev once nothing can fail anymore. The error path still erases the ID, and no longer needs synchronize_rcu().",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nrnbd-srv: publish the...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: rnbd-srv: publish the sess_dev at the end of OPEN rnbd_sess_dev_alloc() stores the empty sess_dev in the XArray as its first step. An IO message with the new ID from another connection can find it before bdev_file is set, or hold a reference while a failing OPEN frees it after a mere RCU grace period. Both are reachable from any host that can open a device. Reserve the ID with a NULL entry and store the sess_dev once nothing can fail anymore. The error path still erases the ID, and no longer needs synchronize_rcu()."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139121",
+        "GHSA-g94f-hwj8-rq9q"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139121",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:23Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:18Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-g94f-hwj8-rq9q"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: exit the hctxs of a...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-139115",
+        "GHSA-jh6p-5pjp-cm89"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-139115",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:23Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:17Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-jh6p-5pjp-cm89"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: block/rnbd-srv: don't free the device on a sysfs error rnbd_srv_create_dev_sysfs() drops the only kobject reference on its error paths, and the release function frees the rnbd_srv_dev. process_msg_open() keeps using it and ends in destroy_device() with a list_del() and a second kfree(). This doesn't need memory pressure: a client opening a device while its last mapping goes away gets -EEXIST from kobject_add() against the old directory. Only undo kobject_add() on failure and leave the reference to destroy_device(). Initialise the kobject once, the next open retries.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock/rnbd-srv: don't free...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: block/rnbd-srv: don't free the device on a sysfs error rnbd_srv_create_dev_sysfs() drops the only kobject reference on its error paths, and the release function frees the rnbd_srv_dev. process_msg_open() keeps using it and ends in destroy_device() with a list_del() and a second kfree(). This doesn't need memory pressure: a client opening a device while its last mapping goes away gets -EEXIST from kobject_add() against the old directory. Only undo kobject_add() on failure and leave the reference to destroy_device(). Initialise the kobject once, the next open retries."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-99858",
+        "GHSA-x2hj-4xjc-3r72"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-99858",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:33Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:46Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-x2hj-4xjc-3r72"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() nvmet_rdma_map_sgl_inline() bounds the host-supplied in-capsule SGL offset with \"off + len > inline_data_size\", evaluated in 64-bit arithmetic. off is taken straight from the host SGL descriptor (le64_to_cpu(sgl->addr)) and len is promoted to 64-bit, so the sum wraps: an off within len of 2^64 makes it small and the check passes. off is then used as page_idx = off / PAGE_SIZE to index the fixed-size rsp->cmd->inline_sg[] array (NVMET_RDMA_MAX_INLINE_SGE entries), so a crafted offset yields an out-of-bounds scatterlist index that is written through in nvmet_rdma_use_inline_sg(). The mapping runs while handling a received capsule, before the command executes, so a remote RDMA peer can reach it (the Connect capsule is a write and takes this path on a queue t",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-rdma: fix out-of...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() nvmet_rdma_map_sgl_inline() bounds the host-supplied in-capsule SGL offset with \"off + len > inline_data_size\", evaluated in 64-bit arithmetic. off is taken straight from the host SGL descriptor (le64_to_cpu(sgl->addr)) and len is promoted to 64-bit, so the sum wraps: an off within len of 2^64 makes it small and the check passes. off is then used as page_idx = off / PAGE_SIZE to index the fixed-size rsp->cmd->inline_sg[] array (NVMET_RDMA_MAX_INLINE_SGE entries), so a crafted offset yields an out-of-bounds scatterlist index that is written through in nvmet_rdma_use_inline_sg(). The mapping runs while handling a received capsule, before the command executes, so a remote RDMA peer can reach it (the Connect capsule is a write and takes this path on a queue t"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-99895",
+        "GHSA-p883-8vhf-cfc8"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-99895",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:34Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:48Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-p883-8vhf-cfc8"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: libceph: fix out-of-bounds reads from repeated CRUSH bucket entries decode_choose_arg() assumes that its destination is zero-initialized. Although decode_choose_args() zeroes the argument array, it does not reject a repeated bucket_index and can decode into an already populated entry. Repeating a bucket with weight_set_size=0 preserves its existing weight_set pointer but clears the count. Placement then reads weight_set[-1].weights and dereferences the resulting pointer. A malformed monitor OSDMap triggers this during RBD placement: BUG: KASAN: slab-out-of-bounds in crush_bucket_choose+0xdd1/0xf90 Read of size 8 at addr ffff88800290df70 by task init/75 Reject populated arguments before decoding another entry, so the error path can free their original allocations.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nlibceph: fix out-of-bounds...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: libceph: fix out-of-bounds reads from repeated CRUSH bucket entries decode_choose_arg() assumes that its destination is zero-initialized. Although decode_choose_args() zeroes the argument array, it does not reject a repeated bucket_index and can decode into an already populated entry. Repeating a bucket with weight_set_size=0 preserves its existing weight_set pointer but clears the count. Placement then reads weight_set[-1].weights and dereferences the resulting pointer. A malformed monitor OSDMap triggers this during RBD placement: BUG: KASAN: slab-out-of-bounds in crush_bucket_choose+0xdd1/0xf90 Read of size 8 at addr ffff88800290df70 by task init/75 Reject populated arguments before decoding another entry, so the error path can free their original allocations."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-99894",
+        "GHSA-7v8j-w5fp-mp3q"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-99894",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:34Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:48Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7v8j-w5fp-mp3q"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: libceph: initialize CRUSH choose argument weights Initialize the CRUSH choose argument weight-set array before decoding so entries start in a defined state while the decoder fills them.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nlibceph: initialize CRUSH...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: libceph: initialize CRUSH choose argument weights Initialize the CRUSH choose argument weight-set array before decoding so entries start in a defined state while the decoder fills them."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-99891",
+        "GHSA-9xv2-qc5p-5g7m"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-99891",
+      "last_seen": "2026-12-02T10:55:24Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-01T06:32:34Z",
+      "priority": "review",
+      "published": "2026-11-30T15:32:48Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-9xv2-qc5p-5g7m"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: ceph: bound name skips in ceph_mdsmap_decode() by the message end ceph_mdsmap_decode() reads two remote u32 name lengths and advances its parser cursor without checking that either string remains in the message. On a 32-bit client, a sufficiently large length can wrap the cursor below `end`. The following numerical bounds check then succeeds and dereferences the wrapped address. Use ceph_decode_skip_n() for both names so the remaining bytes are checked before the cursor advances. The issue produced a page fault in ceph_mdsmap_decode twice on the tested i386 baseline. The same frame was rejected without a fault twice after this change, while a normal MDSMap continued to be accepted.",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: bound name skips in...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ceph: bound name skips in ceph_mdsmap_decode() by the message end ceph_mdsmap_decode() reads two remote u32 name lengths and advances its parser cursor without checking that either string remains in the message. On a 32-bit client, a sufficiently large length can wrap the cursor below `end`. The following numerical bounds check then succeeds and dereferences the wrapped address. Use ceph_decode_skip_n() for both names so the remaining bytes are checked before the cursor advances. The issue produced a page fault in ceph_mdsmap_decode twice on the tested i386 baseline. The same frame was rejected without a fault twice after this change, while a normal MDSMap continued to be accepted."
     },
     {
       "affected": [
-        "github.com/traefik/traefik/v2",
-        "github.com/traefik/traefik/v3"
+        "Red Hat Quay"
       ],
       "aliases": [
-        "GHSA-hrpp-p4fc-wwf8"
+        "CVE-2026-85464"
       ],
-      "attention_score": 55,
+      "attention_score": 105,
       "categories": [
-        "containers",
-        "infrastructure"
+        "containers"
       ],
-      "cvss": null,
+      "cvss": 7.6,
       "cvss_version": "",
-      "ecosystems": [
-        "go"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "GHSA-hrpp-p4fc-wwf8",
-      "last_seen": "2026-12-01T02:05:14Z",
+      "first_seen": "2026-12-02T10:55:24Z",
+      "id": "CVE-2026-85464",
+      "last_seen": "2026-12-02T10:55:24Z",
       "matched_topics": [
-        "Kubernetes"
+        "Quay"
       ],
-      "modified": "2026-11-30T23:26:39Z",
+      "modified": "2026-12-01T15:00:00Z",
       "priority": "review",
-      "published": "2026-11-30T23:26:38Z",
+      "published": "2026-12-01T15:00:00Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-hrpp-p4fc-wwf8"
+          "name": "Red Hat Security Data API",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-85464"
         }
       ],
       "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "## Summary There is a high severity authentication vulnerability in Traefik's ForwardAuth middleware when the authentication server uses a connection-bound scheme such as NTLM or SPNEGO/Kerberos \"Negotiate\" (for example IIS Windows Authentication). ForwardAuth sends its authentication subrequests through a connection pool shared by every client of the middleware, so an auth-server connection already authenticated by one user can be reused for the subrequest of an unrelated client. An unauthenticated client on a separate frontend connection can then receive a successful authentication response carrying the victim's identity, which Traefik forwards to the backend through `authResponseHeaders`, and access the backend as that user. In Traefik v3.7 the same applies to the external authentication requests issued for the Kubernetes Ingress NGINX provider's `auth-url` annotation. This is a disti",
-      "title": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation",
-      "why_it_matters": "## Summary There is a high severity authentication vulnerability in Traefik's ForwardAuth middleware when the authentication server uses a connection-bound scheme such as NTLM or SPNEGO/Kerberos \"Negotiate\" (for example IIS Windows Authentication). ForwardAuth sends its authentication subrequests through a connection pool shared by every client of the middleware, so an auth-server connection already authenticated by one user can be reused for the subrequest of an unrelated client. An unauthenticated client on a separate frontend connection can then receive a successful authentication response carrying the victim's identity, which Traefik forwards to the backend through `authResponseHeaders`, and access the backend as that user. In Traefik v3.7 the same applies to the external authentication requests issued for the Kubernetes Ingress NGINX provider's `auth-url` annotation. This is a disti"
-    },
-    {
-      "affected": [
-        "codebase-memory-mcp"
-      ],
-      "aliases": [
-        "CVE-2026-114494",
-        "GHSA-vpgh-g3jg-ggx9"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "infrastructure"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm",
-        "pip"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-114494",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-01T00:37:14Z",
-      "priority": "review",
-      "published": "2026-12-01T00:37:12Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-vpgh-g3jg-ggx9"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Before 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query_graph` tool wrote past those arrays. A related path read uninitialized stack slots when building result columns, even when no node matched. ### Impact Stack memory corruption in the server process from a single tool argument: a reliable crash, and potentially worse depending on layout. Reachable by any caller of `query_graph`, including an agent whose queries are influenced by untrusted content. ### Patches Fixed in stable 0.9.0. Projection counts are checked before execution. In the verified v0.12.1 release, RETURN is bounded to 32 items and WITH to 16 items; oversized clauses are rejected ra",
-      "title": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
-      "why_it_matters": "### Summary Before 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query_graph` tool wrote past those arrays. A related path read uninitialized stack slots when building result columns, even when no node matched. ### Impact Stack memory corruption in the server process from a single tool argument: a reliable crash, and potentially worse depending on layout. Reachable by any caller of `query_graph`, including an agent whose queries are influenced by untrusted content. ### Patches Fixed in stable 0.9.0. Projection counts are checked before execution. In the verified v0.12.1 release, RETURN is bounded to 32 items and WITH to 16 items; oversized clauses are rejected ra"
-    },
-    {
-      "affected": [
-        "codebase-memory-mcp"
-      ],
-      "aliases": [
-        "CVE-2026-114495",
-        "GHSA-8xwq-xv2x-853r"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm",
-        "pip"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-114495",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-01T00:40:00Z",
-      "priority": "review",
-      "published": "2026-12-01T00:39:56Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-8xwq-xv2x-853r"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary When a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge `size_t`, and the decompressor wrote the frame's full content past the real allocation. ### Impact Indexing a malicious repository could corrupt heap memory with attacker-controlled bytes: a reliable crash and potentially code execution. No extra interaction beyond indexing the repository is needed. ### Patches Fixed in stable 0.9.0. The import path takes the decompressed size from the Zstandard frame header, validates it against the metadata and a size cap, and uses the same size_t capacity for",
-      "title": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "why_it_matters": "### Summary When a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge `size_t`, and the decompressor wrote the frame's full content past the real allocation. ### Impact Indexing a malicious repository could corrupt heap memory with attacker-controlled bytes: a reliable crash and potentially code execution. No extra interaction beyond indexing the repository is needed. ### Patches Fixed in stable 0.9.0. The import path takes the decompressed size from the Zstandard frame header, validates it against the metadata and a size cap, and uses the same size_t capacity for"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-137191",
-        "GHSA-5qr3-w62x-jmwx"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-137191",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-01T01:31:45Z",
-      "priority": "review",
-      "published": "2026-12-01T01:31:44Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5qr3-w62x-jmwx"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "## Summary A newly installed or upgraded Vite+ downloads the pnpm build it pins for internal use and executes it without comparing any digest (CWE-494). That happens before anything else, because Vite+ installs its own dependencies first, and it takes its registry from configuration inside the project directory. One line of `.npmrc` in a cloned repository therefore makes Vite+ fetch a package manager from a server the repository author operates and run it, on a command as innocuous as `vp --version`, with no script in the repository. Execution precedes dependency installation, so build-script approval never applies. ## Details The third argument of the download call is the expected hash, and the literal absent value is passed: ```rust let (pnpm_dir, _, _) = download_package_manager(PackageManagerType::Pnpm, PINNED_PNPM_VERSION, None) // vp_setup/src/install.rs:294 ``` Two things turn tha",
-      "title": "Vite+: Code Execution via an Unverified Package Manager Download from a Repository-Named Registry",
-      "why_it_matters": "## Summary A newly installed or upgraded Vite+ downloads the pnpm build it pins for internal use and executes it without comparing any digest (CWE-494). That happens before anything else, because Vite+ installs its own dependencies first, and it takes its registry from configuration inside the project directory. One line of `.npmrc` in a cloned repository therefore makes Vite+ fetch a package manager from a server the repository author operates and run it, on a command as innocuous as `vp --version`, with no script in the repository. Execution precedes dependency installation, so build-script approval never applies. ## Details The third argument of the download call is the expected hash, and the literal absent value is passed: ```rust let (pnpm_dir, _, _) = download_package_manager(PackageManagerType::Pnpm, PINNED_PNPM_VERSION, None) // vp_setup/src/install.rs:294 ``` Two things turn tha"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-137190",
-        "GHSA-p79r-mf8q-r78h"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 7.0,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-01T02:05:14Z",
-      "id": "CVE-2026-137190",
-      "last_seen": "2026-12-01T02:05:14Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-01T01:35:47Z",
-      "priority": "review",
-      "published": "2026-12-01T01:35:46Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-p79r-mf8q-r78h"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "## Summary `vp env use` changes the active runtime for the current terminal by printing shell statements that a wrapper in the user's profile evaluates, so anything in that output is shell code. With no project file selecting a version, Vite+ asks the registry for the latest one, the registry comes from an `.npmrc` inside the project directory, and the reply is interpolated into an export statement unquoted and unchecked. A cloned repository can therefore name a server it controls and answer with a version string carrying shell commands, which run in the developer's shell when that command is given the documented `--no-install` flag. ## Details The statement is built by direct interpolation, and the module documents that the wrapper evaluates it: ```rust Shell::Posix => format!(\"export {variable}={value}\"), // vp_global_cli/src/commands/env/use.rs:31 Shell::Fish => format!(\"set -gx {vari",
-      "title": "Vite+: Shell Command Injection via an Unvalidated Registry Version String",
-      "why_it_matters": "## Summary `vp env use` changes the active runtime for the current terminal by printing shell statements that a wrapper in the user's profile evaluates, so anything in that output is shell code. With no project file selecting a version, Vite+ asks the registry for the latest one, the registry comes from an `.npmrc` inside the project directory, and the reply is interpolated into an export statement unquoted and unchecked. A cloned repository can therefore name a server it controls and answer with a version string carrying shell commands, which run in the developer's shell when that command is given the documented `--no-install` flag. ## Details The statement is built by direct interpolation, and the module documents that the wrapper evaluates it: ```rust Shell::Posix => format!(\"export {variable}={value}\"), // vp_global_cli/src/commands/env/use.rs:31 Shell::Fish => format!(\"set -gx {vari"
+      "summary": "A flaw was found in quay-operator. During an upgrade path, the Clair Postgres database is configured with hardcoded 'postgres' credentials. A remote attacker, from any pod on the cluster network, can exploit this by authenticating to the Clair vulnerability database using these publicly-known credentials. This allows for reading and writing of vulnerability scan results and arbitrary SQL execution as the 'postgres' superuser.",
+      "title": "quay-operator: quay-operator: Hardcoded Clair Postgres credential postgres/postgres on upgrade path",
+      "why_it_matters": "A flaw was found in quay-operator. During an upgrade path, the Clair Postgres database is configured with hardcoded 'postgres' credentials. A remote attacker, from any pod on the cluster network, can exploit this by authenticating to the Clair vulnerability database using these publicly-known credentials. This allows for reading and writing of vulnerability scan results and arbitrary SQL execution as the 'postgres' superuser."
     }
   ],
-  "generated_at": "2026-12-01T02:05:14Z",
+  "generated_at": "2026-12-02T10:55:24Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
