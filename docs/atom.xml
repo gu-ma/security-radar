@@ -8,7 +8,273 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-03T05:19:02Z</atom:updated>
+  <atom:updated>2026-12-04T06:32:14Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143211#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+ptp: kvm: x86: Leak...</atom:title>
+    <atom:published>2026-12-03T12:31:08Z</atom:published>
+    <atom:updated>2026-12-04T06:32:14Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143211#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-vwmw-95v6-gfx7" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 ("dma-direct: Leak pages on dma_set_decrypted() failure") and commit 03f5a999adba ("Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails").
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-vwmw-95v6-gfx7
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143156#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+xprtrdma: serialize...</atom:title>
+    <atom:published>2026-12-03T12:31:06Z</atom:published>
+    <atom:updated>2026-12-04T06:31:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143156#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qxjq-mv76-3vcv" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt-&gt;rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qxjq-mv76-3vcv
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143152#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+tcp: do not coalesce...</atom:title>
+    <atom:published>2026-12-03T12:31:06Z</atom:published>
+    <atom:updated>2026-12-04T06:31:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143152#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6545-rm8g-rqmv" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb-&gt;next without che
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6545-rm8g-rqmv
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-118743#findings</atom:id>
+    <atom:title>Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate...</atom:title>
+    <atom:published>2026-12-04T00:31:32Z</atom:published>
+    <atom:updated>2026-12-04T00:31:33Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-118743#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-cgmq-5fr9-9gvc" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6 (v3.1)
+
+Summary: Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cgmq-5fr9-9gvc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-137198#findings</atom:id>
+    <atom:title>cross-spawn: Argument injection on Windows via backslashes before a double quote</atom:title>
+    <atom:published>2026-12-04T00:14:09Z</atom:published>
+    <atom:updated>2026-12-04T00:14:11Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-137198#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-m6qr-m48x-3xhh" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Impact On Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote. Since `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones: ```js const spawn = require('cross-spawn'); // On Windows, the program received two arguments: `x\\` and `--evil` spawn.sync('foo.cmd', ['x\\\\" --evil']); ``` The caller can't tell: the command still exits successful
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m6qr-m48x-3xhh
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142596#findings</atom:id>
+    <atom:title>Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`</atom:title>
+    <atom:published>2026-12-04T00:02:36Z</atom:published>
+    <atom:updated>2026-12-04T00:02:39Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142596#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-xfcm-rmv3-crmq" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary Since Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled. Mongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0. ### Details Given: ```javascript const User = mongoose.model('User', new Schema({ name: String, password: { type: String, select: false }, profile: { bio: String, ssn: { type: String, select: false } }, secrets: { type: Map, of: String, select: false }, recoveryCodes: { type: [String], select: false }, tags: [String], comments: [{ text: String, se
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xfcm-rmv3-crmq
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144292#findings</atom:id>
+    <atom:title>DOMPurify SAFE_FOR_TEMPLATES bypass: nested &lt;form&gt; makes a template expression reassemble when sanitized output is reparsed</atom:title>
+    <atom:published>2026-12-03T23:56:52Z</atom:published>
+    <atom:updated>2026-12-03T23:56:53Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144292#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-hrxw-jjj6-2g2j" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Summary With `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution. The attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose. Reproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection. ### Details SAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the c
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hrxw-jjj6-2g2j
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-93027#findings</atom:id>
+    <atom:title>A vulnerability in Veeam Backup &amp; Replication allows an authenticated user with the Backup Viewer...</atom:title>
+    <atom:published>2026-12-03T21:33:04Z</atom:published>
+    <atom:updated>2026-12-03T21:33:15Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-93027#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-2484-qcpq-62rm" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: A vulnerability in Veeam Backup &amp; Replication allows an authenticated user with the Backup Viewer role to cause a stored SSH credential to authenticate to an attacker-controlled server, and allows a user with the Backup Operator role to execute arbitrary commands with root privileges on managed Linux hosts using stored credentials, due to missing authorization checks on SSH connector interfaces of the backup service. This issue exists because of an incomplete fix for CVE-2026-21670.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2484-qcpq-62rm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-105479#findings</atom:id>
+    <atom:title>A vulnerability in the Veeam Updater component of Veeam Backup &amp; Replication on Linux-based...</atom:title>
+    <atom:published>2026-12-03T21:33:01Z</atom:published>
+    <atom:updated>2026-12-03T21:33:06Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-105479#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-cjv4-3h62-234p" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: A vulnerability in the Veeam Updater component of Veeam Backup &amp; Replication on Linux-based backup servers and the Veeam Software Appliance allows an attacker who holds an Updater token to execute arbitrary commands as root. Files inside an uploaded update bundle are processed before the bundle signature is validated.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cjv4-3h62-234p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings</atom:id>
+    <atom:title>A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote</atom:title>
+    <atom:published>2026-10-22T14:17:37Z</atom:published>
+    <atom:updated>2026-12-03T21:17:53Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.2
+
+Summary: A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-111497
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-120779#findings</atom:id>
+    <atom:title>Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-11-10T19:20:27Z</atom:published>
+    <atom:updated>2026-12-03T19:04:06Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-120779#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120779" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6
+
+Summary: Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-120779
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-120353#findings</atom:id>
+    <atom:title>The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task...</atom:title>
+    <atom:published>2026-11-26T21:31:16Z</atom:published>
+    <atom:updated>2026-12-03T18:33:45Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-120353#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-rghf-2qx4-h6p2" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task.kubernetes_cmd and the common.ai decorators (@task.llm, @task.agent, @task.llm_sql, @task.llm_branch, @task.llm_file_analysis, @task.llm_schema_compare) rendered Jinja templates a second time after the task runner had already rendered them, so any value copied into env, op_args, op_kwargs or the returned prompt, command or SQL was evaluated as a template on the worker. An attacker who can only trigger a Dag run (for example a user with trigger permission supplying run conf), or who controls text that a Dag passes into one of these decorators as an argument or prompt (for example a ticket or a downloaded document), could run arbitrary commands on the worker and read connection passwords and Variables, in any deployment that uses an affected decorator in a Dag that passes such input through env, parameters
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rghf-2qx4-h6p2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144304#findings</atom:id>
+    <atom:title>certifi bundles emSign root CAs with compromised intermediate CA keys</atom:title>
+    <atom:published>2026-10-20T19:35:05Z</atom:published>
+    <atom:updated>2026-12-03T17:53:23Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144304#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6q48-6c7w-9gw2" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 7.4
+
+Summary: Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. An attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer. Certifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-6q48-6c7w-9gw2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-4740#findings</atom:id>
+    <atom:title>Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation</atom:title>
+    <atom:published>2026-04-07T15:30:52Z</atom:published>
+    <atom:updated>2026-12-03T15:58:52Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-4740#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-q4gv-pjmh-c735" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.2 (v3.1)
+
+Summary: A flaw was found in Open Cluster Management (OCM), the technology underlying Red Hat Advanced Cluster Management (ACM). Improper validation of Kubernetes client certificate renewal allows a managed cluster administrator to forge a client certificate that can be approved by the OCM controller. This enables cross-cluster privilege escalation and may allow an attacker to gain control over other managed clusters, including the hub cluster.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-q4gv-pjmh-c735
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2020-25592#findings</atom:id>
     <atom:title>In SaltStack Salt through 3002, salt-netapi improperly validates eauth credentials and tokens. A user can bypass authentication and invoke Salt SSH.</atom:title>
@@ -677,266 +943,6 @@ Summary: ### Summary A relative symlink linkpath is validated against path.posix
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
 Original advisory: https://github.com/advisories/GHSA-jmj2-9c5q-vw73
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140246#findings</atom:id>
-    <atom:title>node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential</atom:title>
-    <atom:published>2026-12-02T01:09:07Z</atom:published>
-    <atom:updated>2026-12-02T01:09:08Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140246#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-hqgx-p3r3-2cfg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary On a non-Windows host, extracting a crafted tar with default options makes node-tar (&lt;= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that "Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder". This allows arbitrary file read / extraction-containment escape (CWE-22 / CWE-59). Confirmed end-to-end on tar@7.5.22 with default tar.x() (async and sync), including reading /etc/passwd. It is distinct from, and survives, the drive-relative fixes (GHSA-9ppj-qmqm-q256 / CVE-2026-31802, GHSA-qffp-2rhf-9h96). ### Details Root cause is a separator-handling difference between the containment CHECK and the symlink CREATE. In Unpack[STRIPABSOLUTEPATH] (src/unpack.ts), the symlink linkpath is split for the ".." containment check AFTER stripped.replaceAll(/\\
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hqgx-p3r3-2cfg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140247#findings</atom:id>
-    <atom:title>node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory</atom:title>
-    <atom:published>2026-12-02T01:01:59Z</atom:published>
-    <atom:updated>2026-12-02T01:02:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140247#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-gvrf-jx37-rjv5" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary With default options, `tar.x()` / `Unpack` / `UnpackSync` can be made to create `SymbolicLink` entries whose targets resolve outside the extraction directory, although the README states that "`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder". The trick is a `..` segment that follows a symlink created earlier by the same archive: l1 SymbolicLink -&gt; . esc SymbolicLink -&gt; l1/../outside.txt (lexically "outside.txt", actually &lt;cwd&gt;/../outside.txt) escdir SymbolicLink -&gt; l1/.. (lexically ".", actually the parent of cwd) or, to go further up (one level per in-archive directory): p/q/r/s SymbolicLink -&gt; ../../.. (= cwd) x SymbolicLink -&gt; p/q/r/s/../../../victim.txt (lexically "p/victim.txt", actually &lt;cwd&gt;/../../../victim.txt) None of these entries produces a warning, while the direct form (`esc -&gt; ../outside.txt`) is still rejecte
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gvrf-jx37-rjv5
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140248#findings</atom:id>
-    <atom:title>node-tar: Nested symlink target can escape node-tar extraction root</atom:title>
-    <atom:published>2026-12-02T00:58:18Z</atom:published>
-    <atom:updated>2026-12-02T00:58:20Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140248#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6wwr-g865-f46r" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary With default `preservePaths: false`, `tar` 7.5.22 can extract a symbolic link whose effective target is outside the extraction directory. A crafted archive first creates one in-root symlink and then a second symlink whose target contains that symlink followed by `..`. The containment check simplifies the target lexically before checking filesystem symlinks, but the stored target is resolved by the OS through the first symlink. A later consumer following the extracted link can access a file outside the intended root. This was reproduced locally on commit `2a22bfc5d3a432a606d9da0e2d87ba634aa3b1cb` (package version 7.5.22). Earlier versions were not assessed. The PoC only reads a marker that it creates in its own temporary directory. No preexisting file is touched. ## Root cause `STRIPABSOLUTEPATH` accepts a symlink `linkpath` containing `..` if `path.posix.normalize(path.posix.j
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6wwr-g865-f46r
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140249#findings</atom:id>
-    <atom:title>node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain</atom:title>
-    <atom:published>2026-12-02T00:57:44Z</atom:published>
-    <atom:updated>2026-12-02T00:57:45Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140249#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-4pf9-5fpx-xmr6" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary Summary With default options, tar.x() in tar 7.5.5 through 7.5.23 (the latest release) creates a symbolic link that points outside the extraction directory, and raises no warning. The archive needs only a directory and two symlinks. This breaks the README's listed protection that "Link and SymbolicLink entries are not allowed to target locations outside of the extraction folder." This is not the TOCTOU case (no one but tar touches the extraction folder) and not an old version: it reproduces on 7.5.23 and on main (eb92e17), with default options. ### Details x/ Directory x/y -&gt; .. (resolves to cwd: allowed) l -&gt; x/y/../secret.txt (checked as cwd/x/secret.txt; really cwd/../secret.txt) - [STRIPABSOLUTEPATH] validates the lexically normalized linkpath, x/secret.txt, which is inside cwd. - [SYMLINK] runs ENSURE_NO_SYMLINK on path.resolve(...) of the linkpath, which also removes y/
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4pf9-5fpx-xmr6
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140250#findings</atom:id>
-    <atom:title>node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)</atom:title>
-    <atom:published>2026-12-02T00:54:08Z</atom:published>
-    <atom:updated>2026-12-02T00:54:09Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140250#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3wwj-8j6r-q339" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary With default options, `tar.x()` in `tar@7.5.22` (and every release since 7.5.5) extracts a symbolic link that resolves outside the extraction directory when the link target passes through another symlink from the same archive and then uses `..`  -  for example `sub/up -&gt; ..` followed by `esc -&gt; sub/up/..`. Both symlink-target checks collapse `..` lexically before considering symlinks, so the intermediate symlink is never seen, while the kernel resolves it before applying `..`. With enough nesting the extracted link resolves to `/`. This breaks the README guarantee that "`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction folder", and gives any application that later reads or writes extracted paths file read/write outside the extraction root (the same impact model as GHSA-9ppj-qmqm-q256). It is a regression of the containment added f
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3wwj-8j6r-q339
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140251#findings</atom:id>
-    <atom:title>node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path</atom:title>
-    <atom:published>2026-12-02T00:50:20Z</atom:published>
-    <atom:updated>2026-12-02T00:50:22Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140251#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-98v3-7xjr-fg83" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary An unauthenticated remote-input denial of service allows a crafted tar archive of about 1.5 KB to permanently and silently hang node-tar's default asynchronous extraction. When a `Link` or `SymbolicLink` entry has a `linkpath` that is an ancestor (or descendant) directory of the entry's own `path`, the internal path-reservation queue enters an unsatisfiable state. The promise returned by `tar.x()` / `tar.extract()` never resolves or rejects, the stream never emits `end` / `finish` / `close`, and no warning is raised. Every entry after the poison entry is silently skipped. ### Details Async `Unpack` serialises filesystem work through `PathReservations` (`src/path-reservations.ts`). `reserve([entry.path, entry.linkpath], fn)` registers each reserved path as a plain function at that path's queue key, and every ancestor directory of each path as a `Set&lt;Handler&gt;` at that directory
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-98v3-7xjr-fg83
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-jwjq-c2gw-w78m#findings</atom:id>
-    <atom:title>Malicious code in executor-engine (PyPI)</atom:title>
-    <atom:published>2026-12-01T23:14:47Z</atom:published>
-    <atom:updated>2026-12-01T23:14:48Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-jwjq-c2gw-w78m#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-jwjq-c2gw-w78m" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: Part of the "Hades" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of executor-engine were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-jwjq-c2gw-w78m
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-2cv2-jjxv-85fg#findings</atom:id>
-    <atom:title>Malicious code in funcdesc (PyPI)</atom:title>
-    <atom:published>2026-12-01T23:10:06Z</atom:published>
-    <atom:updated>2026-12-01T23:10:07Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-2cv2-jjxv-85fg#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2cv2-jjxv-85fg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: Part of the "Hades" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of funcdesc were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-2cv2-jjxv-85fg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85259#findings</atom:id>
-    <atom:title>A Code Injection vulnerability in automated triage workflows in Google Gemini CLI and run-gemini...</atom:title>
-    <atom:published>2026-12-01T21:31:07Z</atom:published>
-    <atom:updated>2026-12-01T21:31:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85259#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g6vw-c6rx-j9ph" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: A Code Injection vulnerability in automated triage workflows in Google Gemini CLI and run-gemini-cli GitHub Action versions prior to 2026-05-12 on GitHub Actions allows an unauthenticated remote attacker to execute arbitrary commands or read sensitive files using crafted GitHub issue inputs.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g6vw-c6rx-j9ph
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140252#findings</atom:id>
-    <atom:title>node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)</atom:title>
-    <atom:published>2026-12-01T19:27:34Z</atom:published>
-    <atom:updated>2026-12-01T19:27:35Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140252#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-25mm-r35j-6hgm" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whose target does not exist (one 512-byte entry), emits a `TAR_ENTRY_ERROR` warning and then hangs the stream. Consumers that await stream completion hang indefinitely on hostile or merely damaged input, with no error to catch because the warning is non-fatal by design. ### Details `Unpack` (async) brackets each entry's filesystem work with `[PEND]()` / `[UNPEND]()` to hold the stream open until every entry settles; `[MAYBECLOSE]` emits completion only when `PENDING === 0`: ```ts // src/unpack.ts:244-246 [MAYBECLOSE]() { if (this[ENDED] &amp;&amp; this[PENDING] === 0) { /* emit prefinish/finish/end */ } }
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-25mm-r35j-6hgm
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140001#findings</atom:id>
-    <atom:title>websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames</atom:title>
-    <atom:published>2026-12-01T19:12:33Z</atom:published>
-    <atom:updated>2026-12-01T19:12:36Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140001#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7487-9gcw-9w8w" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames. ### Details The WebSocket protocol allows messages to be delivered as a series of "fragment" frames. `websocket-driver` buffers all the individual fragments it receives and then concatenates them all when the final fragment is received. By sending a stream of zero-length fragment frames, a client can make the driver store a growing array of zero-length `Buffer` objects in memory, eventually causing it to run out of heap space. This has been mitigated by discarding zero-length fragments when buffering, and by concatenating all received buffers when the number received reaches a certain amount, specifically 1,000,000. websocket-driver does not concatenate buffers on every received frame as this woul
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7487-9gcw-9w8w
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140002#findings</atom:id>
-    <atom:title>websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed</atom:title>
-    <atom:published>2026-12-01T19:10:56Z</atom:published>
-    <atom:updated>2026-12-01T19:11:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140002#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-v674-7268-hvqh" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection. ### Details When used as documented, a server handles WebSocket connections by piping all bytes received over a TCP socket into the `driver` object provided by this library. On receipt of a WebSocket close frame, the driver emits a `close` event, which the caller should handle by closing the TCP socket. However, since TCP allows sockets to remain half-open, the client can keep its side of the socket open and keep sending data. Due to the state the driver enters after the `close` event, this data will be buffered in memory but never consumed by the parser. An attacker can exploit this by sending an indefinite strea
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-v674-7268-hvqh
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings</atom:id>
-    <atom:title>python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings</atom:title>
-    <atom:published>2026-12-01T19:08:01Z</atom:published>
-    <atom:updated>2026-12-01T19:08:02Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3qgw-g8j9-rcg4" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary `python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines: ```python _LAST_NUMBER = re.compile(r"(?:[^\d]*(\d+)[^\d]*)+") ``` The pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\d]*(\d+)[^\d]*)+` contains two unbounded `[^\d]*` quantifiers plus `\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition. The vulnerability is reachable end to end through the pu
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3qgw-g8j9-rcg4
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140102#findings</atom:id>
-    <atom:title>http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)</atom:title>
-    <atom:published>2026-12-01T18:41:09Z</atom:published>
-    <atom:updated>2026-12-01T18:41:11Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140102#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-hvp5-3mrg-q5hg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Proof of concept 1. run `gateway.js` ```js import http from "http"; import { createProxyMiddleware } from "http-proxy-middleware"; const neverTrigger = () =&gt; console.log("neverTrigger"); const proxy = createProxyMiddleware({ target: "http://example.com", pathFilter: "/ws", ws: true, on: { error: neverTrigger } }); const server = http.createServer((req, res) =&gt; proxy( req, res, () =&gt; res.writeHead(404).end() )); server.on("upgrade", proxy.upgrade); server.on("error", neverTrigger); server.on("clientError", neverTrigger); server.listen(5056, "127.0.0.1"); ``` 2. run `client.js` ```js import net from "net"; const socket = net.connect(5056, "127.0.0.1", () =&gt; { socket.write("GET / HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n"); setTimeout(() =&gt; socket.resetAndDestroy(), 100); }); ``` 3. gateway process crash ``` node:events:505 throw er; // Unhandled '
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hvp5-3mrg-q5hg
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
