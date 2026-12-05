@@ -7,7 +7,346 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 06:32:14 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:32:59 GMT</lastBuildDate>
+    <item>
+      <title>Improper Authentication vulnerability in Apache OpenMeetings.
+
+
+
+This issue affects Apache...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-89194#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-89194#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:18 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Improper Authentication vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. An attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by "guessing" their ID. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-j29m-697v-cwqf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-j29m-697v-cwqf" type="text/html" />
+    </item>
+    <item>
+      <title>Incorrect Authorization vulnerability in Apache OpenMeetings.
+
+
+
+This issue affects Apache...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-81037#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-81037#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:18 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: Incorrect Authorization vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-qqch-6fw8-8hx8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-qqch-6fw8-8hx8" type="text/html" />
+    </item>
+    <item>
+      <title>Incomplete filtering of special elements vulnerability in Apache OpenMeetings.
+
+
+
+This issue...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-80334#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-80334#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:18 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: Incomplete filtering of special elements vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any authenticated user can export and delete any other user's entire private-chat history Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-846x-qpwr-753v
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-846x-qpwr-753v" type="text/html" />
+    </item>
+    <item>
+      <title>Authentication bypass by capture-replay vulnerability in Apache OpenMeetings.
+
+
+
+This issue...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-80257#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-80257#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:17 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Authentication bypass by capture-replay vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Attacker can use "Generate URL" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-g574-2rj2-74mh
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-g574-2rj2-74mh" type="text/html" />
+    </item>
+    <item>
+      <title>node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</guid>
+      <pubDate>Sat, 05 Dec 2026 00:16:01 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk`  -  by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk =&gt; { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the ra
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9239-v992-p74f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-9239-v992-p74f" type="text/html" />
+    </item>
+    <item>
+      <title>istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145372#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145372#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 22:54:05 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.7 (v3.1)
+
+Summary: ### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilo
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-vwc3-94w5-r373
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-vwc3-94w5-r373" type="text/html" />
+    </item>
+    <item>
+      <title>Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144408#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144408#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 22:14:08 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.2 (v3.1)
+
+Summary: ## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank`  -  but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9qc3-h48f-7h96
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-9qc3-h48f-7h96" type="text/html" />
+    </item>
+    <item>
+      <title>websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144303#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144303#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 21:54:48 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary A WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers. ### Details The `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so: ```js server.on('upgrade', (request, socket, body) =&gt; { if (!websocket.isWebSocket(request)) return let driver = websocket.http(request) driver.io.write(body) // set up event listeners... driver.start() }) ``` This API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in us
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mxfr-rg9v-vp3c
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-mxfr-rg9v-vp3c" type="text/html" />
+    </item>
+    <item>
+      <title>websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144302#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144302#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 21:54:20 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-pgmr-8h6h-x8vv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-pgmr-8h6h-x8vv" type="text/html" />
+    </item>
+    <item>
+      <title>Socket.IO: Engine.IO DoS via memory exhaustion</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144306#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144306#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 21:53:24 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests. **This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with direct access could send a request body split into many small chunks, forcing the server to create excessive string objects and causing memory exhaustion. ### Proof of concept ```js import http from "node:http"; import { Server } from "engine.io"; import { Socket } from "engine.io-client"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, async () =&gt; { console.log("Vulnerable server listening on port 3000
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-c8pq-854x-25q2
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-c8pq-854x-25q2" type="text/html" />
+    </item>
+    <item>
+      <title>Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-139934#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-139934#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qmg2-29m3-vhvm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Cloud &amp; identity</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-qmg2-29m3-vhvm" type="text/html" />
+    </item>
+    <item>
+      <title>Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-134747#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-134747#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:15 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any OM user can modify any Room in a system via crafted webservice call. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-w7j2-hff9-x66h
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w7j2-hff9-x66h" type="text/html" />
+    </item>
+    <item>
+      <title>Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings.
+
+
+...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-112162#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-112162#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 09:31:14 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Precondition: this works only against a directory that accepts an unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN, zero-length password). An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-7765-ffm2-mhp3
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7765-ffm2-mhp3" type="text/html" />
+    </item>
+    <item>
+      <title>Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 21:24:58 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.3 (v3.1)
+
+Summary: ### Summary In vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it: - With `'__proto__'`, all three methods write into `Object.prototype`. - With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`. - With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions. `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `me
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-mp7h-j8pr-w35w
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-mp7h-j8pr-w35w" type="text/html" />
+    </item>
+    <item>
+      <title>cross-spawn: Command injection on Windows when the command is not a plain program name or path</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-137197#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-137197#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 19:52:52 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Impact On Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file. The detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file: - the command contains double quotes, e.g. `spawn('"tool.bat"', args)` or `spawn('"tool"', args)`; - the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`; - the command ends wit
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-w3gc-668g-rf8f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w3gc-668g-rf8f" type="text/html" />
+    </item>
+    <item>
+      <title>PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145055#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145055#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 17:19:35 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and praisonai-bot, praisonai-browser, praisonai-code, praisonai-deploy, praisonai-mcp and praisonai-sandbox before 0.2.0 have insecure defaults: built-in servers may bind all interfaces or accept requests without a token, file and fetch helpers lack confinement and private-address checks, and project config files are trusted. Remote attackers can invoke agent tools on exposed servers, access files outside the working folder, or fetch internal addresses, and malicious project config files can start MCP servers or load tool code.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gcvj-f6wp-x4rm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gcvj-f6wp-x4rm" type="text/html" />
+    </item>
+    <item>
+      <title>Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-129109#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-129109#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 18:32:37 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-pr25-2m58-c8mp
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-pr25-2m58-c8mp" type="text/html" />
+    </item>
+    <item>
+      <title>python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings</guid>
+      <pubDate>Tue, 01 Dec 2026 19:08:01 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ## Summary `python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines: ```python _LAST_NUMBER = re.compile(r"(?:[^\d]*(\d+)[^\d]*)+") ``` The pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\d]*(\d+)[^\d]*)+` contains two unbounded `[^\d]*` quantifiers plus `\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition. The vulnerability is reachable end to end through the pu
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3qgw-g8j9-rcg4
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3qgw-g8j9-rcg4" type="text/html" />
+    </item>
     <item>
       <title>In the Linux kernel, the following vulnerability has been resolved:
 
@@ -579,323 +918,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Supply chain</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-qmjc-65wp-7v34" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth  -  uncatchable OOM process kill</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140230#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140230#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 18:33:13 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary node-tar's PathReservations.getDirs() materializes every parent-directory prefix of a given path as individual strings  -  an O(N²) operation. The existing maxDepth guard applies only to entry.path, not to entry.linkpath. A crafted archive with a shallow entry.path and a deeply-nested linkpath bypasses the guard entirely, forcing a catastrophic heap allocation. The resulting V8 OOM is uncatchable  -  try/catch, Promise .catch(), and process.on('uncaughtException') all fail to intercept it. A 181-byte gzip archive is sufficient to instantly kill any Node.js process attempting extraction. ### Details ROOT CAUSE node-tar enforces a maxDepth=1024 segment cap on entry.path via its CHECKPATH routine. This guard is entirely absent for entry.linkpath  -  the target path of a symlink entry. PathReservations.reserve() unconditionally pushes entry.linkpath into its path list without any
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xm6h-2993-3ch9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-xm6h-2993-3ch9" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140231#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140231#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 18:28:28 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary The GHSA-23hp-3jrh-7fp fix (7.5.19, commit 2812e93) aborts when the total decompressed size exceeds `maxDecompressionRatio` times the compressed size. That limits total work, not how much is held in memory at once. When reading from a file, each read chunk is inflated synchronously and its output is buffered in a paused `ReadEntry`, so memory use isn't bounded while staying under the ratio. In the same write, zero-size entries are queued without any limit. ### Details | # | Location | Default options | |---|---|---| | VULN-008 | `src/parse.ts:576-577, 551-555, 343` → `src/read-entry.ts:131` | Yes (`x({file})`, `t({file})`) | | VULN-011 | `src/parse.ts:268-273` (same root cause) | Yes | ### Proof of concept `exploit_tests/test_vuln_008_*` and `_011_` measure memory for a control archive and an attack archive against the unmodified 7.5.22 build. Output is in `exploit_tests/evid
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9hmx-4f52-v64x
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-9hmx-4f52-v64x" type="text/html" />
-    </item>
-    <item>
-      <title>Integer underflow (wrap or wraparound) in Windows Storage Spaces Controller allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-119908#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-119908#findings</guid>
-      <pubDate>Tue, 10 Nov 2026 19:20:11 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Integer underflow (wrap or wraparound) in Windows Storage Spaces Controller allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-119908
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-119908" type="text/html" />
-    </item>
-    <item>
-      <title>n8n has a Sandbox Escape in its JavaScript Task Runner</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-27495#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-27495#findings</guid>
-      <pubDate>Wed, 25 Feb 2026 21:23:15 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ## Impact An authenticated user with permission to create or modify workflows could exploit a vulnerability in the JavaScript Task Runner sandbox to execute arbitrary code outside the sandbox boundary. On instances using internal Task Runners (default runner mode), this could result in full compromise of the n8n host. On instances using external Task Runners, the attacker might gain access to or impact other task executed on the Task Runner. - Task Runners must be enabled using `N8N_RUNNERS_ENABLED=true`. ## Patches The issue has been fixed in n8n versions 2.10.1, 2.9.3, and 1.123.22. Users should upgrade to one of these versions or later to remediate the vulnerability. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Limit workflow creation and editing permissions to fully trusted users only. - Use external ru
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jjpj-p2wh-qf23
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-jjpj-p2wh-qf23" type="text/html" />
-    </item>
-    <item>
-      <title>n8n: Expression Sandbox Escape Leads to RCE</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-27577#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-27577#findings</guid>
-      <pubDate>Wed, 25 Feb 2026 22:05:09 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ## Impact Additional exploits in the expression evaluation of n8n have been identified and patched following [CVE-2025-68613](https://github.com/n8n-io/n8n/security/advisories/GHSA-v98v-ff95-f3cp). An authenticated user with permission to create or modify workflows could abuse crafted expressions in workflow parameters to trigger unintended system command execution on the host running n8n. ## Patches The issues have been fixed in n8n versions 2.10.1, 2.9.3, and 1.123.22. Users should upgrade to one of these versions or later to remediate all known vulnerabilities. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Limit workflow creation and editing permissions to fully trusted users only. - Deploy n8n in a hardened environment with restricted operating system privileges and network access to reduce the impact of
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vpcf-gvg4-6qwr
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vpcf-gvg4-6qwr" type="text/html" />
-    </item>
-    <item>
-      <title>n8n has Potential Remote Code Execution via Merge Node</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-27497#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-27497#findings</guid>
-      <pubDate>Wed, 25 Feb 2026 21:23:30 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ## Impact An authenticated user with permission to create or modify workflows could leverage the Merge node's SQL query mode to execute arbitrary code and write arbitrary files on the n8n server. ## Patches The issues have been fixed in n8n versions 2.10.1, 2.9.3, and 1.123.22. Users should upgrade to one of these versions or later to remediate all known vulnerabilities. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Limit workflow creation and editing permissions to fully trusted users only. - Disable the Merge node by adding `n8n-nodes-base.merge` to the `NODES_EXCLUDE` environment variable. These workarounds do not fully remediate the risk and should only be used as short-term mitigation measures.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-wxx7-mcgf-j869
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-wxx7-mcgf-j869" type="text/html" />
-    </item>
-    <item>
-      <title>Apache Thrift vulnerable to Path Traversal, HTTP Request/Response Splitting, Uncontrolled Resource Consumption</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-43870#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-43870#findings</guid>
-      <pubDate>Tue, 05 May 2026 09:31:55 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.3 (v3.1)
-
-Summary: Origin Validation Error, Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal'), Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Request/Response Splitting'), Uncontrolled Resource Consumption vulnerability in Apache Thrift. This issue affects Apache Thrift: before 0.23.0. Users are recommended to upgrade to version [0.23.0](https://github.com/apache/thrift/releases/tag/v0.23.0), which fixes the issue.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-526f-jxpj-jmg2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-526f-jxpj-jmg2" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-sctp: validate cached peer...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-53246#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-53246#findings</guid>
-      <pubDate>Thu, 25 Jun 2026 09:31:22 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing When a listening SCTP server processes a COOKIE_ECHO chunk, the cached peer INIT chunk embedded after the cookie is parsed and its parameters are later walked by sctp_process_init() using sctp_walk_params(). However, the chunk header length of this cached INIT chunk was not validated against the remaining buffer in the COOKIE_ECHO payload. If the length field is inflated, the parameter walk can run beyond the actual received data, leading to out-of-bounds reads and potential memory corruption during later parameter handling (e.g. STATE_COOKIE processing and kmemdup() copies). Add a bounds check in sctp_unpack_cookie() to ensure the cached INIT chunk length does not exceed the available data in the COOKIE_ECHO buffer before it is used.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-48jv-x8c6-486c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-48jv-x8c6-486c" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140234#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140234#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:45:20 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary Names are cut at the first NUL with `.replace(/\0.*/, '')`. Without the `s` flag, `.` doesn't match `\n`, `\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex for PAX values on the assumption that PAX lines can't contain line terminators. The same regex is also used for ustar names and for GNU long-name/long-link data. ### Details | # | Location | Default options | |---|---|---| | VULN-006 | `src/header.ts:358` (ustar names); `src/parse.ts:390` (GNU `L`), `:397` (GNU `K`, same regex, not tested separately) | Yes (crash in async `x`); `strip` for the differential | | VULN-021 | `src/pax.ts:179` (the GHSA-gvwx fix site): CR, U+2028 and U+2029 still end the match | Yes (crash); `strip` for the differential | ### Proof of concept `exploit_tests/test_vul
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-wpwg-r92p-fjjh
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-wpwg-r92p-fjjh" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140235#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140235#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:38:49 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary node-tar parses POSIX pax extended headers by splitting the header body on every newline and validating each resulting line's length prefix, instead of consuming length-delimited records as the format specifies. A record whose value contains a newline (which occurs legitimately whenever an archived filename contains a newline) is mishandled two ways: the true record is dropped (the entry falls back to its truncated 100-byte header name), and any post-newline fragment that itself forms a self-valid `&lt;length&gt; key=value` line is applied as a real extended-header field. This is a cross-implementation divergence and an arbitrary PAX-field injection primitive (`path`, `size`, `linkpath`, `mode`, `uid`, `gid`, `mtime`) driven by a single attacker-controlled filename or crafted archive. ### Details ```ts // src/pax.ts:151-167 const parseKV = (str) =&gt; str.replace(/\n$/, '').split('\n'
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rgjp-p5j7-w36x
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-rgjp-p5j7-w36x" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140236#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140236#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:38:09 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary The GHSA-vmf3 fix (7.5.16, commit 21a8220) stopped `Header.decode` from applying extended-header values to non-file blocks. `ReadEntry`, however, still copies the PAX `size` onto meta entries (GNU long-name/long-link and PAX headers), and the parser uses that value to decide how many bytes belong to the meta entry. node-tar can therefore frame an archive differently from other tar implementations. Three related places in the same code take sizes or precedence from inconsistent sources. ### Details | # | Issue | Location | Default options | |---|---|---|---| | VULN-001 | `ReadEntry` applies `ex`/`gex` `size` to meta entries, and the parser uses it to frame the meta body. This is what GHSA-vmf3 meant to prevent, through a different code path | `src/read-entry.ts:105-110` → `src/parse.ts:241,246` | Yes (`x`, `t`, `Parser`, `Unpack`, `UnpackSync`) | | VULN-004 | `maxMetaEntrySize
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qv2w-fc3h-pm27
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qv2w-fc3h-pm27" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140238#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140238#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:26:18 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary node-tar's PAX extended-header **record framing is not enforced by byte length**, so a newline embedded in any PAX value is reinterpreted on extraction as a record boundary. This lets an attacker forge arbitrary PAX records (`path`, `linkpath`, `size`, `uid`, ...) for an entry, overriding its real header-derived attributes. In the most damaging case this rewrites an entry's `path`, writing content to a location the archive's structure did not declare. This is distinct from the already-published PAX issues: `GHSA-gvwx-54wh-qm9j` is NUL-byte-in-PAX causing a DoS crash; this report is **newline-in-PAX causing silent record forgery / attribute override**  -  an integrity/path-overwrite primitive, not a crash. Verified end-to-end: overwriting `package.json` inside an installed npm package and executing an injected `postinstall` on a real Windows machine. ### Details ## Affected ve
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mpg7-vg3p-wc3m
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-mpg7-vg3p-wc3m" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140239#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140239#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:25:07 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ## Summary A tar archive with a **Global Extended Header** (PAX type `g`) with a `linkpath` field injects that value into every entry returned by `tar.Parser` , including plain `File` and `Directory` entries, with **zero warnings under `strict: true`**. This happens because `header.js`'s `#slurp()` correctly excludes `linkpath` from global headers, but `read-entry.js`'s `#slurp()` does not apply the same filter. Any application that consumes `tar.Parser` or `tar.list()` directly and uses `entry.linkpath` to build paths or create symlinks, without revalidating the value, can be made to read or write files outside the intended directory via a crafted symlink. --- ## Details There are two separate `#slurp()` implementations apply Global Extended Header (`g`-type) fields to parsed state, and they filter different fields. In `src/header.js`, `#slurp(ex, gex = false)` **correctly** excludes `l
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-ffhw-4r4q-5cwv
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-ffhw-4r4q-5cwv" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140240#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140240#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:23:10 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary The GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply to `linkpath`, nor to long components within the depth limit. Reservation state and some caches are also never released for the life of an extraction. ### Details | # | Issue | Location | Default options | |---|---|---|---| | VULN-002 | `linkpath` has no depth or length bound and is reserved for every entry type. `getDirs` cost is quadratic in its length, so an archive of a few hundred bytes compressed aborts the Node process | `src/path-reservations.ts:25-38`, via `src/unpack.ts:729-734` | Yes (async `x`/`Unpack`) | | VULN-023 | Within `maxDepth`, very long components make the same `getDirs` 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7c32-79xj-j3jp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-7c32-79xj-j3jp" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140241#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140241#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:15:55 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary An unauthenticated remote-input denial of service allows a four-byte file to crash any process that lists or extracts it with node-tar's asynchronous file API, on any Node runtime without native zlib zstd support (Node 18.x, 20.x, 21.x, 22.0-22.14, 23.0-23.7, all of which satisfy the package's declared `engines: node &gt;= 18`). node-tar's default-enabled compression sniffing detects the zstd magic (`28 b5 2f fd`) and constructs `new ZstdDecompress({})` with no error handling. On a runtime without the zstd binding, minizlib's constructor throws a `TypeError` synchronously inside the file-read stream's data callback, so the async `tar.t()` / `tar.x()` promise never settles and the exception is uncaught, killing the process. ### Details `Parser.write()` sniffs the first bytes of every input and, on the zstd magic, constructs the decompressor unguarded: ```ts // src/parse.ts:547-55
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-72fp-85cc-g945
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-72fp-85cc-g945" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140242#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140242#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:14:32 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ## Summary `tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\n` is coerced to the JavaScript number `Infinity` and accepted, because the only guard on the value is a `&gt;= 0` check and `Infinity &gt;= 0` is true. The non-finite size then propagates into the entry-body state machine and, when the entry is re-packed, into numeric header encoding. Any process that parses, extracts, lists, or re-packs an attacker-supplied archive is affected; no authentication or non-default configuration is required. ## Root Cause The PAX key/value parser assigns the `size` field after a check that was designed only to reject negative values. It never checks that the coerced number is finite or a safe integer, so `Infinity` (and other non-finite 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-ph3c-p786-j4rp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-ph3c-p786-j4rp" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140244#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140244#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:10:55 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary node-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -&gt; .` is accepted because its target is cwd. Entry 2 `s2 -&gt; s1/../secret.txt` resolves lexically to `&lt;cwd&gt;/secret.txt` and is accepted too. On disk the kernel resolves `s1` to cwd first and then applies `..`, so `s2` points to `&lt;cwd&gt;/../secret.txt`, outside the extraction root. Repeating `s1/` climbs further. node-tar rejects the direct form (`../secret.txt` gives TAR_ENTRY_ERROR), so it treats outside-pointing symlinks as in scope. This bypasses the linkpath containment added for GHSA-8qq5-rm4j-mr97 and related advisories. ### Affected tar 7.5.22 (latest). `src/unpack.ts`, the `[STRIPABSOLUTEPATH]` normalize/startsWith('../') check and the `[SYMLINK]` path (`dist/esm/unpack.js` around lin
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mhqm-9wj8-w7r4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-mhqm-9wj8-w7r4" type="text/html" />
-    </item>
-    <item>
-      <title>node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140245#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140245#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 01:09:38 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary A relative symlink linkpath is validated against path.posix.dirname(entry.path) but created at path.resolve(cwd, entry.path). An entry named 'x/.' shifts the check's base one level shallower, so one '..' is absorbed by the check and the link still escapes the extraction directory, with default options and no warning. Regression in 7.5.5-7.5.22 (introduced by the #450 fix). ### Details ### Mechanism `[STRIPABSOLUTEPATH]` resolves a relative `linkpath` against `path.posix.dirname(entry.path)` (`src/unpack.ts:286`), but the link is created at `path.resolve(cwd, entry.path)` (`src/unpack.ts:359`). For an entry name ending in `/.`, `dirname` returns a base one level shallower than the directory the link is actually created in. The check therefore normalises `x/../outside/secret.txt` to `outside/secret.txt`, which passes `startsWith('../')` at `:291`, while the kernel resolves the 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jmj2-9c5q-vw73
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-jmj2-9c5q-vw73" type="text/html" />
     </item>
   </channel>
 </rss>

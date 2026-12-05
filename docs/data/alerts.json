@@ -3,11 +3,12 @@
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-105479",
-        "GHSA-cjv4-3h62-234p"
+        "CVE-2026-129109",
+        "GHSA-pr25-2m58-c8mp"
       ],
       "attention_score": 75,
       "categories": [
+        "containers",
         "infrastructure"
       ],
       "cvss": null,
@@ -15,118 +16,249 @@
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-105479",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-129109",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
+        "Kubernetes",
         "Linux"
       ],
-      "modified": "2026-12-03T21:33:06Z",
+      "modified": "2026-12-04T18:32:42Z",
       "priority": "review",
-      "published": "2026-12-03T21:33:01Z",
+      "published": "2026-12-04T18:32:37Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-cjv4-3h62-234p"
+          "url": "https://github.com/advisories/GHSA-pr25-2m58-c8mp"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "A vulnerability in the Veeam Updater component of Veeam Backup & Replication on Linux-based backup servers and the Veeam Software Appliance allows an attacker who holds an Updater token to execute arbitrary commands as root. Files inside an uploaded update bundle are processed before the bundle signature is validated.",
-      "title": "A vulnerability in the Veeam Updater component of Veeam Backup & Replication on Linux-based...",
-      "why_it_matters": "A vulnerability in the Veeam Updater component of Veeam Backup & Replication on Linux-based backup servers and the Veeam Software Appliance allows an attacker who holds an Updater token to execute arbitrary commands as root. Files inside an uploaded update bundle are processed before the bundle signature is validated."
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b",
+      "title": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds...",
+      "why_it_matters": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b"
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-93027",
-        "GHSA-2484-qcpq-62rm"
+        "CVE-2026-145055",
+        "GHSA-gcvj-f6wp-x4rm"
       ],
       "attention_score": 75,
       "categories": [
-        "infrastructure"
+        "applications",
+        "dependencies"
       ],
-      "cvss": null,
-      "cvss_version": "",
+      "cvss": 9.8,
+      "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-93027",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-145055",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
-        "Linux"
+        "npm"
       ],
-      "modified": "2026-12-03T21:33:15Z",
+      "modified": "2026-12-04T18:32:43Z",
       "priority": "review",
-      "published": "2026-12-03T21:33:04Z",
+      "published": "2026-12-04T17:19:35.507",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-2484-qcpq-62rm"
+          "url": "https://github.com/advisories/GHSA-gcvj-f6wp-x4rm"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145055"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "A vulnerability in Veeam Backup & Replication allows an authenticated user with the Backup Viewer role to cause a stored SSH credential to authenticate to an attacker-controlled server, and allows a user with the Backup Operator role to execute arbitrary commands with root privileges on managed Linux hosts using stored credentials, due to missing authorization checks on SSH connector interfaces of the backup service. This issue exists because of an incomplete fix for CVE-2026-21670.",
-      "title": "A vulnerability in Veeam Backup & Replication allows an authenticated user with the Backup Viewer...",
-      "why_it_matters": "A vulnerability in Veeam Backup & Replication allows an authenticated user with the Backup Viewer role to cause a stored SSH credential to authenticate to an attacker-controlled server, and allows a user with the Backup Operator role to execute arbitrary commands with root privileges on managed Linux hosts using stored credentials, due to missing authorization checks on SSH connector interfaces of the backup service. This issue exists because of an incomplete fix for CVE-2026-21670."
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and praisonai-bot, praisonai-browser, praisonai-code, praisonai-deploy, praisonai-mcp and praisonai-sandbox before 0.2.0 have insecure defaults: built-in servers may bind all interfaces or accept requests without a token, file and fetch helpers lack confinement and private-address checks, and project config files are trusted. Remote attackers can invoke agent tools on exposed servers, access files outside the working folder, or fetch internal addresses, and malicious project config files can start MCP servers or load tool code.",
+      "title": "PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and...",
+      "why_it_matters": "PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and praisonai-bot, praisonai-browser, praisonai-code, praisonai-deploy, praisonai-mcp and praisonai-sandbox before 0.2.0 have insecure defaults: built-in servers may bind all interfaces or accept requests without a token, file and fetch helpers lack confinement and private-address checks, and project config files are trusted. Remote attackers can invoke agent tools on exposed servers, access files outside the working folder, or fetch internal addresses, and malicious project config files can start MCP servers or load tool code."
     },
     {
       "affected": [
-        "dompurify"
+        "cross-spawn"
       ],
       "aliases": [
-        "CVE-2026-144292",
-        "GHSA-hrxw-jjj6-2g2j"
+        "CVE-2026-137197",
+        "GHSA-w3gc-668g-rf8f"
       ],
       "attention_score": 55,
       "categories": [
-        "applications",
         "dependencies"
       ],
-      "cvss": null,
-      "cvss_version": "",
+      "cvss": 8.1,
+      "cvss_version": "3.1",
       "ecosystems": [
         "npm"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-144292",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-137197",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-03T23:56:53Z",
+      "modified": "2026-12-04T19:52:52Z",
       "priority": "review",
-      "published": "2026-12-03T23:56:52Z",
+      "published": "2026-12-04T19:52:52Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact On Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file. The detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file: - the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`; - the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`; - the command ends wit",
+      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "why_it_matters": "### Impact On Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file. The detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file: - the command contains double quotes, e.g. `spawn('\"tool.bat\"', args)` or `spawn('\"tool\"', args)`; - the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`; - the command ends wit"
+    },
+    {
+      "affected": [
+        "@intlify/vue-i18n-core",
+        "petite-vue-i18n",
+        "vue-i18n",
+        "vue-i18n-bridge"
+      ],
+      "aliases": [
+        "CVE-2026-144409",
+        "GHSA-mp7h-j8pr-w35w"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "containers"
+      ],
+      "cvss": 7.3,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-144409",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-04T21:25:00Z",
+      "priority": "review",
+      "published": "2026-12-04T21:24:58Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
+          "url": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary With `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution. The attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose. Reproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection. ### Details SAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the c",
-      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
-      "why_it_matters": "### Summary With `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution. The attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose. Reproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection. ### Details SAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the c"
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "### Summary In vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it: - With `'__proto__'`, all three methods write into `Object.prototype`. - With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`. - With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions. `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `me",
+      "title": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "why_it_matters": "### Summary In vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it: - With `'__proto__'`, all three methods write into `Object.prototype`. - With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`. - With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions. `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `me"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-134747",
+        "GHSA-w7j2-hff9-x66h"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-134747",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-04T21:32:21Z",
+      "priority": "review",
+      "published": "2026-11-30T09:31:15Z",
+      "security_topics": [
+        "Authentication & authorization"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-w7j2-hff9-x66h"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any OM user can modify any Room in a system via crafted webservice call. Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache...",
+      "why_it_matters": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any OM user can modify any Room in a system via crafted webservice call. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-112162",
+        "GHSA-7765-ffm2-mhp3"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-112162",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-04T21:32:21Z",
+      "priority": "review",
+      "published": "2026-11-30T09:31:14Z",
+      "security_topics": [
+        "Authentication & authorization"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7765-ffm2-mhp3"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Precondition: this works only against a directory that accepts an unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN, zero-length password). An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password. Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings.\n\n\n...",
+      "why_it_matters": "Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Precondition: this works only against a directory that accepts an unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN, zero-length password). An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
     },
     {
       "affected": [
-        "mongoose"
+        "engine.io"
       ],
       "aliases": [
-        "CVE-2026-142596",
-        "GHSA-xfcm-rmv3-crmq"
+        "CVE-2026-144306",
+        "GHSA-c8pq-854x-25q2"
       ],
       "attention_score": 55,
       "categories": [
-        "dependencies"
+        "dependencies",
+        "infrastructure"
       ],
       "cvss": 7.5,
       "cvss_version": "3.1",
@@ -135,35 +267,211 @@
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-142596",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-144306",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-04T00:02:39Z",
+      "modified": "2026-12-04T21:53:25Z",
       "priority": "review",
-      "published": "2026-12-04T00:02:36Z",
+      "published": "2026-12-04T21:53:24Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests. **This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with direct access could send a request body split into many small chunks, forcing the server to create excessive string objects and causing memory exhaustion. ### Proof of concept ```js import http from \"node:http\"; import { Server } from \"engine.io\"; import { Socket } from \"engine.io-client\"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, async () => { console.log(\"Vulnerable server listening on port 3000",
+      "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
+      "why_it_matters": "### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests. **This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with direct access could send a request body split into many small chunks, forcing the server to create excessive string objects and causing memory exhaustion. ### Proof of concept ```js import http from \"node:http\"; import { Server } from \"engine.io\"; import { Socket } from \"engine.io-client\"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, async () => { console.log(\"Vulnerable server listening on port 3000"
+    },
+    {
+      "affected": [
+        "websocket-driver"
+      ],
+      "aliases": [
+        "CVE-2026-144302",
+        "GHSA-pgmr-8h6h-x8vv"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-144302",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-04T21:54:20Z",
+      "priority": "review",
+      "published": "2026-12-04T21:54:20Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq"
+          "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Since Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled. Mongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0. ### Details Given: ```javascript const User = mongoose.model('User', new Schema({ name: String, password: { type: String, select: false }, profile: { bio: String, ssn: { type: String, select: false } }, secrets: { type: Map, of: String, select: false }, recoveryCodes: { type: [String], select: false }, tags: [String], comments: [{ text: String, se",
-      "title": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
-      "why_it_matters": "### Summary Since Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled. Mongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0. ### Details Given: ```javascript const User = mongoose.model('User', new Schema({ name: String, password: { type: String, select: false }, profile: { bio: String, ssn: { type: String, select: false } }, secrets: { type: Map, of: String, select: false }, recoveryCodes: { type: [String], select: false }, tags: [String], comments: [{ text: String, se"
+      "summary": "### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "why_it_matters": "### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-"
     },
     {
       "affected": [
-        "cross-spawn"
+        "websocket-driver"
       ],
       "aliases": [
-        "CVE-2026-137198",
-        "GHSA-m6qr-m48x-3xhh"
+        "CVE-2026-144303",
+        "GHSA-mxfr-rg9v-vp3c"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-144303",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-04T21:54:49Z",
+      "priority": "review",
+      "published": "2026-12-04T21:54:48Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary A WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers. ### Details The `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so: ```js server.on('upgrade', (request, socket, body) => { if (!websocket.isWebSocket(request)) return let driver = websocket.http(request) driver.io.write(body) // set up event listeners... driver.start() }) ``` This API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in us",
+      "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "why_it_matters": "### Summary A WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers. ### Details The `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so: ```js server.on('upgrade', (request, socket, body) => { if (!websocket.isWebSocket(request)) return let driver = websocket.http(request) driver.io.write(body) // set up event listeners... driver.start() }) ``` This API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in us"
+    },
+    {
+      "affected": [
+        "@intlify/core",
+        "@intlify/core-base",
+        "@intlify/shared",
+        "@intlify/vue-i18n-core",
+        "petite-vue-i18n",
+        "vue-i18n"
+      ],
+      "aliases": [
+        "CVE-2026-144408",
+        "GHSA-9qc3-h48f-7h96"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.2,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-144408",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-04T22:14:09Z",
+      "priority": "review",
+      "published": "2026-12-04T22:14:08Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank`  -  but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//",
+      "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "why_it_matters": "## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank`  -  but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `\"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `//"
+    },
+    {
+      "affected": [
+        "istio.io/istio"
+      ],
+      "aliases": [
+        "CVE-2026-145372",
+        "GHSA-vwc3-94w5-r373"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 7.7,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "go"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-145372",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "Kubernetes"
+      ],
+      "modified": "2026-12-04T22:54:06Z",
+      "priority": "review",
+      "published": "2026-12-04T22:54:05Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilo",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "why_it_matters": "### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilo"
+    },
+    {
+      "affected": [
+        "tar"
+      ],
+      "aliases": [
+        "CVE-2026-140229",
+        "GHSA-9239-v992-p74f"
       ],
       "attention_score": 55,
       "categories": [
@@ -176,180 +484,182 @@
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-137198",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-140229",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-04T00:14:11Z",
+      "modified": "2026-12-05T00:16:04Z",
       "priority": "review",
-      "published": "2026-12-04T00:14:09Z",
-      "security_topics": [],
+      "published": "2026-12-05T00:16:01Z",
+      "security_topics": [
+        "Denial of service"
+      ],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Impact On Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote. Since `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones: ```js const spawn = require('cross-spawn'); // On Windows, the program received two arguments: `x\\\\` and `--evil` spawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']); ``` The caller can't tell: the command still exits successful",
-      "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-      "why_it_matters": "### Impact On Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote. Since `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones: ```js const spawn = require('cross-spawn'); // On Windows, the program received two arguments: `x\\\\` and `--evil` spawn.sync('foo.cmd', ['x\\\\\\\\\" --evil']); ``` The caller can't tell: the command still exits successful"
+      "summary": "### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk`  -  by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk => { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the rati",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "why_it_matters": "### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk`  -  by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk => { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the rati"
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-118743",
-        "GHSA-cgmq-5fr9-9gvc"
+        "CVE-2026-80334",
+        "GHSA-846x-qpwr-753v"
       ],
       "attention_score": 75,
       "categories": [
-        "infrastructure"
+        "containers"
       ],
-      "cvss": 9.6,
+      "cvss": 9.1,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-118743",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-80334",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
-        "Microsoft"
+        "Docker"
       ],
-      "modified": "2026-12-04T00:31:33Z",
+      "modified": "2026-12-05T00:32:59Z",
       "priority": "review",
-      "published": "2026-12-04T00:31:32Z",
+      "published": "2026-11-30T09:31:18Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-846x-qpwr-753v"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Incomplete filtering of special elements vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any authenticated user can export and delete any other user's entire private-chat history Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Incomplete filtering of special elements vulnerability in Apache OpenMeetings.\n\n\n\nThis issue...",
+      "why_it_matters": "Incomplete filtering of special elements vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any authenticated user can export and delete any other user's entire private-chat history Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-81037",
+        "GHSA-qqch-6fw8-8hx8"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-81037",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-05T00:32:59Z",
+      "priority": "review",
+      "published": "2026-11-30T09:31:18Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-qqch-6fw8-8hx8"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Incorrect Authorization vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room. Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Incorrect Authorization vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache...",
+      "why_it_matters": "Incorrect Authorization vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-80257",
+        "GHSA-g574-2rj2-74mh"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-80257",
+      "last_seen": "2026-12-05T07:47:23Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-05T00:32:59Z",
+      "priority": "review",
+      "published": "2026-11-30T09:31:17Z",
       "security_topics": [
-        "Privilege escalation"
+        "Authentication & authorization"
       ],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-cgmq-5fr9-9gvc"
+          "url": "https://github.com/advisories/GHSA-g574-2rj2-74mh"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.",
-      "title": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate...",
-      "why_it_matters": "Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network."
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Authentication bypass by capture-replay vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Attacker can use \"Generate URL\" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user. Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Authentication bypass by capture-replay vulnerability in Apache OpenMeetings.\n\n\n\nThis issue...",
+      "why_it_matters": "Authentication bypass by capture-replay vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Attacker can use \"Generate URL\" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-143152",
-        "GHSA-6545-rm8g-rqmv"
+        "CVE-2026-89194",
+        "GHSA-j29m-697v-cwqf"
       ],
       "attention_score": 75,
       "categories": [
-        "infrastructure"
+        "containers"
       ],
       "cvss": 9.8,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-143152",
-      "last_seen": "2026-12-04T13:26:50Z",
+      "first_seen": "2026-12-05T07:47:23Z",
+      "id": "CVE-2026-89194",
+      "last_seen": "2026-12-05T07:47:23Z",
       "matched_topics": [
-        "Linux"
+        "Docker"
       ],
-      "modified": "2026-12-04T06:31:09Z",
+      "modified": "2026-12-05T00:32:59Z",
       "priority": "review",
-      "published": "2026-12-03T12:31:06Z",
+      "published": "2026-11-30T09:31:18Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6545-rm8g-rqmv"
+          "url": "https://github.com/advisories/GHSA-j29m-697v-cwqf"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not coalesce...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-143156",
-        "GHSA-qxjq-mv76-3vcv"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-143156",
-      "last_seen": "2026-12-04T13:26:50Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-04T06:31:09Z",
-      "priority": "review",
-      "published": "2026-12-03T12:31:06Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-qxjq-mv76-3vcv"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxprtrdma: serialize...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-143211",
-        "GHSA-vwmw-95v6-gfx7"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.3,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-04T13:26:50Z",
-      "id": "CVE-2026-143211",
-      "last_seen": "2026-12-04T13:26:50Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-04T06:32:14Z",
-      "priority": "review",
-      "published": "2026-12-03T12:31:08Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-vwmw-95v6-gfx7"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\").",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nptp: kvm: x86: Leak...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\")."
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Improper Authentication vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. An attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by \"guessing\" their ID. Users are recommended to upgrade to version 9.2.0, which fixes the issue.",
+      "title": "Improper Authentication vulnerability in Apache OpenMeetings.\n\n\n\nThis issue affects Apache...",
+      "why_it_matters": "Improper Authentication vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. An attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by \"guessing\" their ID. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
     }
   ],
-  "generated_at": "2026-12-04T13:26:50Z",
+  "generated_at": "2026-12-05T07:47:23Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
