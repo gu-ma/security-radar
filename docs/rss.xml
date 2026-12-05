@@ -7,7 +7,26 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 05 Dec 2026 00:32:59 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 17:07:01 GMT</lastBuildDate>
+    <item>
+      <title>n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings</guid>
+      <pubDate>Wed, 22 Jul 2026 17:56:35 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ## Impact A TOCTOU race condition in the Git node's `clone` operation lets an authenticated user bypass its path restrictions by swapping a directory for a symlink after the path is validated but before the clone runs. This plants a crafted repository in the community node directory, which n8n loads as a custom node on the next restart, and since nodes execute JavaScript, this yields arbitrary code execution on the server. Both self-hosted and cloud instances are affected, where authenticated users can create and run workflows using the Git node. ## Patches Users should upgrade to the patched version once available to remediate the vulnerability. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Restrict n8n instance access to fully trusted users only. - Disable the Git node by adding `n8n-nodes-base.git` to the
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g3r5-9h93-4j2c
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-g3r5-9h93-4j2c" type="text/html" />
+    </item>
     <item>
       <title>Improper Authentication vulnerability in Apache OpenMeetings.
 
@@ -900,24 +919,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Supply chain</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-298x-3jqf-3wvc" type="text/html" />
-    </item>
-    <item>
-      <title>Malicious code in magique (PyPI)</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-qmjc-65wp-7v34#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-qmjc-65wp-7v34#findings</guid>
-      <pubDate>Wed, 02 Dec 2026 20:48:19 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: Part of the "Hades" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-qmjc-65wp-7v34
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Supply chain</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qmjc-65wp-7v34" type="text/html" />
     </item>
   </channel>
 </rss>

@@ -8,7 +8,27 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-05T00:32:59Z</atom:updated>
+  <atom:updated>2026-12-05T17:07:01Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings</atom:id>
+    <atom:title>n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution</atom:title>
+    <atom:published>2026-07-22T17:56:35Z</atom:published>
+    <atom:updated>2026-12-05T17:07:01Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g3r5-9h93-4j2c" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Impact A TOCTOU race condition in the Git node's `clone` operation lets an authenticated user bypass its path restrictions by swapping a directory for a symlink after the path is validated but before the clone runs. This plants a crafted repository in the community node directory, which n8n loads as a custom node on the next restart, and since nodes execute JavaScript, this yields arbitrary code execution on the server. Both self-hosted and cloud instances are affected, where authenticated users can create and run workflows using the Git node. ## Patches Users should upgrade to the patched version once available to remediate the vulnerability. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Restrict n8n instance access to fully trusted users only. - Disable the Git node by adding `n8n-nodes-base.git` to the
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g3r5-9h93-4j2c
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-89194#findings</atom:id>
     <atom:title>Improper Authentication vulnerability in Apache OpenMeetings.
@@ -946,25 +966,6 @@ Summary: Part of the "Hades" wave of the Shai-Hulud supply-chain campaign. On 20
 Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
 
 Original advisory: https://github.com/advisories/GHSA-298x-3jqf-3wvc
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-qmjc-65wp-7v34#findings</atom:id>
-    <atom:title>Malicious code in magique (PyPI)</atom:title>
-    <atom:published>2026-12-02T20:48:19Z</atom:published>
-    <atom:updated>2026-12-02T20:48:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-qmjc-65wp-7v34#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qmjc-65wp-7v34" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: Part of the "Hades" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attempts self-propagation. This entry is a summary; behavior may not be fully characterized here. See the linked references for detailed analysis and indicators of compromise.
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-qmjc-65wp-7v34
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />

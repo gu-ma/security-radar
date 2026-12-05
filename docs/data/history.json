@@ -1,5 +1,53 @@
 [
   {
+    "duration_seconds": 17.13,
+    "finished_at": "2026-12-05T20:30:21Z",
+    "new_relevant_alerts": 0,
+    "result": "healthy",
+    "run_url": "https://github.com/gu-ma/security-radar/actions/runs/47565727807",
+    "source_errors": [],
+    "sources": {
+      "cisa_kev": {
+        "consecutive_failures": 0,
+        "count": 4,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-05T20:30:04Z",
+        "last_success": "2026-12-05T20:30:04Z",
+        "state": "ok"
+      },
+      "github_advisories": {
+        "consecutive_failures": 0,
+        "count": 179,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-05T20:30:04Z",
+        "last_success": "2026-12-05T20:30:04Z",
+        "state": "ok"
+      },
+      "nist_nvd": {
+        "consecutive_failures": 0,
+        "count": 33,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-05T20:30:04Z",
+        "last_success": "2026-12-05T20:30:04Z",
+        "state": "ok"
+      },
+      "redhat_quay": {
+        "consecutive_failures": 0,
+        "count": 2,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-05T20:30:04Z",
+        "last_success": "2026-12-05T20:30:04Z",
+        "state": "ok"
+      }
+    },
+    "started_at": "2026-12-05T20:30:04Z",
+    "stored_records": 1847
+  },
+  {
     "duration_seconds": 6.83,
     "finished_at": "2026-12-05T07:47:30Z",
     "new_relevant_alerts": 16,
