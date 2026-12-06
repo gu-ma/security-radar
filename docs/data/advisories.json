@@ -19,7 +19,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-139934",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -114,7 +114,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-144304",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Python",
       "Quay"
@@ -346,7 +346,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-80325",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T05:19:42.103",
     "priority": "information",
@@ -392,7 +392,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-80326",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T21:32:21Z",
     "priority": "information",
@@ -435,7 +435,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-19T20:38:33Z",
     "id": "CVE-2026-133323",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:17:58.523",
     "priority": "information",
@@ -484,7 +484,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-19T20:38:33Z",
     "id": "CVE-2026-133303",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:17:57.667",
     "priority": "information",
@@ -2031,7 +2031,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-145492",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Quay"
     ],
@@ -2070,7 +2070,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-87887",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T00:00:00Z",
     "priority": "information",
@@ -2962,6 +2962,378 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-143211",
+      "GHSA-vwmw-95v6-gfx7"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-04T13:26:50Z",
+    "id": "CVE-2026-143211",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:32:39Z",
+    "priority": "review",
+    "published": "2026-12-03T12:31:08Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-vwmw-95v6-gfx7"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\").",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nptp: kvm: x86: Leak...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\")."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-143152",
+      "GHSA-6545-rm8g-rqmv"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-04T13:26:50Z",
+    "id": "CVE-2026-143152",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:32:16Z",
+    "priority": "review",
+    "published": "2026-12-03T12:31:06Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-6545-rm8g-rqmv"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not coalesce...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che"
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-143156",
+      "GHSA-qxjq-mv76-3vcv"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-04T13:26:50Z",
+    "id": "CVE-2026-143156",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:32:16Z",
+    "priority": "review",
+    "published": "2026-12-03T12:31:06Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qxjq-mv76-3vcv"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxprtrdma: serialize...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s"
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-99634",
+      "GHSA-pmjw-rj44-w725"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-22T19:41:14Z",
+    "id": "CVE-2026-99634",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:31:44Z",
+    "priority": "review",
+    "published": "2026-11-20T06:32:05Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-pmjw-rj44-w725"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: mptcp: do not use Fast Open on MP_JOIN subflows tcp_fastopen_create_child() hands the SYN packet itself to subflow_syn_recv_sock(). For an MP_JOIN request this takes the fatal fallback: the cloned child is destroyed and handed back with drop_req flagged, but tcp_fastopen_create_child() does not check the flag and queues it, so accept() can expose the freed child. MP_JOIN cannot use Fast Open: data on a subflow requires the completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the TFO path passes a SYN skb here) and let tcp_conn_request() fall back to the regular MP_JOIN handshake; also strip the Fast Open cookie from MP_JOIN SYN/ACKs. [ Moving code to avoid clearing TS and consolidating checks. ]",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: do not use Fast Open...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: mptcp: do not use Fast Open on MP_JOIN subflows tcp_fastopen_create_child() hands the SYN packet itself to subflow_syn_recv_sock(). For an MP_JOIN request this takes the fatal fallback: the cloned child is destroyed and handed back with drop_req flagged, but tcp_fastopen_create_child() does not check the flag and queues it, so accept() can expose the freed child. MP_JOIN cannot use Fast Open: data on a subflow requires the completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the TFO path passes a SYN skb here) and let tcp_conn_request() fall back to the regular MP_JOIN handshake; also strip the Fast Open cookie from MP_JOIN SYN/ACKs. [ Moving code to avoid clearing TS and consolidating checks. ]"
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-89550",
+      "GHSA-72qv-m5jw-m97f"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-89550",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:31:35Z",
+    "priority": "review",
+    "published": "2026-09-11T21:31:31Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-72qv-m5jw-m97f"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: SUNRPC: svcauth_gss: enforce krb5 token minimum length svcauth_gss_unwrap_priv() validates only an upper bound on the wire-supplied opaque length before handing the buffer to gss_unwrap(): if (len > xdr_stream_remaining(xdr)) goto unwrap_failed; offset = xdr_stream_pos(xdr); ... maj_stat = gss_unwrap(ctx, offset, offset + len, buf); The wire value `len` flows unchanged as the upper bound into the krb5 unwrap path, so a len in [0, 16] passes this check and is handed to gss_unwrap(). For a krb5 v2 context that lands in gss_krb5_unwrap_v2(), which reads the 16-byte RFC 4121 token header fields at ptr+4 and ptr+6 and then calls rotate_left() before any integrity check. With a sub-header length the header reads run past the token, and _rotate_left()'s `shift %= buf->len` path can divide by zero when buf->len has been driven t",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nSUNRPC: svcauth_gss: enforce...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: SUNRPC: svcauth_gss: enforce krb5 token minimum length svcauth_gss_unwrap_priv() validates only an upper bound on the wire-supplied opaque length before handing the buffer to gss_unwrap(): if (len > xdr_stream_remaining(xdr)) goto unwrap_failed; offset = xdr_stream_pos(xdr); ... maj_stat = gss_unwrap(ctx, offset, offset + len, buf); The wire value `len` flows unchanged as the upper bound into the krb5 unwrap path, so a len in [0, 16] passes this check and is handed to gss_unwrap(). For a krb5 v2 context that lands in gss_krb5_unwrap_v2(), which reads the 16-byte RFC 4121 token header fields at ptr+4 and ptr+6 and then calls rotate_left() before any integrity check. With a sub-header length the header reads run past the token, and _rotate_left()'s `shift %= buf->len` path can divide by zero when buf->len has been driven t"
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-74752",
+      "GHSA-3494-mfxc-798j"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-74752",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:31:34Z",
+    "priority": "review",
+    "published": "2026-08-27T06:31:31Z",
+    "security_topics": [
+      "Privilege escalation"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-3494-mfxc-798j"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: sctp: validate cookie AUTH state before use When cookie authentication is disabled, COOKIE_ECHO restores fixed-size AUTH fields directly from peer-controlled cookie bytes. A forged RANDOM length, HMAC list, or CHUNKS list can then reach association consumers with lengths or identifiers that were never validated against the local backing arrays. A forged RANDOM length can cause out-of-bounds reads during key-vector construction. A forged HMAC identifier also caused a 32-byte write past a zero-length AUTH chunk, providing a primitive for a local privilege escalation chain. Validate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie trust boundary before copying them into the association. Reject invalid types, malformed lengths, unsupported HMAC identifiers, HMAC lists without SHA1, and forbidden chunk ids.",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nsctp: validate cookie AUTH...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: sctp: validate cookie AUTH state before use When cookie authentication is disabled, COOKIE_ECHO restores fixed-size AUTH fields directly from peer-controlled cookie bytes. A forged RANDOM length, HMAC list, or CHUNKS list can then reach association consumers with lengths or identifiers that were never validated against the local backing arrays. A forged RANDOM length can cause out-of-bounds reads during key-vector construction. A forged HMAC identifier also caused a 32-byte write past a zero-length AUTH chunk, providing a primitive for a local privilege escalation chain. Validate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie trust boundary before copying them into the association. Reject invalid types, malformed lengths, unsupported HMAC identifiers, HMAC lists without SHA1, and forbidden chunk ids."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-31448",
+      "GHSA-m6jj-c3pv-cg65"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-02T10:55:24Z",
+    "id": "CVE-2026-31448",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:31:29Z",
+    "priority": "review",
+    "published": "2026-04-22T15:31:40Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-m6jj-c3pv-cg65"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: ext4: avoid infinite loops caused by residual data On the mkdir/mknod path, when mapping logical blocks to physical blocks, if inserting a new extent into the extent tree fails (in this example, because the file system disabled the huge file feature when marking the inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to reclaim the physical block without deleting the corresponding data in the extent tree. This causes subsequent mkdir operations to reference the previously reclaimed physical block number again, even though this physical block is already being used by the xattr block. Therefore, a situation arises where both the directory and xattr are using the same buffer head block in memory simultaneously. The above causes ext4_xattr_block_set() to enter an infinite loop about \"inserted\" and cannot rel",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\next4: avoid infinite loops...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ext4: avoid infinite loops caused by residual data On the mkdir/mknod path, when mapping logical blocks to physical blocks, if inserting a new extent into the extent tree fails (in this example, because the file system disabled the huge file feature when marking the inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to reclaim the physical block without deleting the corresponding data in the extent tree. This causes subsequent mkdir operations to reference the previously reclaimed physical block number again, even though this physical block is already being used by the xattr block. Therefore, a situation arises where both the directory and xattr are using the same buffer head block in memory simultaneously. The above causes ext4_xattr_block_set() to enter an infinite loop about \"inserted\" and cannot rel"
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-139121",
+      "GHSA-g94f-hwj8-rq9q"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-02T10:55:24Z",
+    "id": "CVE-2026-139121",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:30:49Z",
+    "priority": "review",
+    "published": "2026-11-30T15:32:18Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-g94f-hwj8-rq9q"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps.",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: exit the hctxs of a...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-99679",
+      "GHSA-8hpm-jfww-669v"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-11-22T19:41:14Z",
+    "id": "CVE-2026-99679",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:30:43Z",
+    "priority": "review",
+    "published": "2026-11-20T06:32:07Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8hpm-jfww-669v"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not check the extents against its layouts. xfs_iomap_write_unwritten() then allocates written blocks there. A large hole overruns the block reservation and shuts XFS down. A small one exposes stale data. Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY.",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: refuse a pNFS...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not check the extents against its layouts. xfs_iomap_write_unwritten() then allocates written blocks there. A large hole overruns the block reservation and shuts XFS down. A small one exposes stale data. Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-98959",
+      "GHSA-cf5f-cwf6-82gc"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-98959",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "Linux"
+    ],
+    "modified": "2026-12-06T03:30:38Z",
+    "priority": "review",
+    "published": "2026-10-23T15:31:32Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-cf5f-cwf6-82gc"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In the Linux kernel, the following vulnerability has been resolved: btrfs: fix xattr replace when multiple xattrs are packed in the same item If we have a btrfs_dir_item item that packs multiple xattrs and then we replace the value of one of them (with the setxattr(2) family of syscalls) with another value of a different size, we end up not having a fully initialized btrfs_dir_item, resulting in a corruption that the tree checker will detect at extent buffer writeback time. This is because in btrfs_setxattr() when we find a btrfs_dir_item with multiple xattrs (due to the crc32c hash of their name being the same) we delete one of the xattr items (btrfs_dir_item) and then insert a new one, but the deletion and insertion results in shifting existing data in the leaf and therefore when the new value of a xattr has a different size, the new btrfs_dir_item is placed in a leaf section that was ",
+    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix xattr replace...",
+    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: btrfs: fix xattr replace when multiple xattrs are packed in the same item If we have a btrfs_dir_item item that packs multiple xattrs and then we replace the value of one of them (with the setxattr(2) family of syscalls) with another value of a different size, we end up not having a fully initialized btrfs_dir_item, resulting in a corruption that the tree checker will detect at extent buffer writeback time. This is because in btrfs_setxattr() when we find a btrfs_dir_item with multiple xattrs (due to the crc32c hash of their name being the same) we delete one of the xattr items (btrfs_dir_item) and then insert a new one, but the deletion and insertion results in shifting existing data in the leaf and therefore when the new value of a xattr has a different size, the new btrfs_dir_item is placed in a leaf section that was "
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-80334",
       "GHSA-846x-qpwr-753v"
     ],
@@ -2976,7 +3348,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-80334",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Docker"
     ],
@@ -3013,7 +3385,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-81037",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Docker"
     ],
@@ -3050,7 +3422,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-80257",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Docker"
     ],
@@ -3089,7 +3461,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-89194",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Docker"
     ],
@@ -3205,7 +3577,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145055",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -3267,117 +3639,6 @@
     "summary": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b",
     "title": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds...",
     "why_it_matters": "Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-143211",
-      "GHSA-vwmw-95v6-gfx7"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-04T13:26:50Z",
-    "id": "CVE-2026-143211",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-12-04T06:32:14Z",
-    "priority": "review",
-    "published": "2026-12-03T12:31:08Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-vwmw-95v6-gfx7"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\").",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nptp: kvm: x86: Leak...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 (\"dma-direct: Leak pages on dma_set_decrypted() failure\") and commit 03f5a999adba (\"Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails\")."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-143152",
-      "GHSA-6545-rm8g-rqmv"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-04T13:26:50Z",
-    "id": "CVE-2026-143152",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-12-04T06:31:09Z",
-    "priority": "review",
-    "published": "2026-12-03T12:31:06Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-6545-rm8g-rqmv"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not coalesce...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb->next without che"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-143156",
-      "GHSA-qxjq-mv76-3vcv"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-04T13:26:50Z",
-    "id": "CVE-2026-143156",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-12-04T06:31:09Z",
-    "priority": "review",
-    "published": "2026-12-03T12:31:06Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-qxjq-mv76-3vcv"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxprtrdma: serialize...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt->rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s"
   },
   {
     "affected": [],
@@ -3570,7 +3831,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-13T10:25:09Z",
     "id": "CVE-2026-111497",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Linux",
       "Microsoft",
@@ -3614,7 +3875,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-13T10:25:09Z",
     "id": "CVE-2026-120779",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -4519,43 +4780,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-31448",
-      "GHSA-m6jj-c3pv-cg65"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.4,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-02T10:55:24Z",
-    "id": "CVE-2026-31448",
-    "last_seen": "2026-12-02T10:55:24Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-12-01T09:30:24Z",
-    "priority": "review",
-    "published": "2026-04-22T15:31:40Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-m6jj-c3pv-cg65"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: ext4: avoid infinite loops caused by residual data On the mkdir/mknod path, when mapping logical blocks to physical blocks, if inserting a new extent into the extent tree fails (in this example, because the file system disabled the huge file feature when marking the inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to reclaim the physical block without deleting the corresponding data in the extent tree. This causes subsequent mkdir operations to reference the previously reclaimed physical block number again, even though this physical block is already being used by the xattr block. Therefore, a situation arises where both the directory and xattr are using the same buffer head block in memory simultaneously. The above causes ext4_xattr_block_set() to enter an infinite loop about \"inserted\" and cannot rel",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\next4: avoid infinite loops...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ext4: avoid infinite loops caused by residual data On the mkdir/mknod path, when mapping logical blocks to physical blocks, if inserting a new extent into the extent tree fails (in this example, because the file system disabled the huge file feature when marking the inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to reclaim the physical block without deleting the corresponding data in the extent tree. This causes subsequent mkdir operations to reference the previously reclaimed physical block number again, even though this physical block is already being used by the xattr block. Therefore, a situation arises where both the directory and xattr are using the same buffer head block in memory simultaneously. The above causes ext4_xattr_block_set() to enter an infinite loop about \"inserted\" and cannot rel"
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-99895",
       "GHSA-p883-8vhf-cfc8"
     ],
@@ -4700,43 +4924,6 @@
     "summary": "In the Linux kernel, the following vulnerability has been resolved: nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() nvmet_rdma_map_sgl_inline() bounds the host-supplied in-capsule SGL offset with \"off + len > inline_data_size\", evaluated in 64-bit arithmetic. off is taken straight from the host SGL descriptor (le64_to_cpu(sgl->addr)) and len is promoted to 64-bit, so the sum wraps: an off within len of 2^64 makes it small and the check passes. off is then used as page_idx = off / PAGE_SIZE to index the fixed-size rsp->cmd->inline_sg[] array (NVMET_RDMA_MAX_INLINE_SGE entries), so a crafted offset yields an out-of-bounds scatterlist index that is written through in nvmet_rdma_use_inline_sg(). The mapping runs while handling a received capsule, before the command executes, so a remote RDMA peer can reach it (the Connect capsule is a write and takes this path on a queue t",
     "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-rdma: fix out-of...",
     "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() nvmet_rdma_map_sgl_inline() bounds the host-supplied in-capsule SGL offset with \"off + len > inline_data_size\", evaluated in 64-bit arithmetic. off is taken straight from the host SGL descriptor (le64_to_cpu(sgl->addr)) and len is promoted to 64-bit, so the sum wraps: an off within len of 2^64 makes it small and the check passes. off is then used as page_idx = off / PAGE_SIZE to index the fixed-size rsp->cmd->inline_sg[] array (NVMET_RDMA_MAX_INLINE_SGE entries), so a crafted offset yields an out-of-bounds scatterlist index that is written through in nvmet_rdma_use_inline_sg(). The mapping runs while handling a received capsule, before the command executes, so a remote RDMA peer can reach it (the Connect capsule is a write and takes this path on a queue t"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-139121",
-      "GHSA-g94f-hwj8-rq9q"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-02T10:55:24Z",
-    "id": "CVE-2026-139121",
-    "last_seen": "2026-12-02T10:55:24Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-12-01T06:32:23Z",
-    "priority": "review",
-    "published": "2026-11-30T15:32:18Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-g94f-hwj8-rq9q"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps.",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: exit the hctxs of a...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set->tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps."
   },
   {
     "affected": [],
@@ -5602,43 +5789,6 @@
     "summary": "### Summary Multiple security vulnerabilities in the Crawl4AI Docker API server affecting endpoints for crawling, markdown/LLM extraction, screenshots, PDFs, webhooks, monitoring, JavaScript execution, and configuration. ### Vulnerabilities #### 1. Arbitrary File Write via /screenshot and /pdf (CWE-22, CVSS 9.1) The `output_path` parameter accepts arbitrary filesystem paths with no validation. An attacker can overwrite server files (DoS) or write to any appuser-writable location. **Fix:** Added `validate_output_path()` restricting writes to `CRAWL4AI_OUTPUT_DIR` (/tmp/crawl4ai-outputs by default). Added Pydantic `field_validator` rejecting `..` traversal sequences. #### 2. SSRF via Webhook URL (CWE-918, CVSS 8.6) Webhook URLs in `/crawl/job` and `/llm/job` accept internal/private IPs with no validation, enabling Server-Side Request Forgery against cloud metadata endpoints (169.254.169.25",
     "title": "Crawl4AI: Multiple Docker API Vulnerabilities - File Write, SSRF, Auth Bypass, XSS, JS Execution",
     "why_it_matters": "### Summary Multiple security vulnerabilities in the Crawl4AI Docker API server affecting endpoints for crawling, markdown/LLM extraction, screenshots, PDFs, webhooks, monitoring, JavaScript execution, and configuration. ### Vulnerabilities #### 1. Arbitrary File Write via /screenshot and /pdf (CWE-22, CVSS 9.1) The `output_path` parameter accepts arbitrary filesystem paths with no validation. An attacker can overwrite server files (DoS) or write to any appuser-writable location. **Fix:** Added `validate_output_path()` restricting writes to `CRAWL4AI_OUTPUT_DIR` (/tmp/crawl4ai-outputs by default). Added Pydantic `field_validator` rejecting `..` traversal sequences. #### 2. SSRF via Webhook URL (CWE-918, CVSS 8.6) Webhook URLs in `/crawl/job` and `/llm/job` accept internal/private IPs with no validation, enabling Server-Side Request Forgery against cloud metadata endpoints (169.254.169.25"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-99679",
-      "GHSA-8hpm-jfww-669v"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.4,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-22T19:41:14Z",
-    "id": "CVE-2026-99679",
-    "last_seen": "2026-12-01T02:05:14Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-11-30T12:30:28Z",
-    "priority": "review",
-    "published": "2026-11-20T06:32:07Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8hpm-jfww-669v"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not check the extents against its layouts. xfs_iomap_write_unwritten() then allocates written blocks there. A large hole overruns the block reservation and shuts XFS down. A small one exposes stale data. Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY.",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: refuse a pNFS...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not check the extents against its layouts. xfs_iomap_write_unwritten() then allocates written blocks there. A large hole overruns the block reservation and shuts XFS down. A small one exposes stale data. Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY."
   },
   {
     "affected": [],
@@ -7124,43 +7274,6 @@
     "summary": "In the Linux kernel, the following vulnerability has been resolved: xfs: mark the inode preallocated for pNFS write layouts past EOF xfs_fs_map_blocks() marks the inode XFS_DIFLAG_PREALLOC only when it allocates blocks for a write layout. A write layout past EOF can also hand out allocated blocks, such as speculative preallocation. blockgc then frees them under the layout, and another file may get them. Mark the inode whenever a write mapping ends past EOF.",
     "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: mark the inode...",
     "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xfs: mark the inode preallocated for pNFS write layouts past EOF xfs_fs_map_blocks() marks the inode XFS_DIFLAG_PREALLOC only when it allocates blocks for a write layout. A write layout past EOF can also hand out allocated blocks, such as speculative preallocation. blockgc then frees them under the layout, and another file may get them. Mark the inode whenever a write mapping ends past EOF."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-99634",
-      "GHSA-pmjw-rj44-w725"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-22T19:41:14Z",
-    "id": "CVE-2026-99634",
-    "last_seen": "2026-11-24T22:27:08Z",
-    "matched_topics": [
-      "Linux"
-    ],
-    "modified": "2026-11-23T09:30:55Z",
-    "priority": "review",
-    "published": "2026-11-20T06:32:05Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-pmjw-rj44-w725"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In the Linux kernel, the following vulnerability has been resolved: mptcp: do not use Fast Open on MP_JOIN subflows tcp_fastopen_create_child() hands the SYN packet itself to subflow_syn_recv_sock(). For an MP_JOIN request this takes the fatal fallback: the cloned child is destroyed and handed back with drop_req flagged, but tcp_fastopen_create_child() does not check the flag and queues it, so accept() can expose the freed child. MP_JOIN cannot use Fast Open: data on a subflow requires the completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the TFO path passes a SYN skb here) and let tcp_conn_request() fall back to the regular MP_JOIN handshake; also strip the Fast Open cookie from MP_JOIN SYN/ACKs. [ Moving code to avoid clearing TS and consolidating checks. ]",
-    "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: do not use Fast Open...",
-    "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: mptcp: do not use Fast Open on MP_JOIN subflows tcp_fastopen_create_child() hands the SYN packet itself to subflow_syn_recv_sock(). For an MP_JOIN request this takes the fatal fallback: the cloned child is destroyed and handed back with drop_req flagged, but tcp_fastopen_create_child() does not check the flag and queues it, so accept() can expose the freed child. MP_JOIN cannot use Fast Open: data on a subflow requires the completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the TFO path passes a SYN skb here) and let tcp_conn_request() fall back to the regular MP_JOIN handshake; also strip the Fast Open cookie from MP_JOIN SYN/ACKs. [ Moving code to avoid clearing TS and consolidating checks. ]"
   },
   {
     "affected": [],
@@ -11605,6 +11718,50 @@
   },
   {
     "affected": [
+      "openlearnx"
+    ],
+    "aliases": [
+      "CVE-2026-41900",
+      "GHSA-8h25-q488-4hxw"
+    ],
+    "attention_score": 55,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 8.8,
+    "cvss_version": "3.1",
+    "ecosystems": [
+      "npm"
+    ],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-41900",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [
+      "npm",
+      "Python"
+    ],
+    "modified": "2026-12-05T20:46:16Z",
+    "priority": "review",
+    "published": "2026-04-23T21:46:07Z",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "high",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8h25-q488-4hxw"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "## Overview A critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed.",
+    "title": "OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment",
+    "why_it_matters": "## Overview A critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed."
+  },
+  {
+    "affected": [
       "n8n"
     ],
     "aliases": [
@@ -11625,7 +11782,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-65598",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11668,7 +11825,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-140229",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11711,7 +11868,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145372",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Kubernetes"
     ],
@@ -11760,7 +11917,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144408",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11802,7 +11959,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144303",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11844,7 +12001,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144302",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11886,7 +12043,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144306",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11933,7 +12090,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144409",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -11974,7 +12131,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-137197",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12017,7 +12174,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-02T10:55:24Z",
     "id": "CVE-2026-140095",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "PyPI",
       "Python"
@@ -12059,7 +12216,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-137198",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12100,7 +12257,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-142596",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12142,7 +12299,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-144292",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12183,7 +12340,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-4740",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Kubernetes"
     ],
@@ -12227,7 +12384,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-140000",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12268,7 +12425,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-14534",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "PyPI"
     ],
@@ -12308,7 +12465,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "GHSA-v8cr-9jrc-fwf9",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Python"
     ],
@@ -12348,7 +12505,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "GHSA-q5pw-pp6j-mvfc",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "GitHub Actions",
       "Python"
@@ -12393,7 +12550,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-10055",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12436,7 +12593,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-10054",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "npm"
     ],
@@ -12477,7 +12634,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-14535",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [
       "Python"
     ],
@@ -18244,6 +18401,305 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-145672",
+      "GHSA-qwjr-vrvc-999g"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145672",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:39Z",
+    "priority": "information",
+    "published": "2026-12-06T01:18:30.943",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qwjr-vrvc-999g"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL. Remote attackers can exfiltrate /proc/self/environ to obtain LITELLM_MASTER_KEY and provider API keys, gaining full admin access to the proxy.",
+    "title": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x...",
+    "why_it_matters": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL. Remote attackers can exfiltrate /proc/self/environ to obtain LITELLM_MASTER_KEY and provider API keys, gaining full admin access to the proxy."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145653",
+      "GHSA-wjqr-c34h-cqxv"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure",
+      "cloud-identity"
+    ],
+    "cvss": 8.7,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145653",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:28Z",
+    "priority": "information",
+    "published": "2026-12-06T03:33:26Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-wjqr-c34h-cqxv"
+      }
+    ],
+    "suggested_next_step": "Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.",
+    "summary": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Obot user, then run MCP tool calls as the victim at the upstream service.",
+    "title": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote...",
+    "why_it_matters": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Obot user, then run MCP tool calls as the victim at the upstream service."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145659",
+      "GHSA-xhch-x3f5-5v8v"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145659",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:28Z",
+    "priority": "information",
+    "published": "2026-12-06T01:18:28.877",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-xhch-x3f5-5v8v"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses.",
+    "title": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed...",
+    "why_it_matters": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145654",
+      "GHSA-2jvx-rxjj-ch5v"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.6,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145654",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:28Z",
+    "priority": "information",
+    "published": "2026-12-06T01:18:27.903",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-2jvx-rxjj-ch5v"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes.",
+    "title": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows...",
+    "why_it_matters": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145627",
+      "GHSA-8925-wfp9-r5hj"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.7,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145627",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:26Z",
+    "priority": "information",
+    "published": "2026-12-06T03:33:18Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8925-wfp9-r5hj"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Snipe-IT from 8.7.0 before 8.8.0 contains a CSS injection vulnerability that allows superusers to bypass the Custom CSS sanitizer by using CSS-escaped at-keywords. Attackers can save escaped @import rules in branding settings to load external stylesheets in other users' browsers and exfiltrate CSRF tokens via attribute selectors.",
+    "title": "Snipe-IT from 8.7.0 before 8.8.0 contains a CSS injection vulnerability that allows superusers to...",
+    "why_it_matters": "Snipe-IT from 8.7.0 before 8.8.0 contains a CSS injection vulnerability that allows superusers to bypass the Custom CSS sanitizer by using CSS-escaped at-keywords. Attackers can save escaped @import rules in branding settings to load external stylesheets in other users' browsers and exfiltrate CSRF tokens via attribute selectors."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145620",
+      "GHSA-m8cv-29x6-f2g6"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 8.7,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145620",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:26Z",
+    "priority": "information",
+    "published": "2026-12-06T03:33:18Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-m8cv-29x6-f2g6"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "Snipe-IT before 8.8.0 contains a stored cross-site scripting vulnerability because uploaded-file notes are HTML-encoded once but parsed twice, via the gallery lightbox anchor's data-footer attribute and the ekko-lightbox modal footer. Authenticated users with a {resource}.files permission can store a crafted note that executes JavaScript in an administrator's session when the file is opened in the gallery lightbox.",
+    "title": "Snipe-IT before 8.8.0 contains a stored cross-site scripting vulnerability because uploaded-file...",
+    "why_it_matters": "Snipe-IT before 8.8.0 contains a stored cross-site scripting vulnerability because uploaded-file notes are HTML-encoded once but parsed twice, via the gallery lightbox anchor's data-footer attribute and the ekko-lightbox modal footer. Authenticated users with a {resource}.files permission can store a crafted note that executes JavaScript in an administrator's session when the file is opened in the gallery lightbox."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145650",
+      "GHSA-385w-h9pq-mg7q"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145650",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:24Z",
+    "priority": "information",
+    "published": "2026-12-06T01:18:27.100",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-385w-h9pq-mg7q"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution.",
+    "title": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious...",
+    "why_it_matters": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-145606",
+      "GHSA-c845-m243-4jwq"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 7.9,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-06T07:34:28Z",
+    "id": "CVE-2026-145606",
+    "last_seen": "2026-12-06T07:34:28Z",
+    "matched_topics": [],
+    "modified": "2026-12-06T03:33:17Z",
+    "priority": "information",
+    "published": "2026-12-06T03:33:14Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-c845-m243-4jwq"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Contrast before 1.26.2 ships guest images with systemd-gpt-auto-generator enabled, which at boot mounts or activates plaintext, unverified swap, home, srv, var, and var/tmp partitions found on the root disk. A malicious host can append such partitions to inject filesystem content into the guest, or add swap and induce memory pressure to read guest memory, including workload secrets.",
+    "title": "Contrast before 1.26.2 ships guest images with systemd-gpt-auto-generator enabled, which at boot...",
+    "why_it_matters": "Contrast before 1.26.2 ships guest images with systemd-gpt-auto-generator enabled, which at boot mounts or activates plaintext, unverified swap, home, srv, var, and var/tmp partitions found on the root disk. A malicious host can append such partitions to inject filesystem content into the guest, or add swap and induce memory pressure to read guest memory, including workload secrets."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-144988",
       "GHSA-46c4-27qr-v9v7"
     ],
@@ -18258,7 +18714,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144988",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T18:30:54Z",
     "priority": "information",
@@ -18297,7 +18753,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144990",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T18:30:54Z",
     "priority": "information",
@@ -18338,7 +18794,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144994",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T18:30:54Z",
     "priority": "information",
@@ -18379,7 +18835,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-141056",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T18:30:53Z",
     "priority": "information",
@@ -18414,7 +18870,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144937",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:34Z",
     "priority": "information",
@@ -18453,7 +18909,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-136049",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:34Z",
     "priority": "information",
@@ -18488,7 +18944,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-136071",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:34Z",
     "priority": "information",
@@ -18525,7 +18981,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-141050",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18560,7 +19016,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-138545",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18595,7 +19051,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-141060",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18632,7 +19088,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-140992",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18667,7 +19123,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-138540",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18702,7 +19158,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-138480",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18737,7 +19193,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-138520",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:28Z",
     "priority": "information",
@@ -18772,7 +19228,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-136037",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:27Z",
     "priority": "information",
@@ -18807,7 +19263,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-141047",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T15:31:23Z",
     "priority": "information",
@@ -18842,7 +19298,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-142685",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T12:30:27Z",
     "priority": "information",
@@ -18884,7 +19340,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-142640",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T12:30:27Z",
     "priority": "information",
@@ -18926,7 +19382,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-118325",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:32:08Z",
     "priority": "information",
@@ -18964,7 +19420,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145360",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:32:08Z",
     "priority": "information",
@@ -18999,7 +19455,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-118323",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:31:58Z",
     "priority": "information",
@@ -19036,7 +19492,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145359",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:31:58Z",
     "priority": "information",
@@ -19073,7 +19529,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-87728",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:31:52Z",
     "priority": "information",
@@ -19110,7 +19566,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2025-62193",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T00:31:52Z",
     "priority": "information",
@@ -19464,7 +19920,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144884",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T21:31:35Z",
     "priority": "information",
@@ -19760,7 +20216,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-68548",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T21:14:58Z",
     "priority": "information",
@@ -19869,7 +20325,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145051",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T18:32:48Z",
     "priority": "information",
@@ -19910,7 +20366,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145040",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T18:32:48Z",
     "priority": "information",
@@ -20061,7 +20517,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-13T10:26:52Z",
     "id": "CVE-2026-105192",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T17:14:16Z",
     "priority": "information",
@@ -20988,7 +21444,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-18160",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:33:19Z",
     "priority": "information",
@@ -21103,7 +21559,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-18155",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:33:16Z",
     "priority": "information",
@@ -21432,7 +21888,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-59083",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:28:40Z",
     "priority": "information",
@@ -21471,7 +21927,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-48356",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:18:14.100",
     "priority": "information",
@@ -21667,7 +22123,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-65840",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T17:24:14Z",
     "priority": "information",
@@ -21708,7 +22164,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-01T02:05:14Z",
     "id": "CVE-2026-137182",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T15:45:24Z",
     "priority": "information",
@@ -21751,7 +22207,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2021-23758",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T15:35:48Z",
     "priority": "information",
@@ -22222,7 +22678,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-60051",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T09:31:23Z",
     "priority": "information",
@@ -22861,7 +23317,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-135389",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T01:50:44Z",
     "priority": "information",
@@ -60754,7 +61210,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144993",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T17:17:26.043",
     "priority": "information",
@@ -60790,7 +61246,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T20:30:04Z",
     "id": "CVE-2026-144991",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-05T17:17:25.777",
     "priority": "information",
@@ -60831,7 +61287,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145366",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T23:01:15Z",
     "priority": "information",
@@ -60870,7 +61326,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145371",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:59:19Z",
     "priority": "information",
@@ -60911,7 +61367,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145368",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:57:54Z",
     "priority": "information",
@@ -60952,7 +61408,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145370",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:53:19Z",
     "priority": "information",
@@ -60993,7 +61449,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144419",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:20:20Z",
     "priority": "information",
@@ -61032,7 +61488,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144420",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:19:23Z",
     "priority": "information",
@@ -61073,7 +61529,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145240",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:10:43Z",
     "priority": "information",
@@ -61112,7 +61568,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145238",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:09:54Z",
     "priority": "information",
@@ -61153,7 +61609,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144412",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:09:26Z",
     "priority": "information",
@@ -61192,7 +61648,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-145364",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:07:10Z",
     "priority": "information",
@@ -61232,7 +61688,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144293",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:05:43Z",
     "priority": "information",
@@ -61271,7 +61727,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144294",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T22:05:11Z",
     "priority": "information",
@@ -61311,7 +61767,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-141547",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T21:49:19Z",
     "priority": "information",
@@ -61350,7 +61806,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-68538",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T21:13:49Z",
     "priority": "information",
@@ -61386,7 +61842,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-144337",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T18:44:01.470",
     "priority": "information",
@@ -61425,7 +61881,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-05T07:47:23Z",
     "id": "CVE-2026-28815",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T17:02:35Z",
     "priority": "information",
@@ -61464,7 +61920,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-142610",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-04T00:07:20Z",
     "priority": "information",
@@ -61503,7 +61959,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-142592",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T23:55:28Z",
     "priority": "information",
@@ -61543,7 +61999,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "GHSA-q9f6-q6m5-f5h2",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T22:54:47Z",
     "priority": "information",
@@ -61611,7 +62067,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-143935",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:18:05.257",
     "priority": "information",
@@ -61649,7 +62105,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-137456",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:10:11.247",
     "priority": "information",
@@ -61685,7 +62141,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-137077",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T21:08:32.507",
     "priority": "information",
@@ -61719,7 +62175,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-143883",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T20:17:45.623",
     "priority": "information",
@@ -61760,7 +62216,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-142652",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T17:59:38Z",
     "priority": "information",
@@ -61799,7 +62255,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-142651",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T17:52:28Z",
     "priority": "information",
@@ -61838,7 +62294,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-88991",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T17:41:06Z",
     "priority": "information",
@@ -61877,7 +62333,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-88990",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T17:32:35Z",
     "priority": "information",
@@ -61917,7 +62373,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2026-31240",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T16:01:11Z",
     "priority": "information",
@@ -61957,7 +62413,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-04T13:26:50Z",
     "id": "CVE-2025-66021",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T15:46:55Z",
     "priority": "information",
@@ -61991,7 +62447,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-142709",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T08:17:37.000",
     "priority": "information",
@@ -62070,7 +62526,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-135390",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T01:53:01Z",
     "priority": "information",
@@ -62145,7 +62601,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-69180",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T00:38:16Z",
     "priority": "information",
@@ -62184,7 +62640,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-03T15:04:54Z",
     "id": "CVE-2026-142612",
-    "last_seen": "2026-12-05T20:30:04Z",
+    "last_seen": "2026-12-06T07:34:28Z",
     "matched_topics": [],
     "modified": "2026-12-03T00:09:19Z",
     "priority": "information",
