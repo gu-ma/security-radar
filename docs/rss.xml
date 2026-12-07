@@ -7,7 +7,43 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 06 Dec 2026 03:32:39 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 07:15:06 GMT</lastBuildDate>
+    <item>
+      <title>probe-image-size: Quadratic-time Denial of Service in the SVG Parser</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-104861#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-104861#findings</guid>
+      <pubDate>Fri, 02 Oct 2026 23:18:02 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Overview `probe-image-size` scans the SVG header with a searching regular expression, `/&lt;[-_.:a-zA-Z0-9][^&gt;]*&gt;/`. On input that contains many `&lt;` characters but no `&gt;`, the engine restarts the `[^&gt;]*` scan at every `&lt;` position and runs to end of input each time, giving quadratic time complexity. Both the synchronous and the streaming parser are affected. ## Impact Every entry point that reaches the SVG parser is affected: `probe.sync()`, `probe(stream)` and `probe(url)`. The URL form is the most exposed one  -  the input is fetched from a remote host, so an attacker only needs to supply a link. Processing a crafted buffer blocks the Node.js event loop at 100% CPU for the whole duration. In production environments such as upload validators, image proxies or link unfurl services, a small number of concurrent requests is enough to deny service. ## Root Cause Analysis Two independent pro
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gjj5-9665-rwrc
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gjj5-9665-rwrc" type="text/html" />
+    </item>
+    <item>
+      <title>Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-119191#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-119191#findings</guid>
+      <pubDate>Tue, 10 Nov 2026 15:57:41 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary `asn1.fromDer()` decodes the contents of BIT STRINGs as ASN.1 by default. That decode ignored the `maxDepth` recursion limit (an incomplete fix of CVE-2025-66031) and also decoded nested BIT STRINGs, keeping a full copy of the decoded contents at each level, so small crafted DER or PEM inputs (certificates, keys, PKCS structures) use excessive CPU time and memory and can abort the Node.js process. Fixed in node-forge 1.4.1. ### Details `asn1.fromDer()` attempts by default to decode the contents of primitive BIT STRINGs as ASN.1 (`decodeBitStrings`, default `true`). Two flaws in that decode in `lib/asn1.js` allow resource exhaustion: 1. `_fromDer()` started the BIT STRING decode with a new options object, `{strict: true, decodeBitStrings: true}`, that did not include `maxDepth`. Inside that decode the depth check compared against `undefined` and never triggered, so the recursi
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rhr8-3pm8-cq29
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-rhr8-3pm8-cq29" type="text/html" />
+    </item>
     <item>
       <title>In the Linux kernel, the following vulnerability has been resolved:
 
@@ -890,43 +926,6 @@ Original advisory: https://github.com/advisories/GHSA-q5pw-pp6j-mvfc
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-q5pw-pp6j-mvfc" type="text/html" />
-    </item>
-    <item>
-      <title>Eclipse Theia: SSRF and internal response disclosure via request-service RPC</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-10055#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-10055#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 01:14:23 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.5 (v3.1)
-
-Summary: ### Impact A client that can reach the standard browser-facing `/services` messaging endpoint can invoke the `/services/request-service` RPC with an attacker-controlled URL. The Theia backend performs the HTTP request server-side via `BackendRequestFacade` (`packages/core/src/node/request/backend-request-facade.ts`) and returns the full response body, base64-encoded via `RequestContext.compress`, back to the caller. Because the destination URL is neither validated nor allowlisted, this is a classic Server-Side Request Forgery (SSRF). In deployments where the Theia service connection is reachable by untrusted users, a remote attacker can: - Send HTTP requests to `localhost` or other backend-reachable hosts that are intentionally not exposed to the browser network boundary. - Read responses from internal HTTP endpoints (administrative interfaces, cloud instance metadata services, internal 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2m57-xxmh-v696
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-2m57-xxmh-v696" type="text/html" />
-    </item>
-    <item>
-      <title>Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-10054#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-10054#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 01:03:58 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Impact The Theia browser backend exposes privileged terminal RPC services over WebSocket (`/services/shell-terminal`, `/services/terminals/:id`) without service-level authentication or authorization. WebSocket origin validation in `@theia/core` is fail-open: connections are accepted when the `Origin` header is missing or when no `THEIA_HOSTS` allowlist is configured (the default). Additionally, the Socket.IO integration replaces the trusted `Origin` header with a client-supplied `fix-origin` header, which an attacker can control or omit entirely. A foreign-origin webpage can exploit this to: 1. Connect to the `/services` WebSocket namespace from a cross-origin context 2. Open the `shell-terminal` RPC channel and invoke terminal creation 3. Connect to the resulting terminal data channel 4. Execute arbitrary commands and read their output This affects both local development setups (dri
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-78g8-vm3p-97c6
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-78g8-vm3p-97c6" type="text/html" />
     </item>
   </channel>
 </rss>
