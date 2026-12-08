@@ -1,43 +1,43 @@
 {
-  "duration_seconds": 7.55,
+  "duration_seconds": 15.52,
   "failed": false,
-  "finished_at": "2026-12-07T08:13:05Z",
-  "last_run": "2026-12-07T08:12:58Z",
-  "last_successful_run": "2026-12-07T08:12:58Z",
+  "finished_at": "2026-12-08T02:00:22Z",
+  "last_run": "2026-12-08T02:00:06Z",
+  "last_successful_run": "2026-12-08T02:00:06Z",
   "message": "Source outages are displayed and do not erase older records.",
-  "new_relevant_alerts": 0,
+  "new_relevant_alerts": 11,
   "partial": false,
-  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/47778295800",
+  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/47967184591",
   "source_errors": [],
   "sources": {
     "cisa_kev": {
       "consecutive_failures": 0,
-      "count": 3,
+      "count": 0,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-07T08:12:58Z",
-      "last_success": "2026-12-07T08:12:58Z",
+      "last_attempt": "2026-12-08T02:00:06Z",
+      "last_success": "2026-12-08T02:00:06Z",
       "state": "ok"
     },
     "github_advisories": {
       "consecutive_failures": 0,
-      "count": 68,
+      "count": 72,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-07T08:12:58Z",
-      "last_success": "2026-12-07T08:12:58Z",
+      "last_attempt": "2026-12-08T02:00:06Z",
+      "last_success": "2026-12-08T02:00:06Z",
       "state": "ok"
     },
     "nist_nvd": {
       "consecutive_failures": 0,
-      "count": 28,
+      "count": 18,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-07T08:12:58Z",
-      "last_success": "2026-12-07T08:12:58Z",
+      "last_attempt": "2026-12-08T02:00:06Z",
+      "last_success": "2026-12-08T02:00:06Z",
       "state": "ok"
     },
     "redhat_quay": {
@@ -46,10 +46,10 @@
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-07T08:12:58Z",
-      "last_success": "2026-12-07T08:12:58Z",
+      "last_attempt": "2026-12-08T02:00:06Z",
+      "last_success": "2026-12-08T02:00:06Z",
       "state": "ok"
     }
   },
-  "stored_records": 1881
+  "stored_records": 1930
 }

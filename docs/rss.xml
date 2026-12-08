@@ -7,7 +7,264 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 07:15:06 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 01:24:57 GMT</lastBuildDate>
+    <item>
+      <title>Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-113824#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-113824#findings</guid>
+      <pubDate>Mon, 23 Nov 2026 22:19:04 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-113824
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <category>Privilege escalation</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-113824" type="text/html" />
+    </item>
+    <item>
+      <title>whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-84991#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-84991#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 22:59:37 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString("utf-8"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.c
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-647v-fx48-f595
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-647v-fx48-f595" type="text/html" />
+    </item>
+    <item>
+      <title>express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85281#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85281#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 22:58:45 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) =&gt; { if (!allowRegex &amp;&amp; `${value}`.toLowerCas
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5r4m-2pw8-7gvw
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Authentication &amp; authorization</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-5r4m-2pw8-7gvw" type="text/html" />
+    </item>
+    <item>
+      <title>Morgan: Path traversal via attacker-controlled filenames and URLs from a package index</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-77284#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-77284#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 22:55:38 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index  -  or a network attacker able to tamper with index responses  -  can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo["filename"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside t
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-c57w-9q2x-54pc
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-c57w-9q2x-54pc" type="text/html" />
+    </item>
+    <item>
+      <title>unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 22:12:24 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory ("Path T
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2756-j7rr-9464
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-2756-j7rr-9464" type="text/html" />
+    </item>
+    <item>
+      <title>Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145693#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145693#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 21:31:11 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.3 (v3.1)
+
+Summary: Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xfhp-2854-w5g9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xfhp-2854-w5g9" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+mptcp: fix stale skb-&gt;sk...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-68170#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-68170#findings</guid>
+      <pubDate>Mon, 10 Aug 2026 15:33:39 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: mptcp: fix stale skb-&gt;sk reference on subflow close The backlog list is updated by mptcp_data_ready() under mptcp_data_lock(). The cleanup of backlog references to a closing subflow, however, was performed in mptcp_close_ssk(), before __mptcp_close_ssk() acquires the ssk lock, and while holding neither the ssk lock nor mptcp_data_lock(). Because that traversal ran without mptcp_data_lock(), concurrent softirq RX processing on another CPU (subflow_data_ready() -&gt; mptcp_data_ready() -&gt; __mptcp_add_backlog(), under mptcp_data_lock()) could add a backlog entry referencing the ssk while the cleanup loop was in progress. Such an entry could be missed by the cleanup, or the concurrent list update could corrupt the traversal, leaving skb-&gt;sk pointing at the ssk after it is freed. A later mptcp_backlog_purge() then dereferences t
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-385r-j2f8-hqw6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-385r-j2f8-hqw6" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+ksmbd: fix path resolution...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-68083#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-68083#findings</guid>
+      <pubDate>Mon, 10 Aug 2026 12:31:54 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix path resolution in ksmbd_vfs_kern_path_create The SMB2 open lookup is rooted at the share with LOOKUP_BENEATH, but the create/mkdir/hardlink sink is not: ksmbd_vfs_kern_path_create() builds an absolute path with convert_to_unix_name() and resolves it from AT_FDCWD via start_creating_path(), so a ".." component is walked from the real filesystem root and escapes the export. An authenticated client races a missing path component so the rooted open lookup returns -ENOENT (taking the create branch) while the same component is present (a directory) when the create walk runs; the create then resolves ".." out of the share. Root the create walk at the share like the lookup and rename paths already are: resolve the parent with vfs_path_parent_lookup(..., LOOKUP_BENEATH, &amp;share_conf-&gt;vfs_path) and create the final comp
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fxqh-hm36-rrq9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-fxqh-hm36-rrq9" type="text/html" />
+    </item>
+    <item>
+      <title>node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140119#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140119#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 15:34:40 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a cr
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5qxq-cgm8-6j7r
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-5qxq-cgm8-6j7r" type="text/html" />
+    </item>
+    <item>
+      <title>node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140118#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140118#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 15:34:18 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `en
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-343g-5v7x-x325
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-343g-5v7x-x325" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+net: bcm4908_enet: order the...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-143754#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-143754#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 03:31:35 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: net: bcm4908_enet: order the TX ring index accesses Since the TX interrupt was added, poll_tx() runs in its own NAPI and does not take the TX queue lock, so it and start_xmit() share the TX ring with only the two indexes between them. Nothing orders the accesses around those indexes: - poll_tx() reads write_idx, then the descriptor and the slot. On arm64 the later loads may be satisfied first, so poll_tx() may see the new write_idx together with the previous lap's descriptor, which has no OWN, and the previous lap's slot. It would then unmap and free a frame the DMA has not sent yet, or free the old skb a second time. - poll_tx() publishes read_idx once it is done with the slots it freed, but that store is not ordered after its loads from those slots, so start_xmit() may refill a slot before poll_tx() has read it. Publis
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-www6-pvqv-hpxg
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-www6-pvqv-hpxg" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+RDMA/srpt: widen the...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-143551#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-143551#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 03:30:49 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.4 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: RDMA/srpt: widen the indirect RDMA context counters srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values stored in them is bounded by 255. n_rw_ctx counts the INDIRECT descriptors a command carries, and the count guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to zero, and srpt_release_cmd() frees the contexts only when it is non-zero, so every scatterlist and RDMA context the command allocated leaks. n_rdma is not a descriptor count at all. It is the sum of the rdma_rw_ctx_init() return values, which is the number of work requests each context needs, accumulated by ioctx-&gt;n_rdma += ret. A handful of descriptors for large transfers can pass 255 on their own, with no unusual descriptor count involved. A wrapped n_rdma is then 
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2gqp-5x3p-jvrp
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-2gqp-5x3p-jvrp" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+net: prevent receive header...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-143522#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-143522#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 03:30:41 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: net: prevent receive header offset overflow during decapsulation Repeated decapsulation can leave skb-&gt;data far from skb-&gt;head while the remaining packet data is still valid. Since the skb header positions are 16-bit offsets, a later header update can truncate and make header access use unrelated bytes and eventually crash. Limit receive headroom to 32 KiB. This is well beyond the headroom of normal packets while allowing the networking stack to pull enough headers in a single pass without overflowing 16-bit header offsets. Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check protects nested IPIP and GRE. FOU and GUE bypass receive core, so check their IPv4 and IPv6 resubmission paths too. Together, these checks prevent 16-bit header-offset truncation in cases of repeated decapsulation. Report these re
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6v3h-wvhj-wpqf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6v3h-wvhj-wpqf" type="text/html" />
+    </item>
+    <item>
+      <title>Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133539#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133539#findings</guid>
+      <pubDate>Mon, 07 Dec 2026 15:31:47 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC endpoint when no passkeys are configured, which is the shipped default (CWE-306). An unauthenticated remote attacker can run arbitrary commands as root inside Periphery, or open an interactive root terminal there. Where the Docker socket is mounted, the attacker may also be able to take control of the Docker host. This affects only end-of-life v1 releases. The endpoint was removed in Periphery v2.0.0. This record does not cover a separate authentication issue in v2 releases.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-6f27-jw7q-73x3
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6f27-jw7q-73x3" type="text/html" />
+    </item>
     <item>
       <title>probe-image-size: Quadratic-time Denial of Service in the SVG Parser</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-104861#findings</link>
@@ -680,252 +937,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Applications</category>
       <category>Libraries &amp; dependencies</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-hrxw-jjj6-2g2j" type="text/html" />
-    </item>
-    <item>
-      <title>A vulnerability in Veeam Backup &amp; Replication allows an authenticated user with the Backup Viewer...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-93027#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-93027#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 21:33:04 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: A vulnerability in Veeam Backup &amp; Replication allows an authenticated user with the Backup Viewer role to cause a stored SSH credential to authenticate to an attacker-controlled server, and allows a user with the Backup Operator role to execute arbitrary commands with root privileges on managed Linux hosts using stored credentials, due to missing authorization checks on SSH connector interfaces of the backup service. This issue exists because of an incomplete fix for CVE-2026-21670.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2484-qcpq-62rm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-2484-qcpq-62rm" type="text/html" />
-    </item>
-    <item>
-      <title>A vulnerability in the Veeam Updater component of Veeam Backup &amp; Replication on Linux-based...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-105479#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-105479#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 21:33:01 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: A vulnerability in the Veeam Updater component of Veeam Backup &amp; Replication on Linux-based backup servers and the Veeam Software Appliance allows an attacker who holds an Updater token to execute arbitrary commands as root. Files inside an uploaded update bundle are processed before the bundle signature is validated.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cjv4-3h62-234p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-cjv4-3h62-234p" type="text/html" />
-    </item>
-    <item>
-      <title>A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings</guid>
-      <pubDate>Thu, 22 Oct 2026 14:17:37 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.2
-
-Summary: A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-111497
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Remote code execution</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497" type="text/html" />
-    </item>
-    <item>
-      <title>Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-120779#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-120779#findings</guid>
-      <pubDate>Tue, 10 Nov 2026 19:20:27 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.6
-
-Summary: Improper control of generation of code ('code injection') in Visual Studio Code allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-120779
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120779" type="text/html" />
-    </item>
-    <item>
-      <title>The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-120353#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-120353#findings</guid>
-      <pubDate>Thu, 26 Nov 2026 21:31:16 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task.kubernetes_cmd and the common.ai decorators (@task.llm, @task.agent, @task.llm_sql, @task.llm_branch, @task.llm_file_analysis, @task.llm_schema_compare) rendered Jinja templates a second time after the task runner had already rendered them, so any value copied into env, op_args, op_kwargs or the returned prompt, command or SQL was evaluated as a template on the worker. An attacker who can only trigger a Dag run (for example a user with trigger permission supplying run conf), or who controls text that a Dag passes into one of these decorators as an argument or prompt (for example a ticket or a downloaded document), could run arbitrary commands on the worker and read connection passwords and Variables, in any deployment that uses an affected decorator in a Dag that passes such input through env, parameters
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rghf-2qx4-h6p2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-rghf-2qx4-h6p2" type="text/html" />
-    </item>
-    <item>
-      <title>certifi bundles emSign root CAs with compromised intermediate CA keys</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144304#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144304#findings</guid>
-      <pubDate>Tue, 20 Oct 2026 19:35:05 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 7.4
-
-Summary: Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. An attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer. Certifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-6q48-6c7w-9gw2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6q48-6c7w-9gw2" type="text/html" />
-    </item>
-    <item>
-      <title>Open Cluster Management (OCM): Cross-cluster privilege escalation via improper Kubernetes client certificate renewal validation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-4740#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-4740#findings</guid>
-      <pubDate>Tue, 07 Apr 2026 15:30:52 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.2 (v3.1)
-
-Summary: A flaw was found in Open Cluster Management (OCM), the technology underlying Red Hat Advanced Cluster Management (ACM). Improper validation of Kubernetes client certificate renewal allows a managed cluster administrator to forge a client certificate that can be approved by the OCM controller. This enables cross-cluster privilege escalation and may allow an attacker to gain control over other managed clusters, including the hub cluster.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-q4gv-pjmh-c735
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-q4gv-pjmh-c735" type="text/html" />
-    </item>
-    <item>
-      <title>In SaltStack Salt through 3002, salt-netapi improperly validates eauth credentials and tokens. A user can bypass authentication and invoke Salt SSH.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2020-25592#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2020-25592#findings</guid>
-      <pubDate>Fri, 06 Nov 2020 08:15:13 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: In SaltStack Salt through 3002, salt-netapi improperly validates eauth credentials and tokens. A user can bypass authentication and invoke Salt SSH.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2020-25592
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2020-25592" type="text/html" />
-    </item>
-    <item>
-      <title>An issue was discovered in SaltStack Salt through 3002. Sending crafted web requests to the Salt API, with the SSH client enabled, can result in shell</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2020-16846#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2020-16846#findings</guid>
-      <pubDate>Fri, 06 Nov 2020 08:15:13 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: An issue was discovered in SaltStack Salt through 3002. Sending crafted web requests to the Salt API, with the SSH client enabled, can result in shell injection.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2020-16846
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2020-16846" type="text/html" />
-    </item>
-    <item>
-      <title>IBM Langflow OSS 1.0.0 through 1.13.0 could allow a remote authenticated attacker to execute...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-115555#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-115555#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 03:18:39 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: IBM Langflow OSS 1.0.0 through 1.13.0 could allow a remote authenticated attacker to execute arbitrary code due to improper control of code generation during the import of arbitrary Python modules.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6cj5-r8vx-4r7c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6cj5-r8vx-4r7c" type="text/html" />
-    </item>
-    <item>
-      <title>websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-140000#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140000#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 02:45:03 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary With the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial memory inflation and lead to the server running out of memory and crashing. ### Details `websocket-driver` handles incoming TCP input via a `pipe()` call that feeds `Buffer` objects read from a TCP stream into the driver. A class named `StreamReader` stores the sequence of received buffers in an array and its `read(length)` method is used by the parser to consume arbitrary-sized chunks of the input stream. If the requested `length` is smaller than the length of the first `Buffer` in the input queue, the `Buffer.slice()` method is used to take a reference to a slice of that `Buffer` without copyi
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-j7r2-xppq-m353
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-j7r2-xppq-m353" type="text/html" />
-    </item>
-    <item>
-      <title>Fickling safety checks can miss dangerous standard-library imports</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-14534#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-14534#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 02:37:49 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: # Analysis The fix adds `_posixsubprocess`, `site` and `atexit` to the blocklist (https://github.com/trailofbits/fickling/commit/e8408615b63adf034f891f653692ab9b51f0f5af). # Original report _posixsubprocess, site, and atexit are missing from UNSAFE_IMPORTS in fickle.py. This shares the same root cause as CVE-2026-22607 and GHSA-5cxw-w2xg-2m8h. _posixsubprocess.fork_exec: C-level process spawner. check_safety() returns LIKELY_SAFE with 0 findings on 0.1.10. OvertlyBadEvals skips them because they're in likely_safe_imports (stdlib). UnsafeImports doesn't catch them because they're not in the denylist. SETITEMS pattern defeats UnusedVariables. PoC (tested against 0.1.10 from PyPI): #!/usr/bin/env python3 import sys from fickling.analysis import check_safety from fickling.fickle import UNSAFE_IMPORTS, Pickled import fickling.fickle as op BYPASS_TARGETS = [ { "module": "_posixsubprocess", "fu
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m6fh-58r7-x697
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-m6fh-58r7-x697" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: Fickling safety checks can miss dangerous standard-library imports</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-v8cr-9jrc-fwf9#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-v8cr-9jrc-fwf9#findings</guid>
-      <pubDate>Sat, 04 Jul 2026 15:30:23 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-m6fh-58r7-x697. This link is maintained to preserve external references. ### Original Description Trail of Bits fickling versions up to and including 0.1.10 do not include the Python standard library modules _posixsubprocess, site, and atexit in the UNSAFE_IMPORTS denylist (fickle.py). Because these modules are absent from the denylist, fickling's check_safety() function returns LIKELY_SAFE with zero findings for pickle payloads that invoke dangerous functions including _posixsubprocess.fork_exec (C-level process spawner capable of executing arbitrary binaries), site.execsitecustomize (executes arbitrary site customization code), and atexit._run_exitfuncs (triggers all registered exit handler callbacks). The fickling.load() API chains check_safety() into pickle.loads() as an explicit security gate; 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-v8cr-9jrc-fwf9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-v8cr-9jrc-fwf9" type="text/html" />
-    </item>
-    <item>
-      <title>CredSweeper GitHub Action argument injection allows arbitrary command execution via --log_config</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-q5pw-pp6j-mvfc#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-q5pw-pp6j-mvfc#findings</guid>
-      <pubDate>Thu, 03 Dec 2026 01:22:37 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.1 (v3.1)
-
-Summary: ### Summary The CredSweeper GitHub Action passes user-controlled inputs into the CredSweeper CLI as raw arguments. An attacker who can influence those action inputs can inject `--log_config &lt;malicious.yml&gt;`, which makes CredSweeper load attacker-chosen logging configuration and pass it into Python's `logging.config.dictConfig(...)`. Because logging configuration supports callable factories through the `()` key, this leads to arbitrary command execution on the GitHub Actions runner. Tested against the current upstream checkout: - repository: `https://github.com/Samsung/CredSweeper` - commit: `ed491f25ea4d6f766a0b3b89b5e0a5eb6dc01ae1` - version: `1.16.0` This advisory scopes the affected range to `&gt;= 1.11.6`, the first release containing the current composite GitHub Action form that passes `error` and `hashed` directly as raw CLI tokens. The underlying `--log_config` execution sink also re
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-q5pw-pp6j-mvfc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-q5pw-pp6j-mvfc" type="text/html" />
     </item>
   </channel>
 </rss>
