@@ -3,162 +3,132 @@
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-133539",
-        "GHSA-6f27-jw7q-73x3"
+        "CVE-2026-133354",
+        "GHSA-vxwj-92r2-mjgg"
       ],
       "attention_score": 75,
       "categories": [
         "containers"
       ],
-      "cvss": 9.8,
+      "cvss": 9.9,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-133539",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-133354",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
-        "Docker"
+        "Kubernetes"
       ],
-      "modified": "2026-12-07T15:31:52Z",
+      "modified": "2026-12-08T12:30:52Z",
       "priority": "review",
-      "published": "2026-12-07T15:31:47Z",
-      "security_topics": [],
+      "published": "2026-12-08T12:30:46Z",
+      "security_topics": [
+        "Privilege escalation"
+      ],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6f27-jw7q-73x3"
+          "url": "https://github.com/advisories/GHSA-vxwj-92r2-mjgg"
         }
       ],
       "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC endpoint when no passkeys are configured, which is the shipped default (CWE-306). An unauthenticated remote attacker can run arbitrary commands as root inside Periphery, or open an interactive root terminal there. Where the Docker socket is mounted, the attacker may also be able to take control of the Docker host. This affects only end-of-life v1 releases. The endpoint was removed in Periphery v2.0.0. This record does not cover a separate authentication issue in v2 releases.",
-      "title": "Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC...",
-      "why_it_matters": "Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC endpoint when no passkeys are configured, which is the shipped default (CWE-306). An unauthenticated remote attacker can run arbitrary commands as root inside Periphery, or open an interactive root terminal there. Where the Docker socket is mounted, the attacker may also be able to take control of the Docker host. This affects only end-of-life v1 releases. The endpoint was removed in Periphery v2.0.0. This record does not cover a separate authentication issue in v2 releases."
+      "summary": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t",
+      "title": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...",
+      "why_it_matters": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t"
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-143551",
-        "GHSA-2gqp-5x3p-jvrp"
+        "CVE-2026-147170",
+        "GHSA-54h4-9xmq-qwf5"
       ],
       "attention_score": 75,
       "categories": [
-        "infrastructure"
+        "containers"
       ],
-      "cvss": 9.4,
-      "cvss_version": "3.1",
+      "cvss": null,
+      "cvss_version": "",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-143551",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-147170",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
-        "Linux"
+        "Docker"
       ],
-      "modified": "2026-12-07T15:32:19Z",
+      "modified": "2026-12-08T12:30:57Z",
       "priority": "review",
-      "published": "2026-12-07T03:30:49Z",
+      "published": "2026-12-08T12:30:49Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-2gqp-5x3p-jvrp"
+          "url": "https://github.com/advisories/GHSA-54h4-9xmq-qwf5"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: RDMA/srpt: widen the indirect RDMA context counters srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values stored in them is bounded by 255. n_rw_ctx counts the INDIRECT descriptors a command carries, and the count guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to zero, and srpt_release_cmd() frees the contexts only when it is non-zero, so every scatterlist and RDMA context the command allocated leaks. n_rdma is not a descriptor count at all. It is the sum of the rdma_rw_ctx_init() return values, which is the number of work requests each context needs, accumulated by ioctx->n_rdma += ret. A handful of descriptors for large transfers can pass 255 on their own, with no unusual descriptor count involved. A wrapped n_rdma is then ",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/srpt: widen the...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: RDMA/srpt: widen the indirect RDMA context counters srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values stored in them is bounded by 255. n_rw_ctx counts the INDIRECT descriptors a command carries, and the count guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to zero, and srpt_release_cmd() frees the contexts only when it is non-zero, so every scatterlist and RDMA context the command allocated leaks. n_rdma is not a descriptor count at all. It is the sum of the rdma_rw_ctx_init() return values, which is the number of work requests each context needs, accumulated by ioctx->n_rdma += ret. A handful of descriptors for large transfers can pass 255 on their own, with no unusual descriptor count involved. A wrapped n_rdma is then "
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-143522",
-        "GHSA-6v3h-wvhj-wpqf"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-143522",
-      "last_seen": "2026-12-08T02:00:06Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-07T15:32:19Z",
-      "priority": "review",
-      "published": "2026-12-07T03:30:41Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6v3h-wvhj-wpqf"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: net: prevent receive header offset overflow during decapsulation Repeated decapsulation can leave skb->data far from skb->head while the remaining packet data is still valid. Since the skb header positions are 16-bit offsets, a later header update can truncate and make header access use unrelated bytes and eventually crash. Limit receive headroom to 32 KiB. This is well beyond the headroom of normal packets while allowing the networking stack to pull enough headers in a single pass without overflowing 16-bit header offsets. Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check protects nested IPIP and GRE. FOU and GUE bypass receive core, so check their IPv4 and IPv6 resubmission paths too. Together, these checks prevent 16-bit header-offset truncation in cases of repeated decapsulation. Report these re",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: prevent receive header...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: net: prevent receive header offset overflow during decapsulation Repeated decapsulation can leave skb->data far from skb->head while the remaining packet data is still valid. Since the skb header positions are 16-bit offsets, a later header update can truncate and make header access use unrelated bytes and eventually crash. Limit receive headroom to 32 KiB. This is well beyond the headroom of normal packets while allowing the networking stack to pull enough headers in a single pass without overflowing 16-bit header offsets. Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check protects nested IPIP and GRE. FOU and GUE bypass receive core, so check their IPv4 and IPv6 resubmission paths too. Together, these checks prevent 16-bit header-offset truncation in cases of repeated decapsulation. Report these re"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-143754",
-        "GHSA-www6-pvqv-hpxg"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-143754",
-      "last_seen": "2026-12-08T02:00:06Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-07T15:32:28Z",
-      "priority": "review",
-      "published": "2026-12-07T03:31:35Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-www6-pvqv-hpxg"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: net: bcm4908_enet: order the TX ring index accesses Since the TX interrupt was added, poll_tx() runs in its own NAPI and does not take the TX queue lock, so it and start_xmit() share the TX ring with only the two indexes between them. Nothing orders the accesses around those indexes: - poll_tx() reads write_idx, then the descriptor and the slot. On arm64 the later loads may be satisfied first, so poll_tx() may see the new write_idx together with the previous lap's descriptor, which has no OWN, and the previous lap's slot. It would then unmap and free a frame the DMA has not sent yet, or free the old skb a second time. - poll_tx() publishes read_idx once it is done with the slots it freed, but that store is not ordered after its loads from those slots, so start_xmit() may refill a slot before poll_tx() has read it. Publis",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bcm4908_enet: order the...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: net: bcm4908_enet: order the TX ring index accesses Since the TX interrupt was added, poll_tx() runs in its own NAPI and does not take the TX queue lock, so it and start_xmit() share the TX ring with only the two indexes between them. Nothing orders the accesses around those indexes: - poll_tx() reads write_idx, then the descriptor and the slot. On arm64 the later loads may be satisfied first, so poll_tx() may see the new write_idx together with the previous lap's descriptor, which has no OWN, and the previous lap's slot. It would then unmap and free a frame the DMA has not sent yet, or free the old skb a second time. - poll_tx() publishes read_idx once it is done with the slots it freed, but that store is not ordered after its loads from those slots, so start_xmit() may refill a slot before poll_tx() has read it. Publis"
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54",
+      "title": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder...",
+      "why_it_matters": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54"
     },
     {
       "affected": [
-        "tar"
+        "@wbce-d9/api"
       ],
       "aliases": [
-        "CVE-2026-140118",
-        "GHSA-343g-5v7x-x325"
+        "GHSA-qvr7-q37g-v896"
       ],
       "attention_score": 55,
       "categories": [
-        "dependencies"
+        "dependencies",
+        "cloud-identity"
+      ],
+      "cvss": 8.7,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "GHSA-qvr7-q37g-v896",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-08T16:04:09Z",
+      "priority": "review",
+      "published": "2026-12-08T16:04:06Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-qvr7-q37g-v896"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop",
+      "title": "d9: Directus Has a Missing Cross-Origin Opener Policy",
+      "why_it_matters": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop"
+    },
+    {
+      "affected": [
+        "@mobilenext/mobile-mcp"
+      ],
+      "aliases": [
+        "CVE-2026-108391",
+        "GHSA-7fcv-4hr6-54fw"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
       ],
       "cvss": null,
       "cvss_version": "",
@@ -167,117 +137,35 @@
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-140118",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-108391",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-07T15:34:21Z",
+      "modified": "2026-12-08T16:32:21Z",
       "priority": "review",
-      "published": "2026-12-07T15:34:18Z",
-      "security_topics": [
-        "Denial of service"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `en",
-      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
-      "why_it_matters": "## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `en"
-    },
-    {
-      "affected": [
-        "tar"
-      ],
-      "aliases": [
-        "CVE-2026-140119",
-        "GHSA-5qxq-cgm8-6j7r"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-140119",
-      "last_seen": "2026-12-08T02:00:06Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-07T15:34:42Z",
-      "priority": "review",
-      "published": "2026-12-07T15:34:40Z",
-      "security_topics": [
-        "Denial of service"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a cr",
-      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
-      "why_it_matters": "## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a cr"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-145693",
-        "GHSA-xfhp-2854-w5g9"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.3,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-145693",
-      "last_seen": "2026-12-08T02:00:06Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-07T21:31:18Z",
-      "priority": "review",
-      "published": "2026-12-07T21:31:11Z",
+      "published": "2026-12-08T16:32:18Z",
       "security_topics": [],
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-xfhp-2854-w5g9"
+          "url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
-      "title": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...",
-      "why_it_matters": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network."
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () => { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 ",
+      "title": "Mobile Next: HTTP server mode is reachable from the network without authentication",
+      "why_it_matters": "## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () => { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 "
     },
     {
       "affected": [
-        "unzipper"
+        "@wbce-d9/api",
+        "@wbce-d9/directus9"
       ],
       "aliases": [
-        "CVE-2026-59972",
-        "GHSA-2756-j7rr-9464"
+        "GHSA-3xcw-6mj4-4c25"
       ],
       "attention_score": 55,
       "categories": [
@@ -290,160 +178,601 @@
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-59972",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "GHSA-3xcw-6mj4-4c25",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-07T22:12:28Z",
+      "modified": "2026-12-08T18:09:04Z",
       "priority": "review",
-      "published": "2026-12-07T22:12:24Z",
+      "published": "2026-12-08T18:09:00Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-2756-j7rr-9464"
+          "url": "https://github.com/advisories/GHSA-3xcw-6mj4-4c25"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory (\"Path T",
-      "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
-      "why_it_matters": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory (\"Path T"
+      "summary": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope",
+      "title": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries",
+      "why_it_matters": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope"
     },
     {
-      "affected": [
-        "morgan"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-77284",
-        "GHSA-c57w-9q2x-54pc"
+        "CVE-2026-118158",
+        "GHSA-43hw-vr6p-x753"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
-        "dependencies"
+        "infrastructure"
       ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "pip"
-      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-77284",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-118158",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
-        "Python"
+        "Microsoft"
       ],
-      "modified": "2026-12-07T22:55:40Z",
+      "modified": "2026-12-08T18:33:31Z",
       "priority": "review",
-      "published": "2026-12-07T22:55:38Z",
+      "published": "2026-12-08T18:18:48.563",
       "security_topics": [],
-      "severity": "high",
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-c57w-9q2x-54pc"
+          "url": "https://github.com/advisories/GHSA-43hw-vr6p-x753"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index  -  or a network attacker able to tamper with index responses  -  can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside the i",
-      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
-      "why_it_matters": "### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index  -  or a network attacker able to tamper with index responses  -  can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside the i"
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "title": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...",
+      "why_it_matters": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network."
     },
     {
-      "affected": [
-        "express-restify-mongoose"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-85281",
-        "GHSA-5r4m-2pw8-7gvw"
+        "CVE-2026-125570",
+        "GHSA-m9j9-f7g6-v2xm"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
-        "dependencies",
         "infrastructure"
       ],
-      "cvss": 7.5,
+      "cvss": 9.8,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-85281",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-125570",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
-        "npm"
+        "OpenSSH"
       ],
-      "modified": "2026-12-07T22:58:48Z",
+      "modified": "2026-12-08T18:35:18Z",
       "priority": "review",
-      "published": "2026-12-07T22:58:45Z",
-      "security_topics": [
-        "Authentication & authorization",
-        "Denial of service"
-      ],
-      "severity": "high",
+      "published": "2026-12-08T18:35:15Z",
+      "security_topics": [],
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw"
+          "url": "https://github.com/advisories/GHSA-m9j9-f7g6-v2xm"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) => { if (!allowRegex && `${value}`.toLowerCas",
-      "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
-      "why_it_matters": "## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) => { if (!allowRegex && `${value}`.toLowerCas"
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network.",
+      "title": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute...",
+      "why_it_matters": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network."
     },
     {
-      "affected": [
-        "whatsapp-api-js"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-84991",
-        "GHSA-647v-fx48-f595"
+        "CVE-2026-128173",
+        "GHSA-pp8h-g83v-56jj"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
-        "dependencies",
-        "infrastructure"
+        "unclassified"
       ],
-      "cvss": 7.5,
+      "cvss": 9.8,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T02:00:06Z",
-      "id": "CVE-2026-84991",
-      "last_seen": "2026-12-08T02:00:06Z",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-128173",
+      "last_seen": "2026-12-08T23:33:57Z",
       "matched_topics": [
-        "npm"
+        "Microsoft"
       ],
-      "modified": "2026-12-07T23:00:59Z",
+      "modified": "2026-12-08T18:35:49Z",
       "priority": "review",
-      "published": "2026-12-07T22:59:37Z",
-      "security_topics": [
-        "Denial of service"
-      ],
-      "severity": "high",
+      "published": "2026-12-08T18:20:59.810",
+      "security_topics": [],
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-647v-fx48-f595"
+          "url": "https://github.com/advisories/GHSA-pp8h-g83v-56jj"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === \"string\" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString(\"utf-8\"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.c",
-      "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
-      "why_it_matters": "### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === \"string\" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString(\"utf-8\"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.c"
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
+      "title": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...",
+      "why_it_matters": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-130098",
+        "GHSA-6prw-hxf8-p7px"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-130098",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:36:10Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:02Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6prw-hxf8-p7px"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
+      "title": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...",
+      "why_it_matters": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-130095",
+        "GHSA-27x4-p8mj-3ph9"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-130095",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:36:10Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:02Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-27x4-p8mj-3ph9"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
+      "title": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...",
+      "why_it_matters": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-130134",
+        "GHSA-jc8w-443g-8hmg"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-130134",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:36:20Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:12Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-jc8w-443g-8hmg"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
+      "title": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to...",
+      "why_it_matters": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-130196",
+        "GHSA-3w5j-6mvc-4x53"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-130196",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:36:30Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:21Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-3w5j-6mvc-4x53"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
+      "title": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker...",
+      "why_it_matters": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-131664",
+        "GHSA-mvgr-wc7g-j7f5"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-131664",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:36:48Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:47Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-mvgr-wc7g-j7f5"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
+      "title": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...",
+      "why_it_matters": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-132575",
+        "GHSA-834g-xcc4-jr25"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-132575",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:01Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:52Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-834g-xcc4-jr25"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+      "title": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...",
+      "why_it_matters": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-132573",
+        "GHSA-wcwj-wc6g-xp9g"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.3,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-132573",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:01Z",
+      "priority": "review",
+      "published": "2026-12-08T18:22:04.710",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-wcwj-wc6g-xp9g"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132573"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
+      "title": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...",
+      "why_it_matters": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-135332",
+        "GHSA-frhg-8gvx-8hf4"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-135332",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:27Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:25Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-frhg-8gvx-8hf4"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network.",
+      "title": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code...",
+      "why_it_matters": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-136561",
+        "GHSA-6r38-vpmp-c88v"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-136561",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:34Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:33Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6r38-vpmp-c88v"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
+      "title": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...",
+      "why_it_matters": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-136562",
+        "GHSA-fm27-5hfr-pvxp"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-136562",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:35Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:33Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-fm27-5hfr-pvxp"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
+      "title": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...",
+      "why_it_matters": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-135352",
+        "GHSA-g4r6-w5jw-q3j6"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-135352",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:37Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:29Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-g4r6-w5jw-q3j6"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
+      "title": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
+      "why_it_matters": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-136558",
+        "GHSA-4frr-43pw-2jpc"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers",
+        "cloud-identity"
+      ],
+      "cvss": 9.9,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-08T23:33:57Z",
+      "id": "CVE-2026-136558",
+      "last_seen": "2026-12-08T23:33:57Z",
+      "matched_topics": [
+        "Kubernetes",
+        "Microsoft"
+      ],
+      "modified": "2026-12-08T18:37:41Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:33Z",
+      "security_topics": [
+        "Privilege escalation"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-4frr-43pw-2jpc"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network.",
+      "title": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to...",
+      "why_it_matters": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network."
     }
   ],
-  "generated_at": "2026-12-08T02:00:06Z",
+  "generated_at": "2026-12-08T23:33:57Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }

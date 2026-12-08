@@ -8,7 +8,910 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-08T01:24:57Z</atom:updated>
+  <atom:updated>2026-12-08T23:20:45Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-126837#findings</atom:id>
+    <atom:title>MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain</atom:title>
+    <atom:published>2026-12-08T23:20:41Z</atom:published>
+    <atom:updated>2026-12-08T23:20:45Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-126837#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qmhq-mh7j-xr7c" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: ### Impact Users of `mongodb+srv://` are susceptible to a crafted SRV record (specifically its `target`) that would redirect their traffic through an attacker-controlled host. TLS does not mitigate this: the driver verifies the certificate against the host it was redirected to, which the attacker owns. Applications using “mongodb://” connection strings are not impacted. ### Workarounds Use a `mongodb://` connection string with a list of hosts. This avoids SRV lookups. The only other mitigation is upgrading the Node Driver to v7.8.0. ### Proof of Concept Reproducing this issue requires control of the DNS responses the driver receives. This issue cannot be triggered from the connection string or application input. 1. Point an application at a `mongodb+srv://` connection string with a host that is a domain you control, for example `mongodb+srv://cluster.example.com` 2. Serve an SRV response
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qmhq-mh7j-xr7c
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-119179#findings</atom:id>
+    <atom:title>MongoDB Node.js driver timeout can expose other users’ database replies</atom:title>
+    <atom:published>2026-12-08T23:19:11Z</atom:published>
+    <atom:updated>2026-12-08T23:19:15Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-119179#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-77w5-j825-v4qm" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Impact Applications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions &gt;= 6.11.0 through &lt; 6.22.0 and &gt;= 7.0.0 through &lt; 7.8.0 it did not close the connection. The connection returned to the pool with the server's reply unread, so later operations on it received the previous operation's reply, with no error. In a multi-user application this can expose one user's data to another. Applications that never set `timeoutMS` are **not** affected. ### Workarounds Do not pass `timeoutMS` anywhere (client options, connection string, `Db`, `Collection`, etc.). The only other mitigation is upgrading to v7.8.0 (for users on 7.x) or v6.22.0 (for users on 6.x), where `timeoutMS
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-77w5-j825-v4qm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-783c-g97w-mq7q#findings</atom:id>
+    <atom:title>d9 webhook flow error responses can expose sensitive data</atom:title>
+    <atom:published>2026-12-08T23:16:34Z</atom:published>
+    <atom:updated>2026-12-08T23:16:37Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-783c-g97w-mq7q#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-783c-g97w-mq7q" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.6 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-fm3h-p9wm-h74h](https://github.com/advisories/GHSA-fm3h-p9wm-h74h) (CVE-2025-30353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #400, released in `@wbce-d9/api` 12.5.11. ### Describe the Bug In Directus, when a **Flow** with the "_Webhook_" trigger and the "_Data of Last Operation_" response body encounters a ValidationError thrown by a failed condition operation, the API response includes sensitive data. This includes environment variables, sensitive API keys, user accountability information, and operational data. This issue poses a significant security risk, as any unintended exposure of this data could lead to potential misuse. ![Image](https://github.com/user-attachments/assets/fb894347-cd10-4e79-9469-8fc1b2289794) ![Image](https://github.com/user-attachments/assets/a20337a2-005f-4cfd-ba30-fc5f579ed6c4) ![Image](https://github.com/user-at
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-783c-g97w-mq7q
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Data exposure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-102355#findings</atom:id>
+    <atom:title>dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass</atom:title>
+    <atom:published>2026-12-08T21:19:00Z</atom:published>
+    <atom:updated>2026-12-08T21:19:03Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-102355#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-2cjj-h43h-m6xj" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary The pure-JavaScript `@phala/dcap-qvl` verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans `revokedCertificates`, but it never verifies the CRL signature, never validates the CRL issuer or uses the `pck_crl_issuer_chain` the fetcher already returns, and never enforces `thisUpdate`/`nextUpdate`. It also fails open on malformed CRLs. A consumer that lets attacker-influenced collateral reach `verify()` therefore lets the attacker choose the revocation result: a well-formed CRL signed by any key is accepted, and the accept/reject outcome flips solely on whether the attacker lists the target certificate serial. The Rust verifier in the same repository enforces revocation strictly via webpki (deny-unknown-status, enforce-expiration), so this is a JavaScript port gap, not an intended policy choice. ## Affected component - Package: `@phala
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2cjj-h43h-m6xj
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-67534#findings</atom:id>
+    <atom:title>frontmcp install writes outside ~/.frontmcp via manifest name path traversal</atom:title>
+    <atom:published>2026-12-08T21:16:40Z</atom:published>
+    <atom:updated>2026-12-08T21:16:44Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-67534#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-h8wf-g76c-wjwg" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Summary `frontmcp install &lt;source&gt;` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `"name": "../.."` moves the install directory from `~/.frontmcp/apps/&lt;name&gt;` to the user's home directory, and `bundle` then selects which file inside it gets overwritten with attacker content. Overwriting `~/.bashrc` or `~/.ssh/authorized_keys` gives code execution as the developer who ran the install. The sibling code path in the same CLI already validates this exact field for this exact reason. ### Details `libs/cli/src/commands/package/install.ts:83-92`: ```ts // 4. Install to ~/.frontmcp/apps/{name}/ const installDir = appDir(manifestData.name); ensurePmDirs(); fs.mkdirSync(installDir, { recursive: true }); console.log(`${c('cyan', '[install]')} installing "${manifestData.name}" to ${inst
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h8wf-g76c-wjwg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85363#findings</atom:id>
+    <atom:title>Integer overflow or wraparound in .NET Framework allows an unauthorized attacker to elevate privileges over a network.</atom:title>
+    <atom:published>2026-10-13T19:20:59Z</atom:published>
+    <atom:updated>2026-12-08T20:43:11Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85363#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-85363" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Integer overflow or wraparound in .NET Framework allows an unauthorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-85363
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-96240#findings</atom:id>
+    <atom:title>Incorrect authorization in Microsoft Identity Manager (MIM) allows an authorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:38:57Z</atom:published>
+    <atom:updated>2026-12-08T18:38:59Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-96240#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-5mpr-9fxm-6rm5" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: Incorrect authorization in Microsoft Identity Manager (MIM) allows an authorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5mpr-9fxm-6rm5
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-45493#findings</atom:id>
+    <atom:title>Deserialization of untrusted data in Microsoft Identity Manager (MIM) allows an authorized...</atom:title>
+    <atom:published>2026-12-08T18:38:51Z</atom:published>
+    <atom:updated>2026-12-08T18:38:59Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-45493#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-49v7-763c-x6wh" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: Deserialization of untrusted data in Microsoft Identity Manager (MIM) allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-49v7-763c-x6wh
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-44816#findings</atom:id>
+    <atom:title>Improper check for dropped privileges in Microsoft Identity Manager (MIM) allows an authorized...</atom:title>
+    <atom:published>2026-12-08T18:38:50Z</atom:published>
+    <atom:updated>2026-12-08T18:38:58Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-44816#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-x63f-vxjf-v9fp" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: Improper check for dropped privileges in Microsoft Identity Manager (MIM) allows an authorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-x63f-vxjf-v9fp
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145700#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code...</atom:title>
+    <atom:published>2026-12-08T18:24:04Z</atom:published>
+    <atom:updated>2026-12-08T18:38:54Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145700#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-9q26-835w-wx36" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9q26-835w-wx36
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136558#findings</atom:id>
+    <atom:title>Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:37:33Z</atom:published>
+    <atom:updated>2026-12-08T18:37:41Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136558#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-4frr-43pw-2jpc" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-4frr-43pw-2jpc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</atom:id>
+    <atom:title>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-12-08T18:37:29Z</atom:published>
+    <atom:updated>2026-12-08T18:37:37Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g4r6-w5jw-q3j6" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g4r6-w5jw-q3j6
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136562#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:37:33Z</atom:published>
+    <atom:updated>2026-12-08T18:37:35Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136562#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-fm27-5hfr-pvxp" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fm27-5hfr-pvxp
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136561#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:37:33Z</atom:published>
+    <atom:updated>2026-12-08T18:37:34Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136561#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6r38-vpmp-c88v" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6r38-vpmp-c88v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-135332#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code...</atom:title>
+    <atom:published>2026-12-08T18:37:25Z</atom:published>
+    <atom:updated>2026-12-08T18:37:27Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-135332#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-frhg-8gvx-8hf4" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-frhg-8gvx-8hf4
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-132575#findings</atom:id>
+    <atom:title>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...</atom:title>
+    <atom:published>2026-12-08T18:36:52Z</atom:published>
+    <atom:updated>2026-12-08T18:37:01Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-132575#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-834g-xcc4-jr25" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-834g-xcc4-jr25
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-132573#findings</atom:id>
+    <atom:title>Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...</atom:title>
+    <atom:published>2026-12-08T18:22:04Z</atom:published>
+    <atom:updated>2026-12-08T18:37:01Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-132573#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-wcwj-wc6g-xp9g" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3 (v3.1)
+
+Summary: Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-wcwj-wc6g-xp9g
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-131664#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:36:47Z</atom:published>
+    <atom:updated>2026-12-08T18:36:48Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-131664#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-mvgr-wc7g-j7f5" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mvgr-wc7g-j7f5
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-130196#findings</atom:id>
+    <atom:title>Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker...</atom:title>
+    <atom:published>2026-12-08T18:36:21Z</atom:published>
+    <atom:updated>2026-12-08T18:36:30Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-130196#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3w5j-6mvc-4x53" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3w5j-6mvc-4x53
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-130134#findings</atom:id>
+    <atom:title>Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:36:12Z</atom:published>
+    <atom:updated>2026-12-08T18:36:20Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-130134#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-jc8w-443g-8hmg" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jc8w-443g-8hmg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-130098#findings</atom:id>
+    <atom:title>Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...</atom:title>
+    <atom:published>2026-12-08T18:36:02Z</atom:published>
+    <atom:updated>2026-12-08T18:36:10Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-130098#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6prw-hxf8-p7px" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6prw-hxf8-p7px
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-130095#findings</atom:id>
+    <atom:title>Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...</atom:title>
+    <atom:published>2026-12-08T18:36:02Z</atom:published>
+    <atom:updated>2026-12-08T18:36:10Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-130095#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-27x4-p8mj-3ph9" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-27x4-p8mj-3ph9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128173#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...</atom:title>
+    <atom:published>2026-12-08T18:20:59Z</atom:published>
+    <atom:updated>2026-12-08T18:35:49Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128173#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-pp8h-g83v-56jj" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-pp8h-g83v-56jj
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125570#findings</atom:id>
+    <atom:title>Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute...</atom:title>
+    <atom:published>2026-12-08T18:35:15Z</atom:published>
+    <atom:updated>2026-12-08T18:35:18Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125570#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-m9j9-f7g6-v2xm" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m9j9-f7g6-v2xm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-118158#findings</atom:id>
+    <atom:title>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...</atom:title>
+    <atom:published>2026-12-08T18:18:48Z</atom:published>
+    <atom:updated>2026-12-08T18:33:31Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-118158#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-43hw-vr6p-x753" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-43hw-vr6p-x753
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-47917#findings</atom:id>
+    <atom:title>Mbed TLS before 3.6.4 allows a use-after-free in certain situations of applications that are developed in accordance with the documentation. The funct</atom:title>
+    <atom:published>2025-07-20T19:15:23Z</atom:published>
+    <atom:updated>2026-12-08T18:20:18Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-47917#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-47917" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Mbed TLS before 3.6.4 allows a use-after-free in certain situations of applications that are developed in accordance with the documentation. The function mbedtls_x509_string_to_names() takes a head argument that is documented as an output argument. The documentation does not suggest that the function will free that pointer; however, the function does call mbedtls_asn1_free_named_data_list() on that argument, which performs a deep free(). As a result, application code that uses this function (relying only on documented behavior) is likely to still hold pointers to the memory blocks that were freed, resulting in a high risk of use-after-free or double-free. In particular, the two sample programs x509/cert_write and x509/cert_req are affected (use-after-free if the san string contains more than one DN).
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-47917
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2022-35409#findings</atom:id>
+    <atom:title>An issue was discovered in Mbed TLS before 2.28.1 and 3.x before 3.2.0. In some configurations, an unauthenticated attacker can send an invalid Client</atom:title>
+    <atom:published>2022-07-15T14:15:09Z</atom:published>
+    <atom:updated>2026-12-08T18:19:53Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2022-35409#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-35409" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
+
+Summary: An issue was discovered in Mbed TLS before 2.28.1 and 3.x before 3.2.0. In some configurations, an unauthenticated attacker can send an invalid ClientHello message to a DTLS server that causes a heap-based buffer over-read of up to 255 bytes. This can cause a server crash or possibly information disclosure based on error responses. Affected configurations have MBEDTLS_SSL_DTLS_CLIENT_PORT_REUSE enabled and MBEDTLS_SSL_IN_CONTENT_LEN less than a threshold that depends on the configuration: 258 bytes if using mbedtls_ssl_cookie_check, and possibly up to 571 bytes with a custom cookie check function.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-35409
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Data exposure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-3xcw-6mj4-4c25#findings</atom:id>
+    <atom:title>d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries</atom:title>
+    <atom:published>2026-12-08T18:09:00Z</atom:published>
+    <atom:updated>2026-12-08T18:09:04Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-3xcw-6mj4-4c25#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3xcw-6mj4-4c25" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3xcw-6mj4-4c25
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-83938#findings</atom:id>
+    <atom:title>Missing authentication for critical function in Azure Kubernetes Configuration Service allows an unauthorized attacker to elevate privileges over a ne</atom:title>
+    <atom:published>2026-10-22T22:19:18Z</atom:published>
+    <atom:updated>2026-12-08T17:22:49Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-83938#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-83938" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Missing authentication for critical function in Azure Kubernetes Configuration Service allows an unauthorized attacker to elevate privileges over a network.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-83938
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-97785#findings</atom:id>
+    <atom:title>Improper authentication in AAD App Proxy allows an unauthorized attacker to elevate privileges over a network.</atom:title>
+    <atom:published>2026-10-22T22:20:13Z</atom:published>
+    <atom:updated>2026-12-08T17:20:06Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-97785#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97785" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Improper authentication in AAD App Proxy allows an unauthorized attacker to elevate privileges over a network.
+
+Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-97785
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-108391#findings</atom:id>
+    <atom:title>Mobile Next: HTTP server mode is reachable from the network without authentication</atom:title>
+    <atom:published>2026-12-08T16:32:18Z</atom:published>
+    <atom:updated>2026-12-08T16:32:21Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-108391#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-7fcv-4hr6-54fw" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () =&gt; { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7fcv-4hr6-54fw
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-qvr7-q37g-v896#findings</atom:id>
+    <atom:title>d9: Directus Has a Missing Cross-Origin Opener Policy</atom:title>
+    <atom:published>2026-12-08T16:04:06Z</atom:published>
+    <atom:updated>2026-12-08T16:04:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-qvr7-q37g-v896#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qvr7-q37g-v896" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.7 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qvr7-q37g-v896
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Cloud &amp; identity" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-80725#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+net: gro: properly validate...</atom:title>
+    <atom:published>2026-08-29T09:30:30Z</atom:published>
+    <atom:updated>2026-12-08T15:32:10Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-80725#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-gvcm-7jx2-fwf2" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: net: gro: properly validate BIG TCP aggregation criteria When GRO attempts to aggregate packets beyond GRO_LEGACY_MAX_SIZE (64KB), BIG TCP should only be permitted for plain IPv4 TCP and plain IPv6 TCP (with sufficient MAC header room to insert the temporary HBH jumbo header). However, commit b1a78b9b9886 ("net: add support for ipv4 big tcp") loosened the check in skb_gro_receive(), leading to several issues: 1. skb_gro_receive() checked skb_headroom(p) instead of the actual space before the MAC header (p-&gt;mac_header). Because skb_headroom(p) includes mac_len, crafted frames (e.g. injected via AF_PACKET) can pass the check with p-&gt;mac_header &lt; 8 bytes. When ipv6_gro_complete() inserts the temporary HBH jumbo header, the memmove() starts before skb-&gt;head, causing an out-of-bounds write and wrapping skb-&gt;mac_header. 2. It 
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gvcm-7jx2-fwf2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-80589#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+block: stop the timeout...</atom:title>
+    <atom:published>2026-08-27T06:31:33Z</atom:published>
+    <atom:updated>2026-12-08T15:32:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-80589#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-rf5w-wp84-mh25" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: block: stop the timeout timer when releasing a never added disk disk_release() undoes blk_mq_init_allocated_queue() for a disk whose probe failed before add_disk(), but it only calls blk_mq_exit_queue(). Nothing there stops q-&gt;timeout, and that timer rolls forward: it stays pending until it next expires, not until the last request completes. So if the driver issued any I/O before adding the disk, the request_queue is freed while still linked into a timer wheel bucket. Commit 6f8191fdf41d ("block: simplify disk shutdown") dropped the blk_cleanup_queue() call that used to stop it. __del_gendisk() and blk_mq_destroy_queue() still do; only the probe failure path lost it. nvme gets there because nvme_update_ns_info() submits Report Zones or FDP io-mgmt-recv on ns-&gt;queue before the disk is added, so a later failure - a concurr
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rf5w-wp84-mh25
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74705#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+udp: fix potential use-after...</atom:title>
+    <atom:published>2026-08-22T18:30:29Z</atom:published>
+    <atom:updated>2026-12-08T15:32:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74705#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-rcm8-q4cm-988v" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 10 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: udp: fix potential use-after-free in tunnel segmentation __skb_udp_tunnel_segment() gets the UDP header before ensuring the tunnel header is in the skb head. If the pull reallocates skb-&gt;head, the saved UDP header pointer is no longer valid. Get the UDP header after the pull to avoid a potential use-after-free.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rcm8-q4cm-988v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-68136#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+net: gro: fix double...</atom:title>
+    <atom:published>2026-08-10T15:33:37Z</atom:published>
+    <atom:updated>2026-12-08T15:32:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-68136#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-p4gp-483j-wr28" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: net: gro: fix double aggregation of flush-marked skbs Commit 0ab03f353d36 ("net-gro: Fix GRO flush when receiving a GSO packet.") added a flush check to skb_gro_receive(), but skb_gro_receive_list() lacks the same validation. As a result, packets marked with NAPI_GRO_CB(skb)-&gt;flush may still be re-aggregated. This allows already-GRO'd packets with existing frag_list to be re-aggregated into a new GRO session, corrupting the frag_list chain structure. When skb_segment() attempts to unpack these malformed packets, it encounters invalid state and triggers a kernel panic. Scenario (Tethering/Device forwarding): 1. Driver: Generated aggregated packet P1 via LRO with frag_list 2. Dev A: Receives aggregated fraglist packet and flush flag set 3. Dev A: Re-enters GRO, skb_gro_receive_list() is called 4. Missing flush check allows
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p4gp-483j-wr28
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-46266#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+inet: RAW sockets using...</atom:title>
+    <atom:published>2026-06-03T18:33:13Z</atom:published>
+    <atom:updated>2026-12-08T15:31:54Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-46266#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3vgg-pc24-vv5m" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: inet: RAW sockets using IPPROTO_RAW MUST drop incoming ICMP Yizhou Zhao reported that simply having one RAW socket on protocol IPPROTO_RAW (255) was dangerous. socket(AF_INET, SOCK_RAW, 255); A malicious incoming ICMP packet can set the protocol field to 255 and match this socket, leading to FNHE cache changes. inner = IP(src="192.168.2.1", dst="8.8.8.8", proto=255)/Raw("TEST") pkt = IP(src="192.168.1.1", dst="192.168.2.1")/ICMP(type=3, code=4, nexthopmtu=576)/inner "man 7 raw" states: A protocol of IPPROTO_RAW implies enabled IP_HDRINCL and is able to send any IP protocol that is specified in the passed header. Receiving of all IP protocols via IPPROTO_RAW is not possible using raw sockets. Make sure we drop these malicious packets.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3vgg-pc24-vv5m
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+nfsd: preflight SEQUENCE...</atom:title>
+    <atom:published>2026-11-19T15:31:22Z</atom:published>
+    <atom:updated>2026-12-08T15:31:38Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-cvg6-q922-q66p" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: nfsd: preflight SEQUENCE replies before accepting a slot nfsd4_sequence() narrows the reply buffer to the session's cached reply limit before it accepts the slot seqid. A client may negotiate ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and nfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A COMPOUND tag can fill that narrowed buffer until it holds the SEQUENCE opcode but not the status word that follows. nfsd4_encode_operation() returns without running nfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves op-&gt;status at nfs_ok as well, so the COMPOUND is treated as having succeeded. nfsd4_store_cache_entry() declines to cache a lone SEQUENCE that returned an error. That test reads the status the operation reported, so it passes here. The copy starts at offset zero and takes the wh
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cvg6-q922-q66p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-98432#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+ipv4: free inet_opt and...</atom:title>
+    <atom:published>2026-10-15T18:32:33Z</atom:published>
+    <atom:updated>2026-12-08T15:31:21Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-98432#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qp6h-4hvh-qqqc" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: ipv4: free inet_opt and ireq_opt after an RCU grace period tcp_v4_syn_recv_sock() transfers ownership of ireq-&gt;ireq_opt to the child socket (newinet-&gt;inet_opt) without copying it. Another cpu can concurrently process a retransmitted SYN for the same request socket, and send a SYNACK from tcp_check_req(). tcp_v4_send_synack() and inet_csk_route_req() read ireq-&gt;ireq_opt under rcu_read_lock() only, and ip_build_and_send_pkt() and ip_options_build() then read opt-&gt;optlen twice. Note that the SYNACK timer itself is not an issue: it holds a reference on its request socket, and inet_csk_reqsk_queue_drop() calls timer_delete_sync() before the child can be freed. Since commit 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table"), request sockets are processed without holding the listener lock, so nothing prevents
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qp6h-4hvh-qqqc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74662#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+inet: frags: publish queues...</atom:title>
+    <atom:published>2026-08-22T18:30:28Z</atom:published>
+    <atom:updated>2026-12-08T15:31:04Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74662#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-92r4-fqr3-4rrc" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: inet: frags: publish queues before arming timer inet_frag_create() arms the fragment queue timer before inserting the queue into the fqdir rhashtable. If the namespace fragment timeout is zero or negative, the timer can run before the queue is published. The timer callback then marks the queue complete, tries to remove a node that is not in the hash table yet, and drops the anticipated hash reference. Creation can subsequently publish the completed queue without restoring that reference, leaving a stale hash node after the caller drops the remaining reference. Publish the queue first and arm the timer while holding the queue lock. This makes timer expiry wait until the queue is visible in the hash table, so inet_frag_kill() can remove the node and balance the hash reference.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-92r4-fqr3-4rrc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74569#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+netfilter: nf_conntrack_sip:...</atom:title>
+    <atom:published>2026-08-15T15:30:36Z</atom:published>
+    <atom:updated>2026-12-08T15:31:01Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74569#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-jjgj-x6vq-56wx" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: netfilter: nf_conntrack_sip: widen NAT rewrite delta to s32 in sip_help_tcp() sip_help_tcp() stores the size change of each NAT-rewritten SIP message in s16 diff and accumulates it in s16 tdiff, but a single message can grow by more than S16_MAX while the packet stays under the 65535 enlarge_skb() limit: nf_nat_sip() rewrites every matching URI, and a long Contact list expands the message by tens of kilobytes. diff then wraps, and "datalen = datalen + diff - msglen" yields a huge unsigned datalen, so the next iteration's ct_sip_get_header() reads past the linearized skb tail. Widen diff, tdiff and the seq_adjust hook to s32. Both are bounded by the 65535 byte packet limit, and the seqadj core is already s32 (nf_ct_seqadj_set() takes s32), so no previously accepted input is rejected. BUG: KASAN: use-after-free in ct_sip_g
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jjgj-x6vq-56wx
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74480#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+net: bridge: stop fast-leave...</atom:title>
+    <atom:published>2026-08-15T15:30:34Z</atom:published>
+    <atom:updated>2026-12-08T15:30:58Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74480#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-98rv-7h6m-5q72" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: net: bridge: stop fast-leave after deleting a port group br_multicast_leave_group() iterates mp-&gt;ports with pp = &amp;p-&gt;next in its fast-leave path. After br_multicast_del_pg() removes p, continuing the loop advances pp through the deleted entry. If multicast-to-unicast was enabled, the bridge can hold multiple port groups for the same port and group with different source MAC addresses. Once multicast-to-unicast is disabled, br_port_group_equal() matches those entries by port only. A fast leave can then delete one entry and continue from its stale next pointer, leaving mp-&gt;ports pointing at a deleted port group. Fast leave only needs to remove one matching port group. Break after br_multicast_del_pg() so the loop stops before dereferencing the removed entry.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-98rv-7h6m-5q72
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-72323#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+ipv4: igmp: Fix potential...</atom:title>
+    <atom:published>2026-08-15T06:32:20Z</atom:published>
+    <atom:updated>2026-12-08T15:30:58Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-72323#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-ghfh-7xfw-63jp" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: ipv4: igmp: Fix potential UAF in igmp_gq_start_timer() A race condition exists between device teardown (inetdev_destroy) and incoming IGMP query processing (igmp_rcv), leading to a Use-After-Free in the IGMP timer callback. During device destruction, inetdev_destroy() drops the primary reference to in_device, which can drop its refcount to 0. The actual freeing of in_device memory is deferred via RCU (using call_rcu()). Concurrently, igmp_rcv() runs under RCU read lock and obtains the in_device pointer. Because the memory is RCU-protected, CPU-0 can safely dereference in_device even if its refcount has hit 0. However, if CPU-0 calls igmp_gq_start_timer() and re-arms the timer, it attempts to acquire a reference using in_dev_hold(). This increments the refcount from 0 to 1, triggering a "refcount_t: addition on 0" warning
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-ghfh-7xfw-63jp
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-72069#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+locking/rt: Fix the...</atom:title>
+    <atom:published>2026-08-15T06:32:11Z</atom:published>
+    <atom:updated>2026-12-08T15:30:57Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-72069#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-mgq9-4f63-hxm9" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: locking/rt: Fix the incorrect RCU protection in rt_spin_unlock() rt_spin_unlock() releases the RCU protection before unlocking the lock. That opens the door for the following UAF scenario: T1 T2 spin_lock(&amp;p-&gt;lock); rcu_read_lock(); invalidate(p); p = rcu_dereference(ptr); rcu_assign_pointer(ptr, NULL); if (!p) return; spin_unlock(&amp;p-&gt;lock); spin_lock(&amp;p-&gt;lock) lock(&amp;lock-&gt;lock); rcu_read_lock(); kfree_rcu(p); rcu_read_unlock(); .... spin_unlock(&amp;p-&gt;lock) rcu_read_unlock(); // Ends grace period rcu_do_batch() kfree(p); UAF -&gt; rt_mutex_cmpxchg_release(&amp;lock-&gt;lock...) Regular spinlocks keep preemption disabled accross the unlock operation, which provides full RCU protection, but the RT substitution fails to resemble that. Same applies for the rwlock substitution. Move the rcu_read_unlock() invocation past the unlock operat
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mgq9-4f63-hxm9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2021-44732#findings</atom:id>
+    <atom:title>Mbed TLS before 3.0.1 has a double free in certain out-of-memory conditions, as demonstrated by an mbedtls_ssl_set_session() failure.</atom:title>
+    <atom:published>2021-12-20T08:15:06Z</atom:published>
+    <atom:updated>2026-12-08T14:12:31Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2021-44732#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2021-44732" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Mbed TLS before 3.0.1 has a double free in certain out-of-memory conditions, as demonstrated by an mbedtls_ssl_set_session() failure.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2021-44732
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2022-37434#findings</atom:id>
+    <atom:title>zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only appli</atom:title>
+    <atom:published>2022-08-05T07:15:07Z</atom:published>
+    <atom:updated>2026-12-08T13:17:49Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2022-37434#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-37434" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference).
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-37434
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-147170#findings</atom:id>
+    <atom:title>MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder...</atom:title>
+    <atom:published>2026-12-08T12:30:49Z</atom:published>
+    <atom:updated>2026-12-08T12:30:57Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-147170#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-54h4-9xmq-qwf5" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-54h4-9xmq-qwf5
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</atom:id>
+    <atom:title>A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...</atom:title>
+    <atom:published>2026-12-08T12:30:46Z</atom:published>
+    <atom:updated>2026-12-08T12:30:52Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-vxwj-92r2-mjgg" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-vxwj-92r2-mjgg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-113824#findings</atom:id>
     <atom:title>Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.</atom:title>
@@ -48,945 +951,5 @@ Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Servers &amp; infrastructure" />
     <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85281#findings</atom:id>
-    <atom:title>express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter</atom:title>
-    <atom:published>2026-12-07T22:58:45Z</atom:published>
-    <atom:updated>2026-12-07T22:58:48Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85281#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-5r4m-2pw8-7gvw" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Summary express-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enabling denial of service via `sleep()`, boolean-based data exfiltration of any field value, and authentication bypass. ## Affected component / versions - Package: `express-restify-mongoose` (npm) - Affected versions: all versions through latest (tested against 8.x) - Vulnerable files: - `src/getQuerySchema.ts` (accepts arbitrary query objects) - `src/buildQuery.ts` (passes query to Mongoose `.where()` without filtering) ## Details ### Root cause (CWE-943, CWE-94) `src/getQuerySchema.ts` line ~79: ```typescript const QuerySchema = z .preprocess((value) =&gt; { if (!allowRegex &amp;&amp; `${value}`.toLowerCas
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5r4m-2pw8-7gvw
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Authentication &amp; authorization" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-77284#findings</atom:id>
-    <atom:title>Morgan: Path traversal via attacker-controlled filenames and URLs from a package index</atom:title>
-    <atom:published>2026-12-07T22:55:38Z</atom:published>
-    <atom:updated>2026-12-07T22:55:40Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-77284#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-c57w-9q2x-54pc" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Impact Morgan's `mirror` command trusts the `filename` and `url` fields returned by a package index without validation. A malicious or compromised index  -  or a network attacker able to tamper with index responses  -  can supply a filename containing path separators or `..`, or a non-HTTP download URL, causing Morgan to write attacker-controlled content to arbitrary locations outside the index directory. When mirroring, Morgan reads the PEP 691 Simple API JSON from the configured index and, for each file, builds a destination path by joining the index path, the package name, and the index-supplied filename: ```python filepath = os.path.join(self.index_path, requirement.name, fileinfo["filename"]) ``` The filename is used as-is. A crafted filename such as `../../evil-1.0.tar.gz` survives `packaging`'s sdist/wheel filename parsing and directs the subsequent download to write outside t
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-c57w-9q2x-54pc
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</atom:id>
-    <atom:title>unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</atom:title>
-    <atom:published>2026-12-07T22:12:24Z</atom:published>
-    <atom:updated>2026-12-07T22:12:28Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2756-j7rr-9464" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory ("Path T
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2756-j7rr-9464
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145693#findings</atom:id>
-    <atom:title>Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...</atom:title>
-    <atom:published>2026-12-07T21:31:11Z</atom:published>
-    <atom:updated>2026-12-07T21:31:18Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145693#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xfhp-2854-w5g9" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3 (v3.1)
-
-Summary: Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xfhp-2854-w5g9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-68170#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-mptcp: fix stale skb-&gt;sk...</atom:title>
-    <atom:published>2026-08-10T15:33:39Z</atom:published>
-    <atom:updated>2026-12-07T21:30:27Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-68170#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-385r-j2f8-hqw6" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: mptcp: fix stale skb-&gt;sk reference on subflow close The backlog list is updated by mptcp_data_ready() under mptcp_data_lock(). The cleanup of backlog references to a closing subflow, however, was performed in mptcp_close_ssk(), before __mptcp_close_ssk() acquires the ssk lock, and while holding neither the ssk lock nor mptcp_data_lock(). Because that traversal ran without mptcp_data_lock(), concurrent softirq RX processing on another CPU (subflow_data_ready() -&gt; mptcp_data_ready() -&gt; __mptcp_add_backlog(), under mptcp_data_lock()) could add a backlog entry referencing the ssk while the cleanup loop was in progress. Such an entry could be missed by the cleanup, or the concurrent list update could corrupt the traversal, leaving skb-&gt;sk pointing at the ssk after it is freed. A later mptcp_backlog_purge() then dereferences t
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-385r-j2f8-hqw6
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-68083#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-ksmbd: fix path resolution...</atom:title>
-    <atom:published>2026-08-10T12:31:54Z</atom:published>
-    <atom:updated>2026-12-07T21:30:23Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-68083#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-fxqh-hm36-rrq9" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: ksmbd: fix path resolution in ksmbd_vfs_kern_path_create The SMB2 open lookup is rooted at the share with LOOKUP_BENEATH, but the create/mkdir/hardlink sink is not: ksmbd_vfs_kern_path_create() builds an absolute path with convert_to_unix_name() and resolves it from AT_FDCWD via start_creating_path(), so a ".." component is walked from the real filesystem root and escapes the export. An authenticated client races a missing path component so the rooted open lookup returns -ENOENT (taking the create branch) while the same component is present (a directory) when the create walk runs; the create then resolves ".." out of the share. Root the create walk at the share like the lookup and rename paths already are: resolve the parent with vfs_path_parent_lookup(..., LOOKUP_BENEATH, &amp;share_conf-&gt;vfs_path) and create the final comp
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-fxqh-hm36-rrq9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140119#findings</atom:id>
-    <atom:title>node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS</atom:title>
-    <atom:published>2026-12-07T15:34:40Z</atom:published>
-    <atom:updated>2026-12-07T15:34:42Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140119#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-5qxq-cgm8-6j7r" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary node-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry.linkpath`), and `reserve()` expands every reserved path into its full chain of ancestor directories via the `getDirs` helper in `src/path-reservations.ts`. `getDirs` rebuilds a growing path prefix with `join()` once per path segment, so it costs O(N^2) time and retains O(N^2) memory in the number of segments. The depth limit that bounds how deep an entry may be (added when the folders-depth denial-of-service issue was remediated) is applied only to `entry.path`; `entry.linkpath` is passed through the absolute-path stripper, which only rejects `..`. An unauthenticated attacker who supplies a cr
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5qxq-cgm8-6j7r
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140118#findings</atom:id>
-    <atom:title>node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS</atom:title>
-    <atom:published>2026-12-07T15:34:18Z</atom:published>
-    <atom:updated>2026-12-07T15:34:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140118#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-343g-5v7x-x325" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary `tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded only by `maxMetaEntrySize` = 1 MB) causes O(n^2) CPU work and unbounded transient memory on the main thread, freezing the event loop and then triggering an **uncatchable** `FATAL ERROR: heap out of memory` that kills the whole Node process. A ~42 KB archive reliably crashes a default-heap Node process (verified: exit code 134 / SIGABRT; neither `try/catch` nor `process.on('uncaughtException')` intercepts). ## Root Cause The CVE-2024-28863 fix (GHSA-f5x3-32g6-xq36) added a `maxDepth` (default 1024) component-count cap in `Unpack[CHECKPATH]` (`src/unpack.ts:342`), but the cap is computed from `en
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-343g-5v7x-x325
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143754#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-net: bcm4908_enet: order the...</atom:title>
-    <atom:published>2026-12-07T03:31:35Z</atom:published>
-    <atom:updated>2026-12-07T15:32:28Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143754#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-www6-pvqv-hpxg" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: net: bcm4908_enet: order the TX ring index accesses Since the TX interrupt was added, poll_tx() runs in its own NAPI and does not take the TX queue lock, so it and start_xmit() share the TX ring with only the two indexes between them. Nothing orders the accesses around those indexes: - poll_tx() reads write_idx, then the descriptor and the slot. On arm64 the later loads may be satisfied first, so poll_tx() may see the new write_idx together with the previous lap's descriptor, which has no OWN, and the previous lap's slot. It would then unmap and free a frame the DMA has not sent yet, or free the old skb a second time. - poll_tx() publishes read_idx once it is done with the slots it freed, but that store is not ordered after its loads from those slots, so start_xmit() may refill a slot before poll_tx() has read it. Publis
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-www6-pvqv-hpxg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143551#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-RDMA/srpt: widen the...</atom:title>
-    <atom:published>2026-12-07T03:30:49Z</atom:published>
-    <atom:updated>2026-12-07T15:32:19Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143551#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2gqp-5x3p-jvrp" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: RDMA/srpt: widen the indirect RDMA context counters srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values stored in them is bounded by 255. n_rw_ctx counts the INDIRECT descriptors a command carries, and the count guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to zero, and srpt_release_cmd() frees the contexts only when it is non-zero, so every scatterlist and RDMA context the command allocated leaks. n_rdma is not a descriptor count at all. It is the sum of the rdma_rw_ctx_init() return values, which is the number of work requests each context needs, accumulated by ioctx-&gt;n_rdma += ret. A handful of descriptors for large transfers can pass 255 on their own, with no unusual descriptor count involved. A wrapped n_rdma is then 
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2gqp-5x3p-jvrp
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143522#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-net: prevent receive header...</atom:title>
-    <atom:published>2026-12-07T03:30:41Z</atom:published>
-    <atom:updated>2026-12-07T15:32:19Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143522#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6v3h-wvhj-wpqf" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: net: prevent receive header offset overflow during decapsulation Repeated decapsulation can leave skb-&gt;data far from skb-&gt;head while the remaining packet data is still valid. Since the skb header positions are 16-bit offsets, a later header update can truncate and make header access use unrelated bytes and eventually crash. Limit receive headroom to 32 KiB. This is well beyond the headroom of normal packets while allowing the networking stack to pull enough headers in a single pass without overflowing 16-bit header offsets. Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check protects nested IPIP and GRE. FOU and GUE bypass receive core, so check their IPv4 and IPv6 resubmission paths too. Together, these checks prevent 16-bit header-offset truncation in cases of repeated decapsulation. Report these re
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6v3h-wvhj-wpqf
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133539#findings</atom:id>
-    <atom:title>Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC...</atom:title>
-    <atom:published>2026-12-07T15:31:47Z</atom:published>
-    <atom:updated>2026-12-07T15:31:52Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133539#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6f27-jw7q-73x3" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Mogh Tech’s Komodo Periphery v1.19.5 does not require authentication on its HTTP JSON-RPC endpoint when no passkeys are configured, which is the shipped default (CWE-306). An unauthenticated remote attacker can run arbitrary commands as root inside Periphery, or open an interactive root terminal there. Where the Docker socket is mounted, the attacker may also be able to take control of the Docker host. This affects only end-of-life v1 releases. The endpoint was removed in Periphery v2.0.0. This record does not cover a separate authentication issue in v2 releases.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-6f27-jw7q-73x3
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-104861#findings</atom:id>
-    <atom:title>probe-image-size: Quadratic-time Denial of Service in the SVG Parser</atom:title>
-    <atom:published>2026-10-02T23:18:02Z</atom:published>
-    <atom:updated>2026-12-07T07:15:06Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-104861#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-gjj5-9665-rwrc" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Overview `probe-image-size` scans the SVG header with a searching regular expression, `/&lt;[-_.:a-zA-Z0-9][^&gt;]*&gt;/`. On input that contains many `&lt;` characters but no `&gt;`, the engine restarts the `[^&gt;]*` scan at every `&lt;` position and runs to end of input each time, giving quadratic time complexity. Both the synchronous and the streaming parser are affected. ## Impact Every entry point that reaches the SVG parser is affected: `probe.sync()`, `probe(stream)` and `probe(url)`. The URL form is the most exposed one  -  the input is fetched from a remote host, so an attacker only needs to supply a link. Processing a crafted buffer blocks the Node.js event loop at 100% CPU for the whole duration. In production environments such as upload validators, image proxies or link unfurl services, a small number of concurrent requests is enough to deny service. ## Root Cause Analysis Two independent pro
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gjj5-9665-rwrc
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-119191#findings</atom:id>
-    <atom:title>Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer</atom:title>
-    <atom:published>2026-11-10T15:57:41Z</atom:published>
-    <atom:updated>2026-12-07T01:03:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-119191#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-rhr8-3pm8-cq29" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary `asn1.fromDer()` decodes the contents of BIT STRINGs as ASN.1 by default. That decode ignored the `maxDepth` recursion limit (an incomplete fix of CVE-2025-66031) and also decoded nested BIT STRINGs, keeping a full copy of the decoded contents at each level, so small crafted DER or PEM inputs (certificates, keys, PKCS structures) use excessive CPU time and memory and can abort the Node.js process. Fixed in node-forge 1.4.1. ### Details `asn1.fromDer()` attempts by default to decode the contents of primitive BIT STRINGs as ASN.1 (`decodeBitStrings`, default `true`). Two flaws in that decode in `lib/asn1.js` allow resource exhaustion: 1. `_fromDer()` started the BIT STRING decode with a new options object, `{strict: true, decodeBitStrings: true}`, that did not include `maxDepth`. Inside that decode the depth check compared against `undefined` and never triggered, so the recursi
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rhr8-3pm8-cq29
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143211#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-ptp: kvm: x86: Leak...</atom:title>
-    <atom:published>2026-12-03T12:31:08Z</atom:published>
-    <atom:updated>2026-12-06T03:32:39Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143211#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-vwmw-95v6-gfx7" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: ptp: kvm: x86: Leak clock_pair page if changing its encryption fails In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page with the host using set_memory_decrypted(), and kvm_arch_ptp_exit() makes it private again with set_memory_encrypted() before freeing it. The untrusted host can make either call fail and leave the page shared. Both paths still free the page: the init error path with __free_page(), and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can then hand a page the host can still access to an unrelated user. Leak the page in both cases instead, as was done for the same situation in commit b9fa16949d18 ("dma-direct: Leak pages on dma_set_decrypted() failure") and commit 03f5a999adba ("Drivers: hv: vmbus: Leak pages if set_memory_encrypted() fails").
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vwmw-95v6-gfx7
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143156#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-xprtrdma: serialize...</atom:title>
-    <atom:published>2026-12-03T12:31:06Z</atom:published>
-    <atom:updated>2026-12-06T03:32:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143156#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qxjq-mv76-3vcv" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: xprtrdma: serialize unmap_sync with xprt_disconnect frwr_unmap_sync() posts LOCAL_INV Work Requests to the QP and waits for the matching CQE. This can race with rpcrdma_xprt_disconnect(): 1. frwr_unmap_sync() samples r_xprt-&gt;rx_ep 2. rpcrdma_xprt_disconnect() drains the QP 3. frwr_unmap_sync() posts LOCAL_INV WRs after the drain 4. No CQE arrives, so wait_for_completion() blocks indefinitely The hung task appears in the rpciod workqueue: Workqueue: rpciod rpc_async_schedule [sunrpc] wait_for_completion() frwr_unmap_sync() xprt_rdma_free() xprt_release() Serialize synchronous MR invalidation against QP teardown with rx_unmap_rwsem. frwr_unmap_sync() holds the read side while it builds and submits the LOCAL_INV chain. Disconnect holds the write side across QP drain and resource teardown. Drop the read side before waiting s
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qxjq-mv76-3vcv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-143152#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-tcp: do not coalesce...</atom:title>
-    <atom:published>2026-12-03T12:31:06Z</atom:published>
-    <atom:updated>2026-12-06T03:32:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-143152#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6545-rm8g-rqmv" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: tcp: do not coalesce segments after FIN A FIN consumes a sequence number. If another FIN segment is coalesced into an skb that already carries FIN, end_seq advances to account for the additional FIN, but tcp_flags still contains only one FIN bit. When the preceding gap is filled and tcp_ofo_queue() processes the coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive path consumes all data in the skb, copied_seq advances by the data length and one sequence number for FIN. If three or more FIN segments have been coalesced into one skb, tcp_inq() can still return a positive value after the receive queue becomes empty and the SOCK_DONE adjustment is applied. TCP_ZEROCOPY_RECEIVE is another consumer affected by this state. tcp_zerocopy_receive() takes its length from tcp_inq() and follows skb-&gt;next without che
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6545-rm8g-rqmv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-99634#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-mptcp: do not use Fast Open...</atom:title>
-    <atom:published>2026-11-20T06:32:05Z</atom:published>
-    <atom:updated>2026-12-06T03:31:44Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-99634#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-pmjw-rj44-w725" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: mptcp: do not use Fast Open on MP_JOIN subflows tcp_fastopen_create_child() hands the SYN packet itself to subflow_syn_recv_sock(). For an MP_JOIN request this takes the fatal fallback: the cloned child is destroyed and handed back with drop_req flagged, but tcp_fastopen_create_child() does not check the flag and queues it, so accept() can expose the freed child. MP_JOIN cannot use Fast Open: data on a subflow requires the completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the TFO path passes a SYN skb here) and let tcp_conn_request() fall back to the regular MP_JOIN handshake; also strip the Fast Open cookie from MP_JOIN SYN/ACKs. [ Moving code to avoid clearing TS and consolidating checks. ]
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-pmjw-rj44-w725
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-89550#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-SUNRPC: svcauth_gss: enforce...</atom:title>
-    <atom:published>2026-09-11T21:31:31Z</atom:published>
-    <atom:updated>2026-12-06T03:31:35Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-89550#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-72qv-m5jw-m97f" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: SUNRPC: svcauth_gss: enforce krb5 token minimum length svcauth_gss_unwrap_priv() validates only an upper bound on the wire-supplied opaque length before handing the buffer to gss_unwrap(): if (len &gt; xdr_stream_remaining(xdr)) goto unwrap_failed; offset = xdr_stream_pos(xdr); ... maj_stat = gss_unwrap(ctx, offset, offset + len, buf); The wire value `len` flows unchanged as the upper bound into the krb5 unwrap path, so a len in [0, 16] passes this check and is handed to gss_unwrap(). For a krb5 v2 context that lands in gss_krb5_unwrap_v2(), which reads the 16-byte RFC 4121 token header fields at ptr+4 and ptr+6 and then calls rotate_left() before any integrity check. With a sub-header length the header reads run past the token, and _rotate_left()'s `shift %= buf-&gt;len` path can divide by zero when buf-&gt;len has been driven t
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-72qv-m5jw-m97f
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74752#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-sctp: validate cookie AUTH...</atom:title>
-    <atom:published>2026-08-27T06:31:31Z</atom:published>
-    <atom:updated>2026-12-06T03:31:34Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74752#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3494-mfxc-798j" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: sctp: validate cookie AUTH state before use When cookie authentication is disabled, COOKIE_ECHO restores fixed-size AUTH fields directly from peer-controlled cookie bytes. A forged RANDOM length, HMAC list, or CHUNKS list can then reach association consumers with lengths or identifiers that were never validated against the local backing arrays. A forged RANDOM length can cause out-of-bounds reads during key-vector construction. A forged HMAC identifier also caused a 32-byte write past a zero-length AUTH chunk, providing a primitive for a local privilege escalation chain. Validate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie trust boundary before copying them into the association. Reject invalid types, malformed lengths, unsupported HMAC identifiers, HMAC lists without SHA1, and forbidden chunk ids.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3494-mfxc-798j
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-31448#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-ext4: avoid infinite loops...</atom:title>
-    <atom:published>2026-04-22T15:31:40Z</atom:published>
-    <atom:updated>2026-12-06T03:31:29Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-31448#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-m6jj-c3pv-cg65" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: ext4: avoid infinite loops caused by residual data On the mkdir/mknod path, when mapping logical blocks to physical blocks, if inserting a new extent into the extent tree fails (in this example, because the file system disabled the huge file feature when marking the inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to reclaim the physical block without deleting the corresponding data in the extent tree. This causes subsequent mkdir operations to reference the previously reclaimed physical block number again, even though this physical block is already being used by the xattr block. Therefore, a situation arises where both the directory and xattr are using the same buffer head block in memory simultaneously. The above causes ext4_xattr_block_set() to enter an infinite loop about "inserted" and cannot rel
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m6jj-c3pv-cg65
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139121#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-blk-mq: exit the hctxs of a...</atom:title>
-    <atom:published>2026-11-30T15:32:18Z</atom:published>
-    <atom:updated>2026-12-06T03:30:49Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139121#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g94f-hwj8-rq9q" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: blk-mq: exit the hctxs of a queue under tag_list_lock blk_mq_update_nr_hw_queues() exits and replaces the hctxs of every queue on set-&gt;tag_list under tag_list_lock. blk_mq_exit_queue() exits its hctxs without the lock and only then takes the queue off the list, so an update running at the same time exits them again and sets up new ones that nobody exits. del_gendisk() is kept away by update_nr_hwq_lock, disk_release() of a never added disk and blk_mq_destroy_queue() are not, and nvme_alloc_ns() drops such a disk when it finds the queues frozen by a reset. Hold tag_list_lock for both steps.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g94f-hwj8-rq9q
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-99679#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-xfs: refuse a pNFS...</atom:title>
-    <atom:published>2026-11-20T06:32:07Z</atom:published>
-    <atom:updated>2026-12-06T03:30:43Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-99679#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8hpm-jfww-669v" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks A client can commit a hole in a LAYOUTCOMMIT, because nfsd does not check the extents against its layouts. xfs_iomap_write_unwritten() then allocates written blocks there. A large hole overruns the block reservation and shuts XFS down. A small one exposes stale data. Refuse such a range with -EIO, using XFS_BMAPI_CONVERT_ONLY.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8hpm-jfww-669v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-98959#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-btrfs: fix xattr replace...</atom:title>
-    <atom:published>2026-10-23T15:31:32Z</atom:published>
-    <atom:updated>2026-12-06T03:30:38Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-98959#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-cf5f-cwf6-82gc" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: btrfs: fix xattr replace when multiple xattrs are packed in the same item If we have a btrfs_dir_item item that packs multiple xattrs and then we replace the value of one of them (with the setxattr(2) family of syscalls) with another value of a different size, we end up not having a fully initialized btrfs_dir_item, resulting in a corruption that the tree checker will detect at extent buffer writeback time. This is because in btrfs_setxattr() when we find a btrfs_dir_item with multiple xattrs (due to the crc32c hash of their name being the same) we delete one of the xattr items (btrfs_dir_item) and then insert a new one, but the deletion and insertion results in shifting existing data in the leaf and therefore when the new value of a xattr has a different size, the new btrfs_dir_item is placed in a leaf section that was 
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cf5f-cwf6-82gc
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-41900#findings</atom:id>
-    <atom:title>OpenLearnX has Critical Remote Code Execution Through Python Sandbox Escape via Code Execution Environment</atom:title>
-    <atom:published>2026-04-23T21:46:07Z</atom:published>
-    <atom:updated>2026-12-05T20:46:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-41900#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8h25-q488-4hxw" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ## Overview A critical Remote Code Execution (RCE) vulnerability was identified in the OpenLearnX code execution environment, allowing sandbox escape and arbitrary command execution. The issue has been fixed.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8h25-q488-4hxw
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings</atom:id>
-    <atom:title>n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution</atom:title>
-    <atom:published>2026-07-22T17:56:35Z</atom:published>
-    <atom:updated>2026-12-05T17:07:01Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-65598#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g3r5-9h93-4j2c" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Impact A TOCTOU race condition in the Git node's `clone` operation lets an authenticated user bypass its path restrictions by swapping a directory for a symlink after the path is validated but before the clone runs. This plants a crafted repository in the community node directory, which n8n loads as a custom node on the next restart, and since nodes execute JavaScript, this yields arbitrary code execution on the server. Both self-hosted and cloud instances are affected, where authenticated users can create and run workflows using the Git node. ## Patches Users should upgrade to the patched version once available to remediate the vulnerability. ## Workarounds If upgrading is not immediately possible, administrators should consider the following temporary mitigations: - Restrict n8n instance access to fully trusted users only. - Disable the Git node by adding `n8n-nodes-base.git` to the
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g3r5-9h93-4j2c
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-89194#findings</atom:id>
-    <atom:title>Improper Authentication vulnerability in Apache OpenMeetings.
-
-
-
-This issue affects Apache...</atom:title>
-    <atom:published>2026-11-30T09:31:18Z</atom:published>
-    <atom:updated>2026-12-05T00:32:59Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-89194#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-j29m-697v-cwqf" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Improper Authentication vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. An attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by "guessing" their ID. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-j29m-697v-cwqf
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-81037#findings</atom:id>
-    <atom:title>Incorrect Authorization vulnerability in Apache OpenMeetings.
-
-
-
-This issue affects Apache...</atom:title>
-    <atom:published>2026-11-30T09:31:18Z</atom:published>
-    <atom:updated>2026-12-05T00:32:59Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-81037#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qqch-6fw8-8hx8" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Incorrect Authorization vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-qqch-6fw8-8hx8
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-80334#findings</atom:id>
-    <atom:title>Incomplete filtering of special elements vulnerability in Apache OpenMeetings.
-
-
-
-This issue...</atom:title>
-    <atom:published>2026-11-30T09:31:18Z</atom:published>
-    <atom:updated>2026-12-05T00:32:59Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-80334#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-846x-qpwr-753v" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Incomplete filtering of special elements vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any authenticated user can export and delete any other user's entire private-chat history Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-846x-qpwr-753v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-80257#findings</atom:id>
-    <atom:title>Authentication bypass by capture-replay vulnerability in Apache OpenMeetings.
-
-
-
-This issue...</atom:title>
-    <atom:published>2026-11-30T09:31:17Z</atom:published>
-    <atom:updated>2026-12-05T00:32:59Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-80257#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g574-2rj2-74mh" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Authentication bypass by capture-replay vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Attacker can use "Generate URL" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-g574-2rj2-74mh
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</atom:id>
-    <atom:title>node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</atom:title>
-    <atom:published>2026-12-05T00:16:01Z</atom:published>
-    <atom:updated>2026-12-05T00:16:04Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-9239-v992-p74f" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk`  -  by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk =&gt; { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the ra
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9239-v992-p74f
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145372#findings</atom:id>
-    <atom:title>istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled</atom:title>
-    <atom:published>2026-12-04T22:54:05Z</atom:published>
-    <atom:updated>2026-12-04T22:54:06Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145372#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-vwc3-94w5-r373" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.7 (v3.1)
-
-Summary: ### Summary When Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `credentialName`/`credentialNames` (or a `kubernetes-gateway://` `caCertCredentialName`) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace-scoped permissions alone, and the resulting crash-loop is self-sustaining: it continues after the attacker loses access, until the label or the `Gateway` resource is removed. ### Details The `GatewayAPIController` is initialized only when `PILOT_ENABLE_GATEWAY_API=true` (`pilo
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-vwc3-94w5-r373
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144408#findings</atom:id>
-    <atom:title>Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values</atom:title>
-    <atom:published>2026-12-04T22:14:08Z</atom:published>
-    <atom:updated>2026-12-04T22:14:09Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144408#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-9qc3-h48f-7h96" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.2 (v3.1)
-
-Summary: ## Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank`  -  but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message, and the unquoted pass rejects any value that starts with a quote character. A message that opens an attribute value and never closes it therefore keeps its `javascript:` URL verbatim. The HTML tokenizer, however, does not stop at the end of the message. In server-side rendering the unterminated attribute value continues into the rest of the page and closes at the next `"` in the application's own markup; the element is then emitted with the attacker's `javascript:` URL as its `src`/`href`. A `
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9qc3-h48f-7h96
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144303#findings</atom:id>
-    <atom:title>websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers</atom:title>
-    <atom:published>2026-12-04T21:54:48Z</atom:published>
-    <atom:updated>2026-12-04T21:54:49Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144303#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-mxfr-rg9v-vp3c" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers. ### Details The `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so: ```js server.on('upgrade', (request, socket, body) =&gt; { if (!websocket.isWebSocket(request)) return let driver = websocket.http(request) driver.io.write(body) // set up event listeners... driver.start() }) ``` This API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in us
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mxfr-rg9v-vp3c
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144302#findings</atom:id>
-    <atom:title>websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame</atom:title>
-    <atom:published>2026-12-04T21:54:20Z</atom:published>
-    <atom:updated>2026-12-04T21:54:20Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144302#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-pgmr-8h6h-x8vv" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket. ### Details When a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection. If the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-pgmr-8h6h-x8vv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144306#findings</atom:id>
-    <atom:title>Socket.IO: Engine.IO DoS via memory exhaustion</atom:title>
-    <atom:published>2026-12-04T21:53:24Z</atom:published>
-    <atom:updated>2026-12-04T21:53:25Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144306#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-c8pq-854x-25q2" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests. **This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with direct access could send a request body split into many small chunks, forcing the server to create excessive string objects and causing memory exhaustion. ### Proof of concept ```js import http from "node:http"; import { Server } from "engine.io"; import { Socket } from "engine.io-client"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, async () =&gt; { console.log("Vulnerable server listening on port 3000
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-c8pq-854x-25q2
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139934#findings</atom:id>
-    <atom:title>Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate...</atom:title>
-    <atom:published>2026-12-04T00:00:00Z</atom:published>
-    <atom:updated>2026-12-04T21:32:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139934#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qmg2-29m3-vhvm" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qmg2-29m3-vhvm
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Cloud &amp; identity" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-134747#findings</atom:id>
-    <atom:title>Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache...</atom:title>
-    <atom:published>2026-11-30T09:31:15Z</atom:published>
-    <atom:updated>2026-12-04T21:32:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-134747#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-w7j2-hff9-x66h" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any OM user can modify any Room in a system via crafted webservice call. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-w7j2-hff9-x66h
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-112162#findings</atom:id>
-    <atom:title>Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings.
-
-
-...</atom:title>
-    <atom:published>2026-11-30T09:31:14Z</atom:published>
-    <atom:updated>2026-12-04T21:32:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-112162#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7765-ffm2-mhp3" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Precondition: this works only against a directory that accepts an unauthenticated bind (RFC 4513 5.1.2 - simple bind, non-empty DN, zero-length password). An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password. Users are recommended to upgrade to version 9.2.0, which fixes the issue.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-7765-ffm2-mhp3
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings</atom:id>
-    <atom:title>Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`</atom:title>
-    <atom:published>2026-12-04T21:24:58Z</atom:published>
-    <atom:updated>2026-12-04T21:25:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-mp7h-j8pr-w35w" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.3 (v3.1)
-
-Summary: ### Summary In vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it: - With `'__proto__'`, all three methods write into `Object.prototype`. - With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`. - With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions. `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `me
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-mp7h-j8pr-w35w
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-137197#findings</atom:id>
-    <atom:title>cross-spawn: Command injection on Windows when the command is not a plain program name or path</atom:title>
-    <atom:published>2026-12-04T19:52:52Z</atom:published>
-    <atom:updated>2026-12-04T19:52:52Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-137197#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-w3gc-668g-rf8f" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ### Impact On Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping ([GHSA-ghv9-86vm-4v8m](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)), but it only applies when cross-spawn detects that the command is a batch file. The detection could be bypassed when the command isn't written as a plain program name or path, while `cmd.exe` still runs a batch file: - the command contains double quotes, e.g. `spawn('"tool.bat"', args)` or `spawn('"tool"', args)`; - the command contains a space, tab, `,`, `;` or `=`, where `cmd.exe` ends the command name, e.g. `spawn('npm install', args)`, which runs `npm.cmd`; - the command ends wit
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-w3gc-668g-rf8f
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145055#findings</atom:id>
-    <atom:title>PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and...</atom:title>
-    <atom:published>2026-12-04T17:19:35Z</atom:published>
-    <atom:updated>2026-12-04T18:32:43Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145055#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-gcvj-f6wp-x4rm" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: PraisonAI pip praisonai before 4.8.0, praisonaiagents and npm praisonai before 1.8.0, and praisonai-bot, praisonai-browser, praisonai-code, praisonai-deploy, praisonai-mcp and praisonai-sandbox before 0.2.0 have insecure defaults: built-in servers may bind all interfaces or accept requests without a token, file and fetch helpers lack confinement and private-address checks, and project config files are trusted. Remote attackers can invoke agent tools on exposed servers, access files outside the working folder, or fetch internal addresses, and malicious project config files can start MCP servers or load tool code.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gcvj-f6wp-x4rm
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-129109#findings</atom:id>
-    <atom:title>Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds...</atom:title>
-    <atom:published>2026-12-04T18:32:37Z</atom:published>
-    <atom:updated>2026-12-04T18:32:42Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-129109#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-pr25-2m58-c8mp" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: Calico installations managed by the Tigera Operator install a FlexVolume driver (nodeagent~uds/uds) on every Linux node by default, and the kubelet runs this driver as root on the host whenever a pod mounts a volume that uses it. The driver read the pod UID, pod name, namespace and service account from the volume options supplied with the mount request, and used the pod UID as a component of host filesystem paths without validating it. Kubernetes reserves those option keys for the kubelet, but the driver matched option keys by case-folding, so a pod creator could supply the values through an alternate spelling of a reserved key that the Kubernetes API server does not recognize as reserved. A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to b
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-pr25-2m58-c8mp
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings</atom:id>
-    <atom:title>python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings</atom:title>
-    <atom:published>2026-12-01T19:08:01Z</atom:published>
-    <atom:updated>2026-12-04T17:16:12Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140095#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3qgw-g8j9-rcg4" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary `python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines: ```python _LAST_NUMBER = re.compile(r"(?:[^\d]*(\d+)[^\d]*)+") ``` The pattern is used by `bump_build()` to find and increment the last numeric component of a version string's build metadata. Its outer repeated group `(?:[^\d]*(\d+)[^\d]*)+` contains two unbounded `[^\d]*` quantifiers plus `\d+`, and adjacent repetitions can consume the same run of non-digit characters. When the build metadata is a long alphabetic string with no digits, the engine must try an enormous number of ways to divide that run among the quantifiers before the overall match fails, producing super-quadratic catastrophic backtracking, a CWE-1333 (Inefficient Regular Expression Complexity / ReDoS) condition. The vulnerability is reachable end to end through the pu
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3qgw-g8j9-rcg4
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-118743#findings</atom:id>
-    <atom:title>Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate...</atom:title>
-    <atom:published>2026-12-04T00:31:32Z</atom:published>
-    <atom:updated>2026-12-04T00:31:33Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-118743#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-cgmq-5fr9-9gvc" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6 (v3.1)
-
-Summary: Server-side request forgery in Microsoft Copilot allows an authorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cgmq-5fr9-9gvc
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-137198#findings</atom:id>
-    <atom:title>cross-spawn: Argument injection on Windows via backslashes before a double quote</atom:title>
-    <atom:published>2026-12-04T00:14:09Z</atom:published>
-    <atom:updated>2026-12-04T00:14:11Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-137198#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-m6qr-m48x-3xhh" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Impact On Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote. Since `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular expressions to fix a ReDoS vulnerability (GHSA-3xgq-45jj-v275), backslash runs weren't doubled correctly: `7.0.4` didn't double them at all, and `7.0.5`, `7.0.6` and `6.0.6` added only one backslash to each run. An argument with two or more backslashes before a double quote, or at its end, had its closing quote escaped, which let it split into extra arguments or swallow the next ones: ```js const spawn = require('cross-spawn'); // On Windows, the program received two arguments: `x\\` and `--evil` spawn.sync('foo.cmd', ['x\\\\" --evil']); ``` The caller can't tell: the command still exits successful
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m6qr-m48x-3xhh
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142596#findings</atom:id>
-    <atom:title>Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`</atom:title>
-    <atom:published>2026-12-04T00:02:36Z</atom:published>
-    <atom:updated>2026-12-04T00:02:39Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142596#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xfcm-rmv3-crmq" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary Since Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled. Mongoose versions before 8.5.0 do **not** make `sanitizeProjection` block including `select: false` keys - hiding `select: false` keys was a new feature introduced in Mongoose 8.5.0. ### Details Given: ```javascript const User = mongoose.model('User', new Schema({ name: String, password: { type: String, select: false }, profile: { bio: String, ssn: { type: String, select: false } }, secrets: { type: Map, of: String, select: false }, recoveryCodes: { type: [String], select: false }, tags: [String], comments: [{ text: String, se
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xfcm-rmv3-crmq
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144292#findings</atom:id>
-    <atom:title>DOMPurify SAFE_FOR_TEMPLATES bypass: nested &lt;form&gt; makes a template expression reassemble when sanitized output is reparsed</atom:title>
-    <atom:published>2026-12-03T23:56:52Z</atom:published>
-    <atom:updated>2026-12-03T23:56:53Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144292#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-hrxw-jjj6-2g2j" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary With `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution. The attacker controls only the markup passed to `sanitize()`. The only configuration required is `SAFE_FOR_TEMPLATES: true`, which is a protective option used for its documented purpose. Reproduced on DOMPurify 3.4.18 (npm `latest`) in Chromium 156, Firefox 157 and WebKit 27.2. The plain `{{…}}` case is still scrubbed correctly, so this is a gap in the existing protection. ### Details SAFE_FOR_TEMPLATES is enforced in two places in `src/purify.ts`, and neither accounts for how the returned string is parsed a second time by the c
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hrxw-jjj6-2g2j
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Libraries &amp; dependencies" />
   </atom:entry>
 </atom:feed>
