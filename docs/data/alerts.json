@@ -1,778 +1,87 @@
 {
   "alerts": [
     {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-133354",
-        "GHSA-vxwj-92r2-mjgg"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers"
-      ],
-      "cvss": 9.9,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-133354",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Kubernetes"
-      ],
-      "modified": "2026-12-08T12:30:52Z",
-      "priority": "review",
-      "published": "2026-12-08T12:30:46Z",
-      "security_topics": [
-        "Privilege escalation"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-vxwj-92r2-mjgg"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t",
-      "title": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...",
-      "why_it_matters": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-147170",
-        "GHSA-54h4-9xmq-qwf5"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-147170",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Docker"
-      ],
-      "modified": "2026-12-08T12:30:57Z",
-      "priority": "review",
-      "published": "2026-12-08T12:30:49Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-54h4-9xmq-qwf5"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54",
-      "title": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder...",
-      "why_it_matters": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54"
-    },
-    {
       "affected": [
-        "@wbce-d9/api"
+        "django-cms"
       ],
       "aliases": [
-        "GHSA-qvr7-q37g-v896"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "cloud-identity"
-      ],
-      "cvss": 8.7,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "GHSA-qvr7-q37g-v896",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-08T16:04:09Z",
-      "priority": "review",
-      "published": "2026-12-08T16:04:06Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-qvr7-q37g-v896"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop",
-      "title": "d9: Directus Has a Missing Cross-Origin Opener Policy",
-      "why_it_matters": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop"
-    },
-    {
-      "affected": [
-        "@mobilenext/mobile-mcp"
-      ],
-      "aliases": [
-        "CVE-2026-108391",
-        "GHSA-7fcv-4hr6-54fw"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "infrastructure"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-108391",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-08T16:32:21Z",
-      "priority": "review",
-      "published": "2026-12-08T16:32:18Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () => { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 ",
-      "title": "Mobile Next: HTTP server mode is reachable from the network without authentication",
-      "why_it_matters": "## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () => { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 "
-    },
-    {
-      "affected": [
-        "@wbce-d9/api",
-        "@wbce-d9/directus9"
-      ],
-      "aliases": [
-        "GHSA-3xcw-6mj4-4c25"
+        "GHSA-79vf-xh44-8cpm"
       ],
       "attention_score": 55,
       "categories": [
         "dependencies"
       ],
-      "cvss": 8.1,
+      "cvss": 7.1,
       "cvss_version": "3.1",
       "ecosystems": [
-        "npm"
+        "pip"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "GHSA-3xcw-6mj4-4c25",
-      "last_seen": "2026-12-08T23:33:57Z",
+      "first_seen": "2026-12-09T11:23:31Z",
+      "id": "GHSA-79vf-xh44-8cpm",
+      "last_seen": "2026-12-09T11:23:31Z",
       "matched_topics": [
-        "npm"
+        "Python"
       ],
-      "modified": "2026-12-08T18:09:04Z",
+      "modified": "2026-12-09T00:34:28Z",
       "priority": "review",
-      "published": "2026-12-08T18:09:00Z",
+      "published": "2026-12-09T00:34:22Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-3xcw-6mj4-4c25"
+          "url": "https://github.com/advisories/GHSA-79vf-xh44-8cpm"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope",
-      "title": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries",
-      "why_it_matters": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope"
+      "summary": "### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`",
+      "title": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup",
+      "why_it_matters": "### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`"
     },
     {
-      "affected": [],
+      "affected": [
+        "django-cms"
+      ],
       "aliases": [
-        "CVE-2026-118158",
-        "GHSA-43hw-vr6p-x753"
+        "GHSA-vwcw-r26r-22cc"
       ],
-      "attention_score": 75,
+      "attention_score": 55,
       "categories": [
-        "infrastructure"
+        "dependencies"
       ],
-      "cvss": 9.8,
+      "cvss": 7.2,
       "cvss_version": "3.1",
-      "ecosystems": [],
+      "ecosystems": [
+        "pip"
+      ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-118158",
-      "last_seen": "2026-12-08T23:33:57Z",
+      "first_seen": "2026-12-09T11:23:31Z",
+      "id": "GHSA-vwcw-r26r-22cc",
+      "last_seen": "2026-12-09T11:23:31Z",
       "matched_topics": [
-        "Microsoft"
+        "Python"
       ],
-      "modified": "2026-12-08T18:33:31Z",
+      "modified": "2026-12-09T00:46:33Z",
       "priority": "review",
-      "published": "2026-12-08T18:18:48.563",
+      "published": "2026-12-09T00:46:30Z",
       "security_topics": [],
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-43hw-vr6p-x753"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158"
+          "url": "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-      "title": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...",
-      "why_it_matters": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-125570",
-        "GHSA-m9j9-f7g6-v2xm"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-125570",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "OpenSSH"
-      ],
-      "modified": "2026-12-08T18:35:18Z",
-      "priority": "review",
-      "published": "2026-12-08T18:35:15Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-m9j9-f7g6-v2xm"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network.",
-      "title": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute...",
-      "why_it_matters": "Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-128173",
-        "GHSA-pp8h-g83v-56jj"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-128173",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:35:49Z",
-      "priority": "review",
-      "published": "2026-12-08T18:20:59.810",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-pp8h-g83v-56jj"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
-      "title": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...",
-      "why_it_matters": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-130098",
-        "GHSA-6prw-hxf8-p7px"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-130098",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:36:10Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:02Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6prw-hxf8-p7px"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
-      "title": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...",
-      "why_it_matters": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-130095",
-        "GHSA-27x4-p8mj-3ph9"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-130095",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:36:10Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:02Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-27x4-p8mj-3ph9"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
-      "title": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...",
-      "why_it_matters": "Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-130134",
-        "GHSA-jc8w-443g-8hmg"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-130134",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:36:20Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:12Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-jc8w-443g-8hmg"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
-      "title": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to...",
-      "why_it_matters": "Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-130196",
-        "GHSA-3w5j-6mvc-4x53"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-130196",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:36:30Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:21Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-3w5j-6mvc-4x53"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
-      "title": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker...",
-      "why_it_matters": "Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-131664",
-        "GHSA-mvgr-wc7g-j7f5"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-131664",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:36:48Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:47Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-mvgr-wc7g-j7f5"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
-      "title": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...",
-      "why_it_matters": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-132575",
-        "GHSA-834g-xcc4-jr25"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-132575",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:01Z",
-      "priority": "review",
-      "published": "2026-12-08T18:36:52Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-834g-xcc4-jr25"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-      "title": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...",
-      "why_it_matters": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-132573",
-        "GHSA-wcwj-wc6g-xp9g"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.3,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-132573",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:01Z",
-      "priority": "review",
-      "published": "2026-12-08T18:22:04.710",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-wcwj-wc6g-xp9g"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132573"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
-      "title": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...",
-      "why_it_matters": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-135332",
-        "GHSA-frhg-8gvx-8hf4"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-135332",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:27Z",
-      "priority": "review",
-      "published": "2026-12-08T18:37:25Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-frhg-8gvx-8hf4"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network.",
-      "title": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code...",
-      "why_it_matters": "Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-136561",
-        "GHSA-6r38-vpmp-c88v"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-136561",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:34Z",
-      "priority": "review",
-      "published": "2026-12-08T18:37:33Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6r38-vpmp-c88v"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
-      "title": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...",
-      "why_it_matters": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-136562",
-        "GHSA-fm27-5hfr-pvxp"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "applications"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-136562",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:35Z",
-      "priority": "review",
-      "published": "2026-12-08T18:37:33Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-fm27-5hfr-pvxp"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.",
-      "title": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...",
-      "why_it_matters": "Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-135352",
-        "GHSA-g4r6-w5jw-q3j6"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-135352",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:37Z",
-      "priority": "review",
-      "published": "2026-12-08T18:37:29Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-g4r6-w5jw-q3j6"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
-      "title": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
-      "why_it_matters": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-136558",
-        "GHSA-4frr-43pw-2jpc"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers",
-        "cloud-identity"
-      ],
-      "cvss": 9.9,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-08T23:33:57Z",
-      "id": "CVE-2026-136558",
-      "last_seen": "2026-12-08T23:33:57Z",
-      "matched_topics": [
-        "Kubernetes",
-        "Microsoft"
-      ],
-      "modified": "2026-12-08T18:37:41Z",
-      "priority": "review",
-      "published": "2026-12-08T18:37:33Z",
-      "security_topics": [
-        "Privilege escalation"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-4frr-43pw-2jpc"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network.",
-      "title": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to...",
-      "why_it_matters": "Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network."
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us",
+      "title": "Delegated django CMS administrators can take over superuser accounts",
+      "why_it_matters": "## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us"
     }
   ],
-  "generated_at": "2026-12-08T23:33:57Z",
+  "generated_at": "2026-12-09T11:23:31Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }

@@ -7,7 +7,77 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 08 Dec 2026 23:20:45 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:50:18 GMT</lastBuildDate>
+    <item>
+      <title>adm-zip: Crafted ZIP file triggers 4GB memory allocation</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-39244#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-39244#findings</guid>
+      <pubDate>Fri, 10 Jul 2026 18:32:19 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: adm-zip before 0.6.0 is vulnerable to denial of service via a crafted ZIP file with a manipulated uncompressed size header field. In zipEntry.js line 103, Buffer.alloc(_centralHeader.size) allocates memory based on the declared uncompressed size from the ZIP central directory header without validating it against the actual compressed data size or imposing any upper bound. The size value is read directly from the binary header at entryHeader.js line 266 with no bounds check. An attacker can craft a ~120-byte ZIP file that declares ~4GB uncompressed size, causing a memory allocation amplification ratio of over 33 million to 1. The allocation occurs before CRC validation, so the malicious payload cannot be rejected early. All extraction and read methods are affected: readFile(), readAsText(), extractEntryTo(), extractAllTo(), extractAllToAsync(), test(), and entry.getData(). Any application
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xcpc-8h2w-3j85
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xcpc-8h2w-3j85" type="text/html" />
+    </item>
+    <item>
+      <title>Delegated django CMS administrators can take over superuser accounts</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 00:46:30 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.2 (v3.1)
+
+Summary: ## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the "Users (page)" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-vwcw-r26r-22cc
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-vwcw-r26r-22cc" type="text/html" />
+    </item>
+    <item>
+      <title>django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-79vf-xh44-8cpm#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-79vf-xh44-8cpm#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 00:34:22 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.1 (v3.1)
+
+Summary: ### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-79vf-xh44-8cpm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-79vf-xh44-8cpm" type="text/html" />
+    </item>
+    <item>
+      <title>Remote Code Execution (RCE) via String Literal Injection into math-codegen</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-41507#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-41507#findings</guid>
+      <pubDate>Fri, 17 Apr 2026 22:31:45 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Impact String literal content passed to `cg.parse()` is injected verbatim into a `new Function()` body without sanitization. This allows an attacker to execute arbitrary system commands when user-controlled input reaches the parser. Any application exposing a math evaluation endpoint where user input flows into `cg.parse()` is vulnerable to full RCE. ### Patches The vulnerability is addressed by using `JSON.stringify()` on string literal values in `lib/node/ConstantNode.js` to ensure they are treated as data rather than code. Users should upgrade to version 0.4.4 or later. ### Workarounds Avoid passing un-sanitized user input to the parser or manually escape string literals in the input.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p6x5-p4xf-cc4r
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-p6x5-p4xf-cc4r" type="text/html" />
+    </item>
     <item>
       <title>MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-126837#findings</link>
@@ -827,79 +897,6 @@ Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-37434
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-37434" type="text/html" />
-    </item>
-    <item>
-      <title>MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-147170#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-147170#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 12:30:49 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,215, and then append keys without a capacity check. A compressed request body carrying a JSON object larger than that limit causes decoded values to be written past a heap-allocated table in the PHP-FPM worker, corrupting the heap or crashing the process. Request bodies reach the decoder, including anonymous ones per the commit message. An authenticated user could submit a crafted compressed request body to trigger the overflow; the reporter combined this with a separate address-disclosure issue to achieve command execution in core. Affected: MISP prior to 2.5.54
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-54h4-9xmq-qwf5
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-54h4-9xmq-qwf5" type="text/html" />
-    </item>
-    <item>
-      <title>A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 12:30:46 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-vxwj-92r2-mjgg
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vxwj-92r2-mjgg" type="text/html" />
-    </item>
-    <item>
-      <title>Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-113824#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-113824#findings</guid>
-      <pubDate>Mon, 23 Nov 2026 22:19:04 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-113824
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Privilege escalation</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-113824" type="text/html" />
-    </item>
-    <item>
-      <title>whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-84991#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-84991#findings</guid>
-      <pubDate>Mon, 07 Dec 2026 22:59:37 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary The `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook endpoint, exhausting the server process's memory and causing a denial of service. No valid WhatsApp signature or credentials are required. ### Details The vulnerable function `parseBody()` is defined in `src/middleware/node-http.ts:49–58`: ```ts async function parseBody(readable: Readable) { const chunks = []; for await (const chunk of readable) { chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk); } return Buffer.concat(chunks).toString("utf-8"); } ``` The function accumulates every incoming chunk into a `chunks[]` array with no byte counter or upper bound, then calls `Buffer.c
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-647v-fx48-f595
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-647v-fx48-f595" type="text/html" />
     </item>
   </channel>
 </rss>
