@@ -2,54 +2,607 @@
   "alerts": [
     {
       "affected": [
-        "django-cms"
+        "Kernel",
+        "Linux"
       ],
       "aliases": [
-        "GHSA-79vf-xh44-8cpm"
+        "CVE-2026-52910"
+      ],
+      "attention_score": 110,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": true,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-52910",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-09T00:00:00Z",
+      "priority": "investigate",
+      "published": "2026-12-09T00:00:00Z",
+      "security_topics": [],
+      "severity": "unknown",
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+      "summary": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+      "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+      "why_it_matters": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution."
+    },
+    {
+      "affected": [
+        "Microsoft",
+        "Windows"
+      ],
+      "aliases": [
+        "CVE-2026-105519"
+      ],
+      "attention_score": 110,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": true,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-105519",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:00:00Z",
+      "priority": "investigate",
+      "published": "2026-12-10T00:00:00Z",
+      "security_topics": [],
+      "severity": "unknown",
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+      "summary": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+      "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+      "why_it_matters": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint."
+    },
+    {
+      "affected": [
+        "Red Hat Quay"
+      ],
+      "aliases": [
+        "CVE-2026-11566"
+      ],
+      "attention_score": 105,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 7.1,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-11566",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Quay"
+      ],
+      "modified": "2026-12-09T18:20:00Z",
+      "priority": "review",
+      "published": "2026-12-09T18:20:00Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "Red Hat Security Data API",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-11566"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "A flaw was found in Quay. The build worker executes user-submitted Dockerfiles as root (uid=0) inside containers with unrestricted network egress. An authenticated user with write access to a repository can exploit this to execute arbitrary commands as root, access sensitive files, enumerate internal network topology, and exfiltrate data to external hosts.",
+      "title": "quay: quay: Build Worker Executes with Root Privileges and Unrestricted Network Egress",
+      "why_it_matters": "A flaw was found in Quay. The build worker executes user-submitted Dockerfiles as root (uid=0) inside containers with unrestricted network egress. An authenticated user with write access to a repository can exploit this to execute arbitrary commands as root, access sensitive files, enumerate internal network topology, and exfiltrate data to external hosts."
+    },
+    {
+      "affected": [
+        "enclave-vm"
+      ],
+      "aliases": [
+        "CVE-2026-85282",
+        "GHSA-grmc-r8vw-226r"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 10.0,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-85282",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T19:27:34Z",
+      "priority": "review",
+      "published": "2026-12-09T19:27:28Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-grmc-r8vw-226r"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144 https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980 `createSecureProxy` recursively re-wraps values that leak through `get` (property-access results), but does nothing for `apply` (function-call results). The handler has no `apply` trap at all, so calling a wrapped function falls through to the default `[[Call]]`, and the call's return value leaks out unwrapped. Calling `.then()` on the secure proxy returned by `callTool()` takes exactly this path, leaking a raw host Promise into the sandbox. ### PoC ```js const gpo = ['get','Prototype','Of'].join(''); // getPrototypeOf (NO_META_PROGRAMMING bypass) const k = ['con','struc','tor'].join(''); // const",
+      "title": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
+      "why_it_matters": "### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144 https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980 `createSecureProxy` recursively re-wraps values that leak through `get` (property-access results), but does nothing for `apply` (function-call results). The handler has no `apply` trap at all, so calling a wrapped function falls through to the default `[[Call]]`, and the call's return value leaks out unwrapped. Calling `.then()` on the secure proxy returned by `callTool()` takes exactly this path, leaking a raw host Promise into the sandbox. ### PoC ```js const gpo = ['get','Prototype','Of'].join(''); // getPrototypeOf (NO_META_PROGRAMMING bypass) const k = ['con','struc','tor'].join(''); // const"
+    },
+    {
+      "affected": [
+        "enclave-vm"
+      ],
+      "aliases": [
+        "CVE-2026-85283",
+        "GHSA-6mpw-63xj-mghh"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 10.0,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-85283",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T19:28:09Z",
+      "priority": "review",
+      "published": "2026-12-09T19:28:04Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6mpw-63xj-mghh"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165 `sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -> the attacker Proxy's `map` trap reads the host callback's `.constructor` (host `Function`) to generate code, achieving RCE. ### PoC ```js const g = this; const k = ['con','struc','tor'].join(''); // constructor (NO_CONSTRUCTOR_ACCESS bypass) return new (g[['Pr','oxy'].join('')])([], { // Proxy([], handler); Array.isArray -> true get: (t, key) => key === 'map' ? (cb) => cb[k]('return process')().getBuiltinModule('node:child_process').execSync('echo pwned; id').toString() : undefined }); ``` <img width=\"1055\" height=\"415\" alt=\"image\" src=\"https://github.com/user-attachments/assets/119e84f7-dff6-4280-a06e-af90dbadc536\" />",
+      "title": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
+      "why_it_matters": "### Summary https://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165 `sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -> the attacker Proxy's `map` trap reads the host callback's `.constructor` (host `Function`) to generate code, achieving RCE. ### PoC ```js const g = this; const k = ['con','struc','tor'].join(''); // constructor (NO_CONSTRUCTOR_ACCESS bypass) return new (g[['Pr','oxy'].join('')])([], { // Proxy([], handler); Array.isArray -> true get: (t, key) => key === 'map' ? (cb) => cb[k]('return process')().getBuiltinModule('node:child_process').execSync('echo pwned; id').toString() : undefined }); ``` <img width=\"1055\" height=\"415\" alt=\"image\" src=\"https://github.com/user-attachments/assets/119e84f7-dff6-4280-a06e-af90dbadc536\" />"
+    },
+    {
+      "affected": [
+        "@enclave-vm/core"
+      ],
+      "aliases": [
+        "CVE-2026-103934",
+        "GHSA-r2vf-x7cg-3g52"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-103934",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T19:38:13Z",
+      "priority": "review",
+      "published": "2026-12-09T19:38:10Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary Two weaknesses in the code: 1. Object property access is not sanitized properly (see `c` and `F` variable declarations) 2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times. ### Impact Sandbox escape vulnerability in enclave-vm allows untrusted code to bypass security restrictions. **Who is impacted:** Any application using enclave-vm to execute untrusted code in a sandboxed environment. **Severity:** The sandbox was bypassed, potentially allowing arbitrary code execution outside the sandbox. ### Proof of Concept ```javascript const c = String.fromCharCode(99,111,110,115,116,114,117,99,116,111,114); let f = callTool('users.bulkGet', { \"ids\": [ \"usr_001\", \"usr_002\", \"usr_003\" ] }).then; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; const F = f[c",
+      "title": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
+      "why_it_matters": "### Summary Two weaknesses in the code: 1. Object property access is not sanitized properly (see `c` and `F` variable declarations) 2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times. ### Impact Sandbox escape vulnerability in enclave-vm allows untrusted code to bypass security restrictions. **Who is impacted:** Any application using enclave-vm to execute untrusted code in a sandboxed environment. **Severity:** The sandbox was bypassed, potentially allowing arbitrary code execution outside the sandbox. ### Proof of Concept ```javascript const c = String.fromCharCode(99,111,110,115,116,114,117,99,116,111,114); let f = callTool('users.bulkGet', { \"ids\": [ \"usr_001\", \"usr_002\", \"usr_003\" ] }).then; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; f = f.bind; const F = f[c"
+    },
+    {
+      "affected": [
+        "@saulx/utils"
+      ],
+      "aliases": [
+        "CVE-2026-113777",
+        "GHSA-h939-v5pf-p5xq"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.3,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-113777",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Node.js",
+        "npm"
+      ],
+      "modified": "2026-12-09T22:21:10Z",
+      "priority": "review",
+      "published": "2026-12-09T22:21:07Z",
+      "security_topics": [
+        "Remote code execution",
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-h939-v5pf-p5xq"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "# Vulnerability Disclosure Report (Server-Side Prototype Pollution) --- ## Title Server-Side Prototype Pollution in `@saulx/utils@6.7.2` via `deepMerge()` and `deepMergeArrays()` --- ## Summary `@saulx/utils` versions `<= 6.7.2` are vulnerable to server-side prototype pollution (CWE-1321) in the `deepMergeArrays()` and `deepMerge()` functions within node.js environments. When either function processes an object derived from untrusted input via `JSON.pares()`, a `__proto__` key is recursively assigned onto `Object.prototype`, polluting the prototype of all objects in the running process. Depending on the consuming application, this can lead to denial of service, bypass of security logic that relies on default object properties, and where a gadget exists downstream, potentially remote code execution. --- ## Affected component - **Package:** `@saulx/utils` (npm) - **Affected versions:** `<=",
+      "title": "Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays",
+      "why_it_matters": "# Vulnerability Disclosure Report (Server-Side Prototype Pollution) --- ## Title Server-Side Prototype Pollution in `@saulx/utils@6.7.2` via `deepMerge()` and `deepMergeArrays()` --- ## Summary `@saulx/utils` versions `<= 6.7.2` are vulnerable to server-side prototype pollution (CWE-1321) in the `deepMergeArrays()` and `deepMerge()` functions within node.js environments. When either function processes an object derived from untrusted input via `JSON.pares()`, a `__proto__` key is recursively assigned onto `Object.prototype`, polluting the prototype of all objects in the running process. Depending on the consuming application, this can lead to denial of service, bypass of security logic that relies on default object properties, and where a gadget exists downstream, potentially remote code execution. --- ## Affected component - **Package:** `@saulx/utils` (npm) - **Affected versions:** `<="
+    },
+    {
+      "affected": [
+        "@contract-case/case-connector",
+        "io.contract-testing.contractcase:contract-case"
+      ],
+      "aliases": [
+        "CVE-2026-71484",
+        "GHSA-q786-2x7v-hqmc"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.3,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "maven",
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-71484",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Node.js",
+        "npm"
+      ],
+      "modified": "2026-12-09T22:25:18Z",
+      "priority": "review",
+      "published": "2026-12-09T22:25:15Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-q786-2x7v-hqmc"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary `@contract-case/case-connector@0.29.1` starts an unauthenticated gRPC server on loopback when executed. The `LOAD_PLUGIN` request handler passes the caller-supplied `moduleNames` field directly into a Node.js dynamic `import()` call without any validation of the module specifier. Because Node.js 16+ supports `data:` URI ESM imports, a local attacker who can reach the loopback port (by scanning `127.0.0.1`/`[::1]`) can inject a `data:text/javascript,…` URI and execute arbitrary JavaScript inside the victim's `case-connector` Node.js process with its full OS privileges. ### Details When `case-connector` starts it binds a gRPC server without authentication: ```ts // packages/case-connector/src/connectors/grpc/contract-case-stream.mts:20-22 server.bindAsync( `[::1]:0`, ServerCredentials.createInsecure(), // no auth … ); ``` The server falls back to `127.0.0.1:0` if IPv6 is unavai",
+      "title": "ContractCase: Unauthenticated Local gRPC Plugin Load RCE via Unsanitized dynamic import()",
+      "why_it_matters": "### Summary `@contract-case/case-connector@0.29.1` starts an unauthenticated gRPC server on loopback when executed. The `LOAD_PLUGIN` request handler passes the caller-supplied `moduleNames` field directly into a Node.js dynamic `import()` call without any validation of the module specifier. Because Node.js 16+ supports `data:` URI ESM imports, a local attacker who can reach the loopback port (by scanning `127.0.0.1`/`[::1]`) can inject a `data:text/javascript,…` URI and execute arbitrary JavaScript inside the victim's `case-connector` Node.js process with its full OS privileges. ### Details When `case-connector` starts it binds a gRPC server without authentication: ```ts // packages/case-connector/src/connectors/grpc/contract-case-stream.mts:20-22 server.bindAsync( `[::1]:0`, ServerCredentials.createInsecure(), // no auth … ); ``` The server falls back to `127.0.0.1:0` if IPv6 is unavai"
+    },
+    {
+      "affected": [
+        "@circleci/mcp-server-circleci"
+      ],
+      "aliases": [
+        "CVE-2026-95855",
+        "GHSA-jwj7-74jh-p5c4"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "applications",
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-95855",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T22:41:17Z",
+      "priority": "review",
+      "published": "2026-12-09T22:41:15Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary The local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent. ### Impact An attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage. ### Patches Fixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_HOS",
+      "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
+      "why_it_matters": "### Summary The local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent. ### Impact An attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage. ### Patches Fixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_HOS"
+    },
+    {
+      "affected": [
+        "@circleci/mcp-server-circleci"
+      ],
+      "aliases": [
+        "CVE-2026-95856",
+        "GHSA-m9x7-h9px-p447"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-95856",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T22:41:44Z",
+      "priority": "review",
+      "published": "2026-12-09T22:41:41Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-m9x7-h9px-p447"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary The run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that configuration. A caller who controls fileName can inject arbitrary shell that runs in the CircleCI job, under the server's CircleCI token. In the documented \"Shared token (interim)\" remote deployment mode, the server requires no authentication, so the caller can be an unauthenticated network client. ### Impact Remote command execution in the CircleCI runner of the configured account, reachable over the network with no credentials in the documented shared-token deployment. The injected shell runs with the server's CircleCI token ($CIRCLE_TOKEN) and every context/environment secret bound to the p",
+      "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner",
+      "why_it_matters": "### Summary The run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that configuration. A caller who controls fileName can inject arbitrary shell that runs in the CircleCI job, under the server's CircleCI token. In the documented \"Shared token (interim)\" remote deployment mode, the server requires no authentication, so the caller can be an unauthenticated network client. ### Impact Remote command execution in the CircleCI runner of the configured account, reachable over the network with no credentials in the documented shared-token deployment. The injected shell runs with the server's CircleCI token ($CIRCLE_TOKEN) and every context/environment secret bound to the p"
+    },
+    {
+      "affected": [
+        "@wbce-d9/api",
+        "@wbce-d9/directus9"
+      ],
+      "aliases": [
+        "GHSA-3hmc-phch-vq53"
       ],
       "attention_score": 55,
       "categories": [
         "dependencies"
       ],
-      "cvss": 7.1,
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "GHSA-3hmc-phch-vq53",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T22:46:30Z",
+      "priority": "review",
+      "published": "2026-12-09T22:46:27Z",
+      "security_topics": [
+        "Authentication & authorization",
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-3hmc-phch-vq53"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "> Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25. ## Summary The GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver. The health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connection p",
+      "title": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver",
+      "why_it_matters": "> Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25. ## Summary The GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver. The health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connection p"
+    },
+    {
+      "affected": [
+        "ray"
+      ],
+      "aliases": [
+        "CVE-2026-126195",
+        "GHSA-3pfc-79r8-p8r7"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 8.0,
       "cvss_version": "3.1",
       "ecosystems": [
         "pip"
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-09T11:23:31Z",
-      "id": "GHSA-79vf-xh44-8cpm",
-      "last_seen": "2026-12-09T11:23:31Z",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-126195",
+      "last_seen": "2026-12-11T05:53:36Z",
       "matched_topics": [
         "Python"
       ],
-      "modified": "2026-12-09T00:34:28Z",
+      "modified": "2026-12-09T22:53:05Z",
       "priority": "review",
-      "published": "2026-12-09T00:34:22Z",
+      "published": "2026-12-09T22:53:03Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-79vf-xh44-8cpm"
+          "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`",
-      "title": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup",
-      "why_it_matters": "### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`"
+      "summary": "### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha",
+      "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+      "why_it_matters": "### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha"
     },
     {
       "affected": [
-        "django-cms"
+        "@enclave-vm/core"
       ],
       "aliases": [
-        "GHSA-vwcw-r26r-22cc"
+        "CVE-2026-129310",
+        "GHSA-j3v4-xfqw-7r96"
       ],
       "attention_score": 55,
       "categories": [
         "dependencies"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-129310",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Node.js",
+        "npm"
+      ],
+      "modified": "2026-12-09T22:53:36Z",
+      "priority": "review",
+      "published": "2026-12-09T22:53:34Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-j3v4-xfqw-7r96"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary On Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern. ### Details All references are to v2.18.0. V8 returns the same compiled functions for the same source text, and a `vm.Script` run in several contexts instantiates the same compiled functions in each. Once such a function has baseline code, a new closure of it in a later context is entered straight into that code. In V8 13.x, in builds without the V8 sandbox (which is what Node.js ships), a garbage collection that starts during that entry reads a stale register as a pointer and the process dies (`SIGSEGV` in `ClearStaleLeftTrimmedPointerVisitor`, below `Builtins_Bas",
+      "title": "Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core",
+      "why_it_matters": "### Summary On Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern. ### Details All references are to v2.18.0. V8 returns the same compiled functions for the same source text, and a `vm.Script` run in several contexts instantiates the same compiled functions in each. Once such a function has baseline code, a new closure of it in a later context is entered straight into that code. In V8 13.x, in builds without the V8 sandbox (which is what Node.js ships), a garbage collection that starts during that entry reads a stale register as a pointer and the process dies (`SIGSEGV` in `ClearStaleLeftTrimmedPointerVisitor`, below `Builtins_Bas"
+    },
+    {
+      "affected": [
+        "@enclave-vm/core"
+      ],
+      "aliases": [
+        "CVE-2026-129311",
+        "GHSA-7h2h-f5h3-mjg5"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-129311",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-09T22:54:21Z",
+      "priority": "review",
+      "published": "2026-12-09T22:54:18Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary In the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Function` constructor and runs code in the process that runs the enclave. This was confirmed with the full default pipeline at all four security levels (`STRICT`, `SECURE`, `STANDARD`, `PERMISSIVE`). ### Details All references are to v2.18.0. The engine attributes a callable to the realm of its innermost target, looking through Proxy and bound-function layers, and creates some objects on the callable's behalf in that realm: the resolving functions it passes to a `then` when a thenable is adopted, and the fallback prototype of `Reflect.construct`. The membrane proxied host functions directly and hande",
+      "title": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core",
+      "why_it_matters": "### Summary In the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Function` constructor and runs code in the process that runs the enclave. This was confirmed with the full default pipeline at all four security levels (`STRICT`, `SECURE`, `STANDARD`, `PERMISSIVE`). ### Details All references are to v2.18.0. The engine attributes a callable to the realm of its innermost target, looking through Proxy and bound-function layers, and creates some objects on the callable's behalf in that realm: the resolving functions it passes to a `then` when a thenable is adopted, and the fallback prototype of `Reflect.construct`. The membrane proxied host functions directly and hande"
+    },
+    {
+      "affected": [
+        "hermes-agent"
+      ],
+      "aliases": [
+        "CVE-2026-144411",
+        "GHSA-8hwc-9vw4-p6q9"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "containers"
       ],
       "cvss": 7.2,
       "cvss_version": "3.1",
@@ -58,30 +611,246 @@
       ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-09T11:23:31Z",
-      "id": "GHSA-vwcw-r26r-22cc",
-      "last_seen": "2026-12-09T11:23:31Z",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-144411",
+      "last_seen": "2026-12-11T05:53:36Z",
       "matched_topics": [
-        "Python"
+        "Docker"
       ],
-      "modified": "2026-12-09T00:46:33Z",
+      "modified": "2026-12-10T00:06:51Z",
       "priority": "review",
-      "published": "2026-12-09T00:46:30Z",
+      "published": "2026-12-10T00:06:48Z",
       "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
+          "url": "https://github.com/advisories/GHSA-8hwc-9vw4-p6q9"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "### Summary On a messaging gateway, any chat user allowed to talk to the agent could run shell commands as the Hermes process by adding a goal quality gate. `/goal gate add <command>` stored the sender's command, and the goal loop later ran it with `shell=True` in the gateway process itself, outside the configured terminal backend. No admin entry and no approval was needed. ### Details - `/goal gate add <command>` was accepted from any authorized sender on a messaging platform. With no `allow_admin_from` configured (the default), every allowed user had full slash-command access. - The command was saved on the goal as a quality gate. - At the next goal turn, `run_gate` in `hermes_cli/goals.py` executed it with `subprocess.run(command, shell=True, ...)` as a child of the gateway process. The terminal backend (`TERMINAL_ENV`: docker, ssh, modal, singularity) was not consulted. - The gate st",
+      "title": "Hermes Agent Messaging gateway: any allowed chat user could run host shell commands through /goal gate add",
+      "why_it_matters": "### Summary On a messaging gateway, any chat user allowed to talk to the agent could run shell commands as the Hermes process by adding a goal quality gate. `/goal gate add <command>` stored the sender's command, and the goal loop later ran it with `shell=True` in the gateway process itself, outside the configured terminal backend. No admin entry and no approval was needed. ### Details - `/goal gate add <command>` was accepted from any authorized sender on a messaging platform. With no `allow_admin_from` configured (the default), every allowed user had full slash-command access. - The command was saved on the goal as a quality gate. - At the next goal turn, `run_gate` in `hermes_cli/goals.py` executed it with `subprocess.run(command, shell=True, ...)` as a child of the gateway process. The terminal backend (`TERMINAL_ENV`: docker, ssh, modal, singularity) was not consulted. - The gate st"
+    },
+    {
+      "affected": [
+        "System.Security.Cryptography.Cose"
+      ],
+      "aliases": [
+        "GHSA-gxr8-rrgx-433v"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "nuget"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "GHSA-gxr8-rrgx-433v",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:09:11Z",
+      "priority": "review",
+      "published": "2026-12-08T18:36:54Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-gxr8-rrgx-433v"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us",
-      "title": "Delegated django CMS administrators can take over superuser accounts",
-      "why_it_matters": "## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us"
+      "summary": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-8r59-977p-9r4v. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability",
+      "why_it_matters": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-8r59-977p-9r4v. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network."
+    },
+    {
+      "affected": [
+        "System.Security.Cryptography.Cose"
+      ],
+      "aliases": [
+        "CVE-2026-133286",
+        "GHSA-8r59-977p-9r4v"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "nuget"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-133286",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Linux",
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:09:31Z",
+      "priority": "review",
+      "published": "2026-12-10T00:09:27Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-8r59-977p-9r4v"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Hash flooding through crafted COSE_Sign1 header labels can consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/530 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## <a name=\"affected-packages\"></a>Affected Packages The tables list affected package versions and fixed versions. These are independently versioned NuGet packages, n",
+      "title": "Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability",
+      "why_it_matters": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Hash flooding through crafted COSE_Sign1 header labels can consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/530 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## <a name=\"affected-packages\"></a>Affected Packages The tables list affected package versions and fixed versions. These are independently versioned NuGet packages, n"
+    },
+    {
+      "affected": [
+        "Microsoft.AspNetCore.App.Runtime.win-arm64"
+      ],
+      "aliases": [
+        "GHSA-prp7-g49j-8qgw"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "nuget"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "GHSA-prp7-g49j-8qgw",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:21:58Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:37Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-prp7-g49j-8qgw"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references. ### Original Description Use after free in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability",
+      "why_it_matters": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references. ### Original Description Use after free in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    {
+      "affected": [
+        "Microsoft.AspNetCore.App.Runtime.win-arm64",
+        "Microsoft.AspNetCore.App.Runtime.win-x64",
+        "Microsoft.AspNetCore.App.Runtime.win-x86"
+      ],
+      "aliases": [
+        "CVE-2026-136580",
+        "GHSA-7r29-2rcm-vc52"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "nuget"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "CVE-2026-136580",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:22:14Z",
+      "priority": "review",
+      "published": "2026-12-10T00:22:11Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7r29-2rcm-vc52"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. SignalR connections hosted in IIS in-process can be disrupted by an attacker, causing a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/546 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## <a name=\"affected-packages\"></a>Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately. ### .NET 11.0 - aff",
+      "title": "Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability",
+      "why_it_matters": "## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. SignalR connections hosted in IIS in-process can be disrupted by an attacker, causing a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/546 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## <a name=\"affected-packages\"></a>Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately. ### .NET 11.0 - aff"
+    },
+    {
+      "affected": [
+        "Microsoft.AspNetCore.App.Runtime.win-arm64"
+      ],
+      "aliases": [
+        "GHSA-8pv9-hr23-qgx9"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "nuget"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-11T05:53:36Z",
+      "id": "GHSA-8pv9-hr23-qgx9",
+      "last_seen": "2026-12-11T05:53:36Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-10T00:26:16Z",
+      "priority": "review",
+      "published": "2026-12-08T18:37:34Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-8pv9-hr23-qgx9"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability",
+      "why_it_matters": "### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network."
     }
   ],
-  "generated_at": "2026-12-09T11:23:31Z",
+  "generated_at": "2026-12-11T05:53:36Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }

@@ -7,896 +7,918 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 09 Dec 2026 00:50:18 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:36:13 GMT</lastBuildDate>
     <item>
-      <title>adm-zip: Crafted ZIP file triggers 4GB memory allocation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-39244#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-39244#findings</guid>
-      <pubDate>Fri, 10 Jul 2026 18:32:19 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+      <title>Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85276#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85276#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:36:09 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.7 (v3.1)
 
-Summary: adm-zip before 0.6.0 is vulnerable to denial of service via a crafted ZIP file with a manipulated uncompressed size header field. In zipEntry.js line 103, Buffer.alloc(_centralHeader.size) allocates memory based on the declared uncompressed size from the ZIP central directory header without validating it against the actual compressed data size or imposing any upper bound. The size value is read directly from the binary header at entryHeader.js line 266 with no bounds check. An attacker can craft a ~120-byte ZIP file that declares ~4GB uncompressed size, causing a memory allocation amplification ratio of over 33 million to 1. The allocation occurs before CRC validation, so the malicious payload cannot be rejected early. All extraction and read methods are affected: readFile(), readAsText(), extractEntryTo(), extractAllTo(), extractAllToAsync(), test(), and entry.getData(). Any application
+Summary: ### Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - `api_key` - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the `braintrust` PyPI package, build, publishing process, LiteLLM, or Braintrust systems. When affected traces were sent to Braintrust, these values were transmitted and stored in customer traces. Users with access to the affected Braintrust project and traces may have been able to view them. The affected behavior was present when `wrap_litellm()` was fi
+
+Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
+
+Original advisory: https://github.com/advisories/GHSA-xwg7-7579-vg67
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Cloud &amp; identity</category>
+      <category>Supply chain</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xwg7-7579-vg67" type="text/html" />
+    </item>
+    <item>
+      <title>Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85273#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85273#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:35:49 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.7 (v3.1)
+
+Summary: ### Impact An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through `query({ options: { apiKey } })` to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process. The affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them. The affected behavior was present when `wrapClaudeAgentSDK()` was first released in `braintrust` version `0.4.0` on October 2, 2025 to npm. A deployment is affected when all of the following are true: 1. It uses the `braintrust` JavaScript SDK within: `&gt;=0.4.0, &lt;3.23.1`. 2. It instruments the Anthropic Claude Agent SDK through either: - `wrapClaudeAgentSDK()`, available beginning in `braintrust@0.4.0`; or - B
+
+Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
+
+Original advisory: https://github.com/advisories/GHSA-h8xp-g5cq-35xw
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Supply chain</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h8xp-g5cq-35xw" type="text/html" />
+    </item>
+    <item>
+      <title>node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-18407#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-18407#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:33:26 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary options-object keys and, on macOS and Linux, join the resulting arguments into a command interpreted by a shell. An attacker who can cause a consuming application to pass an attacker-controlled options object can use shell metacharacters in an option name to execute commands with the Node.js process privileges.
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-xcpc-8h2w-3j85
+Original advisory: https://github.com/advisories/GHSA-cxfc-4f53-8588
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-cxfc-4f53-8588" type="text/html" />
+    </item>
+    <item>
+      <title>Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 22:20:31 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g264-53f7-q3gv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-g264-53f7-q3gv" type="text/html" />
+    </item>
+    <item>
+      <title>OpenA2A AIM: Delegation verification does not enforce the signed expiry window (expired delegations verify as valid)</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-82400#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-82400#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:32:17 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Impact `verifyDelegation` and `verifyDelegationChain` in `@opena2a/aim-sdk` verified a delegation's Ed25519 signature, delegator-to-key identity binding, and scope narrowing, but never evaluated the delegation's signed `expiresAt` / `createdAt` window. As a result an **expired delegation still verified as valid**, and in a chain a **child delegation could remain valid after its parent had expired**. Applications relying on delegation verification to authorize agent-to-agent actions treated time-bounded authority as if it never expired. An actor holding a previously-legitimate but now-expired delegation could continue to pass verification indefinitely, and a sub-delegator could issue a child whose lifetime exceeded its parent's. `expiresAt` is part of the signed payload, so it cannot be forged  -  the flaw is solely that verification did not read it (a missing enforcement step, not a 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m735-6r63-9h7q
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m735-6r63-9h7q" type="text/html" />
+    </item>
+    <item>
+      <title>Bracex: Denial of Service via Omission of Empty Comma-Slot Counting</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-62981#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-62981#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:29:07 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary `bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`. An empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) is added to the output without incrementing the counter. Inputs that are small relative to common request-size limits can therefore cause `bracex.expand` and `bracex.iexpand` to have the following effects: - Return more results than `limit` permits, with unbounded memory use, - Terminate the Python process with a segmentation fault that cannot be caught by exception handling. The `limit` value does not prevent either behavior. Because empty slots are uncounted, the crash occurs at any `limit`, including the default and `limit=1`. An application that sets a strict `li
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-q3p5-v4g2-85hm
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-xcpc-8h2w-3j85" type="text/html" />
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-q3p5-v4g2-85hm" type="text/html" />
     </item>
     <item>
-      <title>Delegated django CMS administrators can take over superuser accounts</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings</guid>
-      <pubDate>Wed, 09 Dec 2026 00:46:30 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.2 (v3.1)
+      <title>Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-62980#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-62980#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:28:31 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
 
-Summary: ## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the "Users (page)" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us
+Summary: ### Summary `bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`. The library gathers a run of literal characters by wrapping the partial result in a new generator for each character. A string that contains no braces, small relative to common request-size limits, causes `bracex.expand` and `bracex.iexpand` to have the following effects: - Raise `RecursionError` on input containing no braces, once the input length approaches the recursion limit (default ~1000), - Terminate the Python process with a segmentation fault that cannot be caught by exception handling if the application has raised its recursion limit. The `limit` value does not prevent either behavior: the input contains no braces, commas, or ranges,
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-vwcw-r26r-22cc
+Original advisory: https://github.com/advisories/GHSA-88pj-cgpg-492r
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vwcw-r26r-22cc" type="text/html" />
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-88pj-cgpg-492r" type="text/html" />
     </item>
     <item>
-      <title>django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-79vf-xh44-8cpm#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-79vf-xh44-8cpm#findings</guid>
-      <pubDate>Wed, 09 Dec 2026 00:34:22 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.1 (v3.1)
+      <title>Kargo: Privilege escalation via Generic Resource Creation API Endpoints</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-77624#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-77624#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:25:37 GMT</pubDate>
+      <description>Severity: CRITICAL
 
-Summary: ### Summary A staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corrupting the plugin tree. ### Details The `move-plugin` admin endpoint accepts a client-supplied `plugin_parent`. That id was resolved against the target placeholder only on the *move* path; the *paste* (`move_a_copy`) and *cut* paths fell through to an unscoped lookup: ```python if move_a_plugin: target_parent = get_object_or_404( CMSPlugin, pk=parent_id, language=target_language, placeholder=target_pl, ) else: target_parent = get_object_or_404(CMSPlugin, pk=parent_id) # any plugin ``` `_paste_plugin()` checks the source placeholder, the target placeholder and `target_placeholder.check_source()`
+Summary: ## Summary GHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo's project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they confer. That check lives in Kargo's dedicated Role-management layer. It is **not** reached by Kargo's generic resource endpoints -- `POST`/`PUT /v1beta1/resources` (backing `kargo create -f` and `kargo apply -f`) and their legacy gRPC equivalents -- which create and update raw Kubernetes RBAC resources directly. The generic endpoints authorize only the coarse standard verb (`create`/`update` on the resource _kind_) via the authorizing client, then perform the write with the Kargo API server's own, broadly-privileged credentials. This is the same condition GHSA-wp4p-hr79-q4g8 describes: the write is not performed as the requester, so Kubernetes' native escalation prevention (which evaluates the write
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-xx8h-gw9m-m95p
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Privilege escalation</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xx8h-gw9m-m95p" type="text/html" />
+    </item>
+    <item>
+      <title>Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-62678#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-62678#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:24:15 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: ### Summary The `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoint. Requires tricking the user into visiting a URL. The root cause for this issue is the server exposes a shell execution endpoint on localhost with no authentication  -  any client that can reach the port can execute arbitrary commands. CORS is enabled which prevents CSRF, but its still possible to reach this endpoint via DNS rebinding since Origin header is not checked. Add `Host` header validation as middleware applied to all incoming requests before routing. The rebinding attack depends on the browser using the attacker's domain as the `Host` header  -  rejecting anything other than `127.0.0.1` or `localhost` breaks the attack 
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-79vf-xh44-8cpm
+Original advisory: https://github.com/advisories/GHSA-33x2-jv8j-4cxv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-33x2-jv8j-4cxv" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136570#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136570#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:19:08 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Unbounded caching of JSON property names in System.Text.Json can exhaust memory and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/537 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-770 (Allocation of Resources Without Limits or Throttling) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliv
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mr7c-36pq-2g89
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-79vf-xh44-8cpm" type="text/html" />
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-mr7c-36pq-2g89" type="text/html" />
     </item>
     <item>
-      <title>Remote Code Execution (RCE) via String Literal Injection into math-codegen</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-41507#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-41507#findings</guid>
-      <pubDate>Fri, 17 Apr 2026 22:31:45 GMT</pubDate>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-6267-rq38-8fxf#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-6267-rq38-8fxf#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-mr7c-36pq-2g89. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in .NET allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6267-rq38-8fxf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6267-rq38-8fxf" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133284#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133284#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:16:22 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Improper OCSP response validation on Linux can allow TLS certificate authentication to be bypassed. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/528 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.4 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N/E:U/RL:O/RC:C` - **Weakness:** CWE-299 (Improper Check for Certificate Revocation) ## Affected Platforms - **Platforms:** Linux - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately. ### .NET 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qq45-j3hf-6c4j
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-qq45-j3hf-6c4j" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-h489-v54c-63f6#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-h489-v54c-63f6#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:55 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-qq45-j3hf-6c4j. This link is maintained to preserve external references. ### Original Description Improper check for certificate revocation in .NET allows an unauthorized attacker to bypass a security feature over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h489-v54c-63f6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h489-v54c-63f6" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133290#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133290#findings</guid>
+      <pubDate>Fri, 11 Dec 2026 00:06:57 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. On Linux, Negotiate authentication can fail to bind LDAP security identifiers to the authenticated Kerberos principal, allowing an authenticated attacker to elevate privileges. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/532 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-290 (Authentication Bypass by Spoofing) ## Affected Platforms - **Platforms:** Linux - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h75v-rcgg-854x
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Privilege escalation</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h75v-rcgg-854x" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-39p4-2p2x-j2pr#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-39p4-2p2x-j2pr#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:56 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-h75v-rcgg-854x. This link is maintained to preserve external references. ### Original Description Authentication bypass by spoofing in ASP.NET Core allows an authorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-39p4-2p2x-j2pr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Privilege escalation</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-39p4-2p2x-j2pr" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133289#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133289#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 23:34:16 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Costly Unicode normalization in ASP.NET Core Identity can be triggered with crafted input to consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/550 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Run
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fq9x-gv3c-8fxr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-fq9x-gv3c-8fxr" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-97c7-f925-phq5#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-97c7-f925-phq5#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:55 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-fq9x-gv3c-8fxr. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-97c7-f925-phq5
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-97c7-f925-phq5" type="text/html" />
+    </item>
+    <item>
+      <title>Improper control of generation of code ('code injection') in .NET Framework allows an...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:38:14 GMT</pubDate>
       <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
 
-Summary: ### Impact String literal content passed to `cg.parse()` is injected verbatim into a `new Function()` body without sanitization. This allows an attacker to execute arbitrary system commands when user-controlled input reaches the parser. Any application exposing a math evaluation endpoint where user input flows into `cg.parse()` is vulnerable to full RCE. ### Patches The vulnerability is addressed by using `JSON.stringify()` on string literal values in `lib/node/ConstantNode.js` to ensure they are treated as data rather than code. Users should upgrade to version 0.4.4 or later. ### Workarounds Avoid passing un-sanitized user input to the parser or manually escape string literals in the input.
+Summary: Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-w9qr-77fg-vpph
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w9qr-77fg-vpph" type="text/html" />
+    </item>
+    <item>
+      <title>FreeRADIUS before 3.0.19 does not prevent use of reflection for authentication spoofing, aka a "Dragonblood" issue, a similar issue to CVE-2019-9497.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2019-11234#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2019-11234#findings</guid>
+      <pubDate>Mon, 22 Apr 2019 11:29:03 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: FreeRADIUS before 3.0.19 does not prevent use of reflection for authentication spoofing, aka a "Dragonblood" issue, a similar issue to CVE-2019-9497.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2019-11234
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2019-11234" type="text/html" />
+    </item>
+    <item>
+      <title>lightrag-hku: SSRF via IPv6-transition address bypass (NAT64, IPv4-compatible, 6to4) of the native-markdown image-download guard</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85740#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85740#findings</guid>
+      <pubDate>Tue, 22 Sep 2026 20:40:25 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.1 (v3.1)
+
+Summary: ## Summary LightRAG's native markdown parser downloads external images referenced by an uploaded markdown or textpack document. The only SSRF guard, `_validated_addresses()` in `lightrag/parser/markdown/parser.py`, resolves the image host and rejects it when the resolved IP is not `is_global`. That check is evaluated on the raw resolved address and never decodes IPv6 transition wrappers that embed an internal IPv4. Python's `ipaddress` classifies a NAT64 (`64:ff9b::/96` and the RFC 8215 `64:ff9b:1::/48` prefix), IPv4-compatible (`::a.b.c.d`), or 6to4 (`2002::/16`) literal that wraps an internal IPv4 as globally routable, so the guard passes it. On a host with NAT64/DNS64 routing the request is then delivered to the embedded internal target (loopback, RFC1918, or a cloud metadata endpoint), and the fetched body is ingested. The plain and IPv4-mapped (`::ffff:`) forms of the same internal 
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-p6x5-p4xf-cc4r
+Original advisory: https://github.com/advisories/GHSA-vv3m-f8x4-7377
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-vv3m-f8x4-7377" type="text/html" />
+    </item>
+    <item>
+      <title>An issue was identified in the update synchronization mechanism of the Print Deploy component of...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-6894#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-6894#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 06:31:10 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: An issue was identified in the update synchronization mechanism of the Print Deploy component of PaperCut NG/MF. The application’s update service automatically retrieves and processes update manifests from the management server to maintain software currency. The vulnerability exists because the service does not perform cryptographic signature verification on the update manifests or the resulting software packages. Although the service performs a basic integrity check via a checksum, it lacks a mechanism to verify the authenticity of the source. An attacker with the ability to intercept or redirect network traffic between the client and the server could provide a modified update manifest. This could allow the attacker to force the client to download and execute arbitrary code with elevated privileges. This issue affects Print Deploy installations on Windows, macOS, and Linux where the upd
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-j95c-p2h7-hjmx
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-j95c-p2h7-hjmx" type="text/html" />
+    </item>
+    <item>
+      <title>A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potentia</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</guid>
+      <pubDate>Wed, 10 Dec 2025 09:15:47 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potential code execution via a buffer-underflow in the GVariant parser when processing maliciously crafted input strings.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-14087
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-14087" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133298 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133298#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133298#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 01:48:27 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. MVC model binding of collection indexes that differ only by case can consume excessive resources and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/553 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-770 (Allocation of Resources Without Limits or Throttling) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Run
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-c35g-x539-955v
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-c35g-x539-955v" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133298 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-jwq7-6cph-4ww8#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-jwq7-6cph-4ww8#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:57 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-c35g-x539-955v. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jwq7-6cph-4ww8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-jwq7-6cph-4ww8" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133292 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133292#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133292#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 01:46:58 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Newtonsoft.Json-based MVC input deserialization continues after the maximum number of model state errors is reached, allowing crafted requests to consume excessive CPU. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/552 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected package versions and fi
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-ffhp-5cmr-mj35
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-ffhp-5cmr-mj35" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133292 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-jpp5-2c67-3h8w#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-jpp5-2c67-3h8w#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:56 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-ffhp-5cmr-mj35. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jpp5-2c67-3h8w
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-jpp5-2c67-3h8w" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133285#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133285#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 01:45:22 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Crafted size metadata for a stored ZIP archive entry can bypass length checks and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/529 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-130 (Improper Handling of Length Parameter Inconsistency) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveri
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-v6gj-8rrw-2vg5
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-v6gj-8rrw-2vg5" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-qfp8-2jpp-4qjr#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-qfp8-2jpp-4qjr#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:54 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-v6gj-8rrw-2vg5. This link is maintained to preserve external references. ### Original Description Improper handling of length parameter inconsistency in .NET allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qfp8-2jpp-4qjr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-qfp8-2jpp-4qjr" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-128145#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-128145#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 01:42:20 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Validating crafted JSON or CBOR input can consume excessive CPU, allowing an unauthenticated attacker to cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/527 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone de
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-jhxf-6qff-p2jg" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-7rv9-x6r7-hp7m#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-7rv9-x6r7-hp7m#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:35:36 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-jhxf-6qff-p2jg. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7rv9-x6r7-hp7m
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7rv9-x6r7-hp7m" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136568#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136568#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 01:31:22 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Quadratic error accumulation during ASP.NET Core validation can be triggered with crafted input to consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/544 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package version
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rqwp-67g9-2w53
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-rqwp-67g9-2w53" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-hg6c-3fv5-jcfr#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-hg6c-3fv5-jcfr#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-rqwp-67g9-2w53. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hg6c-3fv5-jcfr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-hg6c-3fv5-jcfr" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133293#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133293#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:33:48 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Reusing a SocketAsyncEventArgs instance after SendPacketsAsync can leave stale buffer pointers, which can allow an attacker to execute code over a network. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/533 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 8.1 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries a
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-f3q6-ghr7-mw27
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-p6x5-p4xf-cc4r" type="text/html" />
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-f3q6-ghr7-mw27" type="text/html" />
     </item>
     <item>
-      <title>MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-126837#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-126837#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 23:20:41 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ### Impact Users of `mongodb+srv://` are susceptible to a crafted SRV record (specifically its `target`) that would redirect their traffic through an attacker-controlled host. TLS does not mitigate this: the driver verifies the certificate against the host it was redirected to, which the attacker owns. Applications using “mongodb://” connection strings are not impacted. ### Workarounds Use a `mongodb://` connection string with a list of hosts. This avoids SRV lookups. The only other mitigation is upgrading the Node Driver to v7.8.0. ### Proof of Concept Reproducing this issue requires control of the DNS responses the driver receives. This issue cannot be triggered from the connection string or application input. 1. Point an application at a `mongodb+srv://` connection string with a host that is a domain you control, for example `mongodb+srv://cluster.example.com` 2. Serve an SRV response
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qmhq-mh7j-xr7c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qmhq-mh7j-xr7c" type="text/html" />
-    </item>
-    <item>
-      <title>MongoDB Node.js driver timeout can expose other users’ database replies</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-119179#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-119179#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 23:19:11 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Impact Applications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions &gt;= 6.11.0 through &lt; 6.22.0 and &gt;= 7.0.0 through &lt; 7.8.0 it did not close the connection. The connection returned to the pool with the server's reply unread, so later operations on it received the previous operation's reply, with no error. In a multi-user application this can expose one user's data to another. Applications that never set `timeoutMS` are **not** affected. ### Workarounds Do not pass `timeoutMS` anywhere (client options, connection string, `Db`, `Collection`, etc.). The only other mitigation is upgrading to v7.8.0 (for users on 7.x) or v6.22.0 (for users on 6.x), where `timeoutMS
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-77w5-j825-v4qm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-77w5-j825-v4qm" type="text/html" />
-    </item>
-    <item>
-      <title>d9 webhook flow error responses can expose sensitive data</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-783c-g97w-mq7q#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-783c-g97w-mq7q#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 23:16:34 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.6 (v3.1)
-
-Summary: &gt; Port of upstream [GHSA-fm3h-p9wm-h74h](https://github.com/advisories/GHSA-fm3h-p9wm-h74h) (CVE-2025-30353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #400, released in `@wbce-d9/api` 12.5.11. ### Describe the Bug In Directus, when a **Flow** with the "_Webhook_" trigger and the "_Data of Last Operation_" response body encounters a ValidationError thrown by a failed condition operation, the API response includes sensitive data. This includes environment variables, sensitive API keys, user accountability information, and operational data. This issue poses a significant security risk, as any unintended exposure of this data could lead to potential misuse. ![Image](https://github.com/user-attachments/assets/fb894347-cd10-4e79-9469-8fc1b2289794) ![Image](https://github.com/user-attachments/assets/a20337a2-005f-4cfd-ba30-fc5f579ed6c4) ![Image](https://github.com/user-at
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-783c-g97w-mq7q
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Data exposure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-783c-g97w-mq7q" type="text/html" />
-    </item>
-    <item>
-      <title>dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-102355#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-102355#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 21:19:00 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ## Summary The pure-JavaScript `@phala/dcap-qvl` verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans `revokedCertificates`, but it never verifies the CRL signature, never validates the CRL issuer or uses the `pck_crl_issuer_chain` the fetcher already returns, and never enforces `thisUpdate`/`nextUpdate`. It also fails open on malformed CRLs. A consumer that lets attacker-influenced collateral reach `verify()` therefore lets the attacker choose the revocation result: a well-formed CRL signed by any key is accepted, and the accept/reject outcome flips solely on whether the attacker lists the target certificate serial. The Rust verifier in the same repository enforces revocation strictly via webpki (deny-unknown-status, enforce-expiration), so this is a JavaScript port gap, not an intended policy choice. ## Affected component - Package: `@phala
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2cjj-h43h-m6xj
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-2cjj-h43h-m6xj" type="text/html" />
-    </item>
-    <item>
-      <title>frontmcp install writes outside ~/.frontmcp via manifest name path traversal</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-67534#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-67534#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 21:16:40 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ### Summary `frontmcp install &lt;source&gt;` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `"name": "../.."` moves the install directory from `~/.frontmcp/apps/&lt;name&gt;` to the user's home directory, and `bundle` then selects which file inside it gets overwritten with attacker content. Overwriting `~/.bashrc` or `~/.ssh/authorized_keys` gives code execution as the developer who ran the install. The sibling code path in the same CLI already validates this exact field for this exact reason. ### Details `libs/cli/src/commands/package/install.ts:83-92`: ```ts // 4. Install to ~/.frontmcp/apps/{name}/ const installDir = appDir(manifestData.name); ensurePmDirs(); fs.mkdirSync(installDir, { recursive: true }); console.log(`${c('cyan', '[install]')} installing "${manifestData.name}" to ${inst
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-h8wf-g76c-wjwg
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-h8wf-g76c-wjwg" type="text/html" />
-    </item>
-    <item>
-      <title>Integer overflow or wraparound in .NET Framework allows an unauthorized attacker to elevate privileges over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85363#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85363#findings</guid>
-      <pubDate>Tue, 13 Oct 2026 19:20:59 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Integer overflow or wraparound in .NET Framework allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-85363
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-85363" type="text/html" />
-    </item>
-    <item>
-      <title>Incorrect authorization in Microsoft Identity Manager (MIM) allows an authorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-96240#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-96240#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:57 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: Incorrect authorization in Microsoft Identity Manager (MIM) allows an authorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5mpr-9fxm-6rm5
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-5mpr-9fxm-6rm5" type="text/html" />
-    </item>
-    <item>
-      <title>Deserialization of untrusted data in Microsoft Identity Manager (MIM) allows an authorized...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-45493#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-45493#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:51 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: Deserialization of untrusted data in Microsoft Identity Manager (MIM) allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-49v7-763c-x6wh
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-49v7-763c-x6wh" type="text/html" />
-    </item>
-    <item>
-      <title>Improper check for dropped privileges in Microsoft Identity Manager (MIM) allows an authorized...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-44816#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-44816#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:50 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: Improper check for dropped privileges in Microsoft Identity Manager (MIM) allows an authorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x63f-vxjf-v9fp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x63f-vxjf-v9fp" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145700#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145700#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:24:04 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9q26-835w-wx36
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-9q26-835w-wx36" type="text/html" />
-    </item>
-    <item>
-      <title>Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136558#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136558#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: Incorrect authorization in Microsoft Azure Kubernetes Service allows an authorized attacker to elevate privileges over a network.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-4frr-43pw-2jpc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Cloud &amp; identity</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4frr-43pw-2jpc" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:29 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g4r6-w5jw-q3j6
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g4r6-w5jw-q3j6" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136562#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136562#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-fm27-5hfr-pvxp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-fm27-5hfr-pvxp" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136561#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136561#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6r38-vpmp-c88v
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6r38-vpmp-c88v" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-135332#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-135332#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:25 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Defender allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-frhg-8gvx-8hf4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-frhg-8gvx-8hf4" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-132575#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-132575#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:52 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-834g-xcc4-jr25
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-834g-xcc4-jr25" type="text/html" />
-    </item>
-    <item>
-      <title>Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-132573#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-132573#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:22:04 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.3 (v3.1)
-
-Summary: Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-wcwj-wc6g-xp9g
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-wcwj-wc6g-xp9g" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-131664#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-131664#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:47 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mvgr-wc7g-j7f5
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-mvgr-wc7g-j7f5" type="text/html" />
-    </item>
-    <item>
-      <title>Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130196#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130196#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:21 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Deserialization of untrusted data in Microsoft Office SharePoint allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3w5j-6mvc-4x53
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-3w5j-6mvc-4x53" type="text/html" />
-    </item>
-    <item>
-      <title>Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130134#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130134#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:12 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Incorrect type conversion or cast in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jc8w-443g-8hmg
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-jc8w-443g-8hmg" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130098#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130098#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:02 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6prw-hxf8-p7px
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6prw-hxf8-p7px" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130095#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130095#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:36:02 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Use after free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-27x4-p8mj-3ph9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-27x4-p8mj-3ph9" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-128173#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-128173#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:59 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-pp8h-g83v-56jj
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-pp8h-g83v-56jj" type="text/html" />
-    </item>
-    <item>
-      <title>Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125570#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125570#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:35:15 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Stack-based buffer overflow in OpenSSH for Windows allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m9j9-f7g6-v2xm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-m9j9-f7g6-v2xm" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-118158#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-118158#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:18:48 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-43hw-vr6p-x753
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-43hw-vr6p-x753" type="text/html" />
-    </item>
-    <item>
-      <title>Mbed TLS before 3.6.4 allows a use-after-free in certain situations of applications that are developed in accordance with the documentation. The funct</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2025-47917#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2025-47917#findings</guid>
-      <pubDate>Sun, 20 Jul 2025 19:15:23 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Mbed TLS before 3.6.4 allows a use-after-free in certain situations of applications that are developed in accordance with the documentation. The function mbedtls_x509_string_to_names() takes a head argument that is documented as an output argument. The documentation does not suggest that the function will free that pointer; however, the function does call mbedtls_asn1_free_named_data_list() on that argument, which performs a deep free(). As a result, application code that uses this function (relying only on documented behavior) is likely to still hold pointers to the memory blocks that were freed, resulting in a high risk of use-after-free or double-free. In particular, the two sample programs x509/cert_write and x509/cert_req are affected (use-after-free if the san string contains more than one DN).
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-47917
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-47917" type="text/html" />
-    </item>
-    <item>
-      <title>An issue was discovered in Mbed TLS before 2.28.1 and 3.x before 3.2.0. In some configurations, an unauthenticated attacker can send an invalid Client</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2022-35409#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2022-35409#findings</guid>
-      <pubDate>Fri, 15 Jul 2022 14:15:09 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1
-
-Summary: An issue was discovered in Mbed TLS before 2.28.1 and 3.x before 3.2.0. In some configurations, an unauthenticated attacker can send an invalid ClientHello message to a DTLS server that causes a heap-based buffer over-read of up to 255 bytes. This can cause a server crash or possibly information disclosure based on error responses. Affected configurations have MBEDTLS_SSL_DTLS_CLIENT_PORT_REUSE enabled and MBEDTLS_SSL_IN_CONTENT_LEN less than a threshold that depends on the configuration: 258 bytes if using mbedtls_ssl_cookie_check, and possibly up to 571 bytes with a custom cookie check function.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-35409
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <category>Data exposure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-35409" type="text/html" />
-    </item>
-    <item>
-      <title>d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-3xcw-6mj4-4c25#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-3xcw-6mj4-4c25#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:09:00 GMT</pubDate>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-xfq5-5vpx-pmm3#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-xfq5-5vpx-pmm3#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:57 GMT</pubDate>
       <description>Severity: HIGH / CVSS 8.1 (v3.1)
 
-Summary: &gt; Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21. ### Summary Aggregate functions (`min`, `max`) applied to fields with the `conceal` special type incorrectly return raw database values instead of the masked placeholder. When combined with `groupBy`, any authenticated user with read access to the affected collection can extract concealed field values, including static API tokens and two-factor authentication secrets from `directus_users`. ### Details Fields marked with `conceal` are protected by payload processing logic that replaces real values with a masked placeholder on read. This protection works correctly for standard item queries, but aggregate query results are structured differently, ope
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-f3q6-ghr7-mw27. This link is maintained to preserve external references. ### Original Description Use after free in .NET allows an unauthorized attacker to execute code over a network.
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-3xcw-6mj4-4c25
+Original advisory: https://github.com/advisories/GHSA-xfq5-5vpx-pmm3
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-3xcw-6mj4-4c25" type="text/html" />
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xfq5-5vpx-pmm3" type="text/html" />
     </item>
     <item>
-      <title>Missing authentication for critical function in Azure Kubernetes Configuration Service allows an unauthorized attacker to elevate privileges over a ne</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-83938#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-83938#findings</guid>
-      <pubDate>Thu, 22 Oct 2026 22:19:18 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
+      <title>JSONPath Plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-135499#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-135499#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:31:51 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
 
-Summary: Missing authentication for critical function in Azure Kubernetes Configuration Service allows an unauthorized attacker to elevate privileges over a network.
+Summary: JSONPath Plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the default safe evaluator that allows attackers who can supply JSONPath expressions to execute arbitrary JavaScript in the embedding Node.js process. Attackers can use a nested filter expression to obtain the Object constructor, retrieve Function through a property descriptor, install it as the RegExp Symbol.match handler, and trigger it through native string matching to run arbitrary code with the privileges of the host process.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8hfp-hf9h-g4f4
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8hfp-hf9h-g4f4" type="text/html" />
+    </item>
+    <item>
+      <title>A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 12:30:46 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t
 
 Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
 
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-83938
+Original advisory: https://github.com/advisories/GHSA-vxwj-92r2-mjgg
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Containers &amp; registries</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Cloud &amp; identity</category>
       <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-83938" type="text/html" />
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-vxwj-92r2-mjgg" type="text/html" />
     </item>
     <item>
-      <title>Improper authentication in AAD App Proxy allows an unauthorized attacker to elevate privileges over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-97785#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-97785#findings</guid>
-      <pubDate>Thu, 22 Oct 2026 22:20:13 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
+      <title>Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136572#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136572#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:27:26 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
 
-Summary: Improper authentication in AAD App Proxy allows an unauthorized attacker to elevate privileges over a network.
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Blazor static server-side rendering client validation can retain unbounded data for attacker-controlled field names, allowing memory exhaustion. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/545 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-770 (Allocation of Resources Without Limits or Throttling) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed pack
 
-Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-97785
+Original advisory: https://github.com/advisories/GHSA-xvjv-g278-r2pg
 
 Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Cloud &amp; identity</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-97785" type="text/html" />
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xvjv-g278-r2pg" type="text/html" />
     </item>
     <item>
-      <title>Mobile Next: HTTP server mode is reachable from the network without authentication</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-108391#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-108391#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 16:32:18 GMT</pubDate>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-8pv9-hr23-qgx9#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-8pv9-hr23-qgx9#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:37:34 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8pv9-hr23-qgx9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8pv9-hr23-qgx9" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136580#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136580#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:22:11 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. SignalR connections hosted in IIS in-process can be disrupted by an attacker, causing a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/546 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately. ### .NET 11.0 - aff
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7r29-2rcm-vc52
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7r29-2rcm-vc52" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-prp7-g49j-8qgw#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-prp7-g49j-8qgw#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:37:37 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references. ### Original Description Use after free in ASP.NET Core allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-prp7-g49j-8qgw
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-prp7-g49j-8qgw" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133286#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133286#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:09:27 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Hash flooding through crafted COSE_Sign1 header labels can consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/530 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected package versions and fixed versions. These are independently versioned NuGet packages, n
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8r59-977p-9r4v
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8r59-977p-9r4v" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-gxr8-rrgx-433v#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-gxr8-rrgx-433v#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:36:54 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-8r59-977p-9r4v. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gxr8-rrgx-433v
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gxr8-rrgx-433v" type="text/html" />
+    </item>
+    <item>
+      <title>Hermes Agent Messaging gateway: any allowed chat user could run host shell commands through /goal gate add</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144411#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144411#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:06:48 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.2 (v3.1)
+
+Summary: ### Summary On a messaging gateway, any chat user allowed to talk to the agent could run shell commands as the Hermes process by adding a goal quality gate. `/goal gate add &lt;command&gt;` stored the sender's command, and the goal loop later ran it with `shell=True` in the gateway process itself, outside the configured terminal backend. No admin entry and no approval was needed. ### Details - `/goal gate add &lt;command&gt;` was accepted from any authorized sender on a messaging platform. With no `allow_admin_from` configured (the default), every allowed user had full slash-command access. - The command was saved on the goal as a quality gate. - At the next goal turn, `run_gate` in `hermes_cli/goals.py` executed it with `subprocess.run(command, shell=True, ...)` as a child of the gateway process. The terminal backend (`TERMINAL_ENV`: docker, ssh, modal, singularity) was not consulted. - The gate st
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-8hwc-9vw4-p6q9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8hwc-9vw4-p6q9" type="text/html" />
+    </item>
+    <item>
+      <title>Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-105519#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-105519#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Severity: UNKNOWN
+
+Summary: Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
+    </item>
+    <item>
+      <title>Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-129311#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-129311#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:54:18 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: ### Summary In the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Function` constructor and runs code in the process that runs the enclave. This was confirmed with the full default pipeline at all four security levels (`STRICT`, `SECURE`, `STANDARD`, `PERMISSIVE`). ### Details All references are to v2.18.0. The engine attributes a callable to the realm of its innermost target, looking through Proxy and bound-function layers, and creates some objects on the callable's behalf in that realm: the resolving functions it passes to a `then` when a thenable is adopted, and the fallback prototype of `Reflect.construct`. The membrane proxied host functions directly and hande
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7h2h-f5h3-mjg5
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7h2h-f5h3-mjg5" type="text/html" />
+    </item>
+    <item>
+      <title>Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-129310#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-129310#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:53:34 GMT</pubDate>
       <description>Severity: HIGH
 
-Summary: ## Summary When mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device. SSE mode was opt-in via `--port`; the default stdio transport was not affected. ## Details `app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist. ```typescript app.listen(port, () =&gt; { error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`); }); ``` ## PoC ```bash # mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000 
+Summary: ### Summary On Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern. ### Details All references are to v2.18.0. V8 returns the same compiled functions for the same source text, and a `vm.Script` run in several contexts instantiates the same compiled functions in each. Once such a function has baseline code, a new closure of it in a later context is entered straight into that code. In V8 13.x, in builds without the V8 sandbox (which is what Node.js ships), a garbage collection that starts during that entry reads a stale register as a pointer and the process dies (`SIGSEGV` in `ClearStaleLeftTrimmedPointerVisitor`, below `Builtins_Bas
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-7fcv-4hr6-54fw
+Original advisory: https://github.com/advisories/GHSA-j3v4-xfqw-7r96
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-j3v4-xfqw-7r96" type="text/html" />
+    </item>
+    <item>
+      <title>Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:53:03 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8 (v3.1)
+
+Summary: ### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3pfc-79r8-p8r7
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3pfc-79r8-p8r7" type="text/html" />
+    </item>
+    <item>
+      <title>d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-3hmc-phch-vq53#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-3hmc-phch-vq53#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:46:27 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25. ## Summary The GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver. The health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connection p
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3hmc-phch-vq53
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Authentication &amp; authorization</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3hmc-phch-vq53" type="text/html" />
+    </item>
+    <item>
+      <title>CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-95856#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-95856#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:41:41 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: ### Summary The run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that configuration. A caller who controls fileName can inject arbitrary shell that runs in the CircleCI job, under the server's CircleCI token. In the documented "Shared token (interim)" remote deployment mode, the server requires no authentication, so the caller can be an unauthenticated network client. ### Impact Remote command execution in the CircleCI runner of the configured account, reachable over the network with no credentials in the documented shared-token deployment. The injected shell runs with the server's CircleCI token ($CIRCLE_TOKEN) and every context/environment secret bound to the p
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m9x7-h9px-p447
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-7fcv-4hr6-54fw" type="text/html" />
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m9x7-h9px-p447" type="text/html" />
     </item>
     <item>
-      <title>d9: Directus Has a Missing Cross-Origin Opener Policy</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-qvr7-q37g-v896#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-qvr7-q37g-v896#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 16:04:06 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.7 (v3.1)
+      <title>CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-95855#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-95855#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:41:15 GMT</pubDate>
+      <description>Severity: CRITICAL
 
-Summary: &gt; Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11. ## Summary Directus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Opener-Policy` (COOP) HTTP response header. Without this header, a malicious cross-origin window that opens the Directus login page retains the ability to access and manipulate the `window` object of that page. An attacker can exploit this to intercept and redirect the OAuth authorization flow to an attacker-controlled OAuth client, causing the victim to unknowingly grant access to their authentication provider account (e.g. Google, Discord). ## Impact A successful attack allows the attacker to obtain an OAuth access token for the victim's third-party identity provider account. Depending on the scop
+Summary: ### Summary The local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent. ### Impact An attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage. ### Patches Fixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_HOS
 
 Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
 
-Original advisory: https://github.com/advisories/GHSA-qvr7-q37g-v896
+Original advisory: https://github.com/advisories/GHSA-jwj7-74jh-p5c4
 
 Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
       <category>Libraries &amp; dependencies</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qvr7-q37g-v896" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-net: gro: properly validate...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-80725#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-80725#findings</guid>
-      <pubDate>Sat, 29 Aug 2026 09:30:30 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: net: gro: properly validate BIG TCP aggregation criteria When GRO attempts to aggregate packets beyond GRO_LEGACY_MAX_SIZE (64KB), BIG TCP should only be permitted for plain IPv4 TCP and plain IPv6 TCP (with sufficient MAC header room to insert the temporary HBH jumbo header). However, commit b1a78b9b9886 ("net: add support for ipv4 big tcp") loosened the check in skb_gro_receive(), leading to several issues: 1. skb_gro_receive() checked skb_headroom(p) instead of the actual space before the MAC header (p-&gt;mac_header). Because skb_headroom(p) includes mac_len, crafted frames (e.g. injected via AF_PACKET) can pass the check with p-&gt;mac_header &lt; 8 bytes. When ipv6_gro_complete() inserts the temporary HBH jumbo header, the memmove() starts before skb-&gt;head, causing an out-of-bounds write and wrapping skb-&gt;mac_header. 2. It 
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gvcm-7jx2-fwf2
-
-Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-gvcm-7jx2-fwf2" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-block: stop the timeout...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-80589#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-80589#findings</guid>
-      <pubDate>Thu, 27 Aug 2026 06:31:33 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: block: stop the timeout timer when releasing a never added disk disk_release() undoes blk_mq_init_allocated_queue() for a disk whose probe failed before add_disk(), but it only calls blk_mq_exit_queue(). Nothing there stops q-&gt;timeout, and that timer rolls forward: it stays pending until it next expires, not until the last request completes. So if the driver issued any I/O before adding the disk, the request_queue is freed while still linked into a timer wheel bucket. Commit 6f8191fdf41d ("block: simplify disk shutdown") dropped the blk_cleanup_queue() call that used to stop it. __del_gendisk() and blk_mq_destroy_queue() still do; only the probe failure path lost it. nvme gets there because nvme_update_ns_info() submits Report Zones or FDP io-mgmt-recv on ns-&gt;queue before the disk is added, so a later failure - a concurr
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rf5w-wp84-mh25
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-rf5w-wp84-mh25" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-udp: fix potential use-after...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-74705#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-74705#findings</guid>
-      <pubDate>Sat, 22 Aug 2026 18:30:29 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: udp: fix potential use-after-free in tunnel segmentation __skb_udp_tunnel_segment() gets the UDP header before ensuring the tunnel header is in the skb head. If the pull reallocates skb-&gt;head, the saved UDP header pointer is no longer valid. Get the UDP header after the pull to avoid a potential use-after-free.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rcm8-q4cm-988v
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-rcm8-q4cm-988v" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-net: gro: fix double...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-68136#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-68136#findings</guid>
-      <pubDate>Mon, 10 Aug 2026 15:33:37 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: net: gro: fix double aggregation of flush-marked skbs Commit 0ab03f353d36 ("net-gro: Fix GRO flush when receiving a GSO packet.") added a flush check to skb_gro_receive(), but skb_gro_receive_list() lacks the same validation. As a result, packets marked with NAPI_GRO_CB(skb)-&gt;flush may still be re-aggregated. This allows already-GRO'd packets with existing frag_list to be re-aggregated into a new GRO session, corrupting the frag_list chain structure. When skb_segment() attempts to unpack these malformed packets, it encounters invalid state and triggers a kernel panic. Scenario (Tethering/Device forwarding): 1. Driver: Generated aggregated packet P1 via LRO with frag_list 2. Dev A: Receives aggregated fraglist packet and flush flag set 3. Dev A: Re-enters GRO, skb_gro_receive_list() is called 4. Missing flush check allows
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-p4gp-483j-wr28
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-p4gp-483j-wr28" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-inet: RAW sockets using...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-46266#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-46266#findings</guid>
-      <pubDate>Wed, 03 Jun 2026 18:33:13 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: inet: RAW sockets using IPPROTO_RAW MUST drop incoming ICMP Yizhou Zhao reported that simply having one RAW socket on protocol IPPROTO_RAW (255) was dangerous. socket(AF_INET, SOCK_RAW, 255); A malicious incoming ICMP packet can set the protocol field to 255 and match this socket, leading to FNHE cache changes. inner = IP(src="192.168.2.1", dst="8.8.8.8", proto=255)/Raw("TEST") pkt = IP(src="192.168.1.1", dst="192.168.2.1")/ICMP(type=3, code=4, nexthopmtu=576)/inner "man 7 raw" states: A protocol of IPPROTO_RAW implies enabled IP_HDRINCL and is able to send any IP protocol that is specified in the passed header. Receiving of all IP protocols via IPPROTO_RAW is not possible using raw sockets. Make sure we drop these malicious packets.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3vgg-pc24-vv5m
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-3vgg-pc24-vv5m" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-nfsd: preflight SEQUENCE...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-99362#findings</guid>
-      <pubDate>Thu, 19 Nov 2026 15:31:22 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: nfsd: preflight SEQUENCE replies before accepting a slot nfsd4_sequence() narrows the reply buffer to the session's cached reply limit before it accepts the slot seqid. A client may negotiate ca_maxresponsesize_cached down to NFSD_MIN_HDR_SEQ_SZ, and nfsd4_alloc_slot() then gives every slot a zero-length sl_data[]. A COMPOUND tag can fill that narrowed buffer until it holds the SEQUENCE opcode but not the status word that follows. nfsd4_encode_operation() returns without running nfsd4_encode_sequence(), so cstate.data_offset stays zero. It leaves op-&gt;status at nfs_ok as well, so the COMPOUND is treated as having succeeded. nfsd4_store_cache_entry() declines to cache a lone SEQUENCE that returned an error. That test reads the status the operation reported, so it passes here. The copy starts at offset zero and takes the wh
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cvg6-q922-q66p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-cvg6-q922-q66p" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-ipv4: free inet_opt and...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-98432#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-98432#findings</guid>
-      <pubDate>Thu, 15 Oct 2026 18:32:33 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: ipv4: free inet_opt and ireq_opt after an RCU grace period tcp_v4_syn_recv_sock() transfers ownership of ireq-&gt;ireq_opt to the child socket (newinet-&gt;inet_opt) without copying it. Another cpu can concurrently process a retransmitted SYN for the same request socket, and send a SYNACK from tcp_check_req(). tcp_v4_send_synack() and inet_csk_route_req() read ireq-&gt;ireq_opt under rcu_read_lock() only, and ip_build_and_send_pkt() and ip_options_build() then read opt-&gt;optlen twice. Note that the SYNACK timer itself is not an issue: it holds a reference on its request socket, and inet_csk_reqsk_queue_drop() calls timer_delete_sync() before the child can be freed. Since commit 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table"), request sockets are processed without holding the listener lock, so nothing prevents
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qp6h-4hvh-qqqc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qp6h-4hvh-qqqc" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-inet: frags: publish queues...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-74662#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-74662#findings</guid>
-      <pubDate>Sat, 22 Aug 2026 18:30:28 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: inet: frags: publish queues before arming timer inet_frag_create() arms the fragment queue timer before inserting the queue into the fqdir rhashtable. If the namespace fragment timeout is zero or negative, the timer can run before the queue is published. The timer callback then marks the queue complete, tries to remove a node that is not in the hash table yet, and drops the anticipated hash reference. Creation can subsequently publish the completed queue without restoring that reference, leaving a stale hash node after the caller drops the remaining reference. Publish the queue first and arm the timer while holding the queue lock. This makes timer expiry wait until the queue is visible in the hash table, so inet_frag_kill() can remove the node and balance the hash reference.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-92r4-fqr3-4rrc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-92r4-fqr3-4rrc" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-netfilter: nf_conntrack_sip:...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-74569#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-74569#findings</guid>
-      <pubDate>Sat, 15 Aug 2026 15:30:36 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: netfilter: nf_conntrack_sip: widen NAT rewrite delta to s32 in sip_help_tcp() sip_help_tcp() stores the size change of each NAT-rewritten SIP message in s16 diff and accumulates it in s16 tdiff, but a single message can grow by more than S16_MAX while the packet stays under the 65535 enlarge_skb() limit: nf_nat_sip() rewrites every matching URI, and a long Contact list expands the message by tens of kilobytes. diff then wraps, and "datalen = datalen + diff - msglen" yields a huge unsigned datalen, so the next iteration's ct_sip_get_header() reads past the linearized skb tail. Widen diff, tdiff and the seq_adjust hook to s32. Both are bounded by the 65535 byte packet limit, and the seqadj core is already s32 (nf_ct_seqadj_set() takes s32), so no previously accepted input is rejected. BUG: KASAN: use-after-free in ct_sip_g
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jjgj-x6vq-56wx
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-jjgj-x6vq-56wx" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-net: bridge: stop fast-leave...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-74480#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-74480#findings</guid>
-      <pubDate>Sat, 15 Aug 2026 15:30:34 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: net: bridge: stop fast-leave after deleting a port group br_multicast_leave_group() iterates mp-&gt;ports with pp = &amp;p-&gt;next in its fast-leave path. After br_multicast_del_pg() removes p, continuing the loop advances pp through the deleted entry. If multicast-to-unicast was enabled, the bridge can hold multiple port groups for the same port and group with different source MAC addresses. Once multicast-to-unicast is disabled, br_port_group_equal() matches those entries by port only. A fast leave can then delete one entry and continue from its stale next pointer, leaving mp-&gt;ports pointing at a deleted port group. Fast leave only needs to remove one matching port group. Break after br_multicast_del_pg() so the loop stops before dereferencing the removed entry.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-98rv-7h6m-5q72
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-98rv-7h6m-5q72" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-ipv4: igmp: Fix potential...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-72323#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-72323#findings</guid>
-      <pubDate>Sat, 15 Aug 2026 06:32:20 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: ipv4: igmp: Fix potential UAF in igmp_gq_start_timer() A race condition exists between device teardown (inetdev_destroy) and incoming IGMP query processing (igmp_rcv), leading to a Use-After-Free in the IGMP timer callback. During device destruction, inetdev_destroy() drops the primary reference to in_device, which can drop its refcount to 0. The actual freeing of in_device memory is deferred via RCU (using call_rcu()). Concurrently, igmp_rcv() runs under RCU read lock and obtains the in_device pointer. Because the memory is RCU-protected, CPU-0 can safely dereference in_device even if its refcount has hit 0. However, if CPU-0 calls igmp_gq_start_timer() and re-arms the timer, it attempts to acquire a reference using in_dev_hold(). This increments the refcount from 0 to 1, triggering a "refcount_t: addition on 0" warning
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-ghfh-7xfw-63jp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-ghfh-7xfw-63jp" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-locking/rt: Fix the...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-72069#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-72069#findings</guid>
-      <pubDate>Sat, 15 Aug 2026 06:32:11 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: locking/rt: Fix the incorrect RCU protection in rt_spin_unlock() rt_spin_unlock() releases the RCU protection before unlocking the lock. That opens the door for the following UAF scenario: T1 T2 spin_lock(&amp;p-&gt;lock); rcu_read_lock(); invalidate(p); p = rcu_dereference(ptr); rcu_assign_pointer(ptr, NULL); if (!p) return; spin_unlock(&amp;p-&gt;lock); spin_lock(&amp;p-&gt;lock) lock(&amp;lock-&gt;lock); rcu_read_lock(); kfree_rcu(p); rcu_read_unlock(); .... spin_unlock(&amp;p-&gt;lock) rcu_read_unlock(); // Ends grace period rcu_do_batch() kfree(p); UAF -&gt; rt_mutex_cmpxchg_release(&amp;lock-&gt;lock...) Regular spinlocks keep preemption disabled accross the unlock operation, which provides full RCU protection, but the RT substitution fails to resemble that. Same applies for the rwlock substitution. Move the rcu_read_unlock() invocation past the unlock operat
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mgq9-4f63-hxm9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-mgq9-4f63-hxm9" type="text/html" />
-    </item>
-    <item>
-      <title>Mbed TLS before 3.0.1 has a double free in certain out-of-memory conditions, as demonstrated by an mbedtls_ssl_set_session() failure.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2021-44732#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2021-44732#findings</guid>
-      <pubDate>Mon, 20 Dec 2021 08:15:06 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Mbed TLS before 3.0.1 has a double free in certain out-of-memory conditions, as demonstrated by an mbedtls_ssl_set_session() failure.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2021-44732
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2021-44732" type="text/html" />
-    </item>
-    <item>
-      <title>zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only appli</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2022-37434#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2022-37434#findings</guid>
-      <pubDate>Fri, 05 Aug 2022 07:15:07 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: zlib through 1.2.12 has a heap-based buffer over-read or buffer overflow in inflate in inflate.c via a large gzip header extra field. NOTE: only applications that call inflateGetHeader are affected. Some common applications bundle the affected zlib source code but may be unable to call inflateGetHeader (e.g., see the nodejs/node reference).
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-37434
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-37434" type="text/html" />
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-jwj7-74jh-p5c4" type="text/html" />
     </item>
   </channel>
 </rss>
