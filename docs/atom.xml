@@ -8,7 +8,423 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-11T00:36:13Z</atom:updated>
+  <atom:updated>2026-12-12T03:30:39Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-150514#findings</atom:id>
+    <atom:title>Wollomatic socket-proxy 1.8.0 before 1.13.0 contains an incorrect authorization vulnerability...</atom:title>
+    <atom:published>2026-12-12T01:17:12Z</atom:published>
+    <atom:updated>2026-12-12T03:30:39Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-150514#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-7qjq-9c3g-cc8m" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6 (v3.1)
+
+Summary: Wollomatic socket-proxy 1.8.0 before 1.13.0 contains an incorrect authorization vulnerability that allows permitted clients to bypass the -allowbindmountfrom restriction because checkBindMountRestrictions inspects only versioned Docker API paths. Attackers can send unversioned POST /containers/create requests, bind-backed named volumes, VolumesFrom, or unparseable JSON bodies to mount host directories and read or modify host files.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-7qjq-9c3g-cc8m
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-qw8j-4xj7-6f28#findings</atom:id>
+    <atom:title>convex: DNS rebinding can execute code on a developer’s computer in anonymous mode</atom:title>
+    <atom:published>2026-12-12T00:40:34Z</atom:published>
+    <atom:updated>2026-12-12T00:40:37Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-qw8j-4xj7-6f28#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qw8j-4xj7-6f28" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary **Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.** In `convex` 1.41.0 to 1.47.0, the local dashboard that `npx convex dev` serves in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) was vulnerable to DNS rebinding. A malicious website could read the deployment's admin key from the dashboard server, then deploy code to the local deployment and run it on the developer's computer. Convex cloud deployments, self-hosted deployments and local deployments of logged-in users are not affected. **We strongly recommend updating to `convex@1.48.0` or later.** ## Details In anonymous mode, the CLI starts an HTTP server on `127.0.0.1` (port 6790 by default) that serves the dashboard. The dashboard gets the deployment's URL and admin key from the endpoint `/api/current_deployment` of the same server: https://github.com/convex/convex-backe
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qw8j-4xj7-6f28
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-p8mc-r577-q897#findings</atom:id>
+    <atom:title>convex: Cross-origin exposure of anonymous deployment keys enables local code execution</atom:title>
+    <atom:published>2026-12-12T00:38:49Z</atom:published>
+    <atom:updated>2026-12-12T00:38:51Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-p8mc-r577-q897#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-p8mc-r577-q897" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary **Fix: update to `convex@1.48.0` or later and restart `npx convex dev`.** From `convex` 1.22.0 to 1.40.0, `npx convex dev` in anonymous mode (including [agent mode](https://docs.convex.dev/cli/agent-mode)) started a local HTTP server that returned the URL and admin key of every anonymous deployment, with `Access-Control-Allow-Origin: *`. Any website visited while it ran could read the admin keys with a single `fetch`, deploy code to the local deployment, and run that code on the developer's computer. Convex cloud deployments and self-hosted deployments are not affected. `convex@1.41.0` partially fixed this issue, but versions 1.41.0 to 1.47.0 are still exposed through DNS rebinding ([GHSA-qw8j-4xj7-6f28](https://github.com/convex/convex-backend/security/advisories/GHSA-qw8j-4xj7-6f28)). **We strongly recommend updating to `convex@1.48.0` or later.** ## Details In anonymous mod
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p8mc-r577-q897
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-hmvv-g278-4x95#findings</atom:id>
+    <atom:title>Convex-dev/auth: Account takeover via verification-code brute force</atom:title>
+    <atom:published>2026-12-12T00:16:36Z</atom:published>
+    <atom:updated>2026-12-12T00:16:40Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-hmvv-g278-4x95#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-hmvv-g278-4x95" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: ### Summary **We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.** `@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthenticated attacker can sign in as another user of the application by performing a brute-force attack. Applications that use email or phone verification codes in any form (OTP sign-in, email verification, or password reset) should update. Not every configuration is exploitable, but the distinction depends on implementation details that we will publish with the full advisory, so we recommend that all users update rather than assess their configuration. Full details and a proof of concept will be published 30 days after this advisory. ### Details Withheld until the 30-day update. ### Proof of concept Withheld until the 30-day update. ### Impact Full acc
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hmvv-g278-4x95
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-g8h8-gjm6-rcx9#findings</atom:id>
+    <atom:title>Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</atom:title>
+    <atom:published>2026-12-12T00:11:41Z</atom:published>
+    <atom:updated>2026-12-12T00:11:45Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-g8h8-gjm6-rcx9#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g8h8-gjm6-rcx9" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/536 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 8.1 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** x86, x64, Arm64 ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed sep
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g8h8-gjm6-rcx9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139922#findings</atom:id>
+    <atom:title>msquic: Remote pre-auth QUIC path-compaction UAF leading to SYSTEM DoS</atom:title>
+    <atom:published>2026-12-12T00:11:37Z</atom:published>
+    <atom:updated>2026-12-12T00:11:40Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139922#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-cq3q-3qc2-2cpx" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cq3q-3qc2-2cpx
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-3422-566c-6jgv#findings</atom:id>
+    <atom:title>d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter</atom:title>
+    <atom:published>2026-12-11T23:39:20Z</atom:published>
+    <atom:updated>2026-12-11T23:39:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-3422-566c-6jgv#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3422-566c-6jgv" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-gwvv-rr68-cmv6](https://github.com/directus/directus/security/advisories/GHSA-gwvv-rr68-cmv6). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #527, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary A single unauthenticated `GET` request to the Directus items API can crash the Node.js process and keep it down. The `deep` query parameter, when supplied as a JSON string, is parsed and its keys are used to build an object path that is written with a prototype-walking setter, with no validation of the key names. A crafted payload uses inherited built-in method names (rather than `__proto__`, `constructor`, or `prototype`) to corrupt a shared JavaScript built-in. Directus later invokes that built-in in its logging path, which now throws outside any request handler and terminates the server. The instance stays down until it is 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3422-566c-6jgv
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-vj8w-6ggc-jp53#findings</atom:id>
+    <atom:title>d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints</atom:title>
+    <atom:published>2026-12-11T23:35:14Z</atom:published>
+    <atom:updated>2026-12-11T23:35:17Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-vj8w-6ggc-jp53#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-vj8w-6ggc-jp53" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-xw72-c69j-h2rj](https://github.com/directus/directus/security/advisories/GHSA-xw72-c69j-h2rj). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #529, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary Directus exposed the utility endpoints `POST /utils/hash/generate` and `POST /utils/hash/verify` to unauthenticated callers. The verify endpoint validated a caller-supplied Argon2 hash directly. Because Argon2 reads its cost parameters (memory, iterations, parallelism) from the encoded hash string, an unauthenticated attacker could supply a hash with very high cost parameters and force the server to perform an expensive verification for each request. ### Impact An unauthenticated attacker can trigger high-cost password-verification work with a small number of requests. Because each verification can be configured to allocate a 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-vj8w-6ggc-jp53
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-x6rf-prwv-q8pp#findings</atom:id>
+    <atom:title>d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions</atom:title>
+    <atom:published>2026-12-11T23:34:40Z</atom:published>
+    <atom:updated>2026-12-11T23:34:43Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-x6rf-prwv-q8pp#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-x6rf-prwv-q8pp" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: &gt; Port of upstream [GHSA-7vcx-mhxq-9j96](https://github.com/directus/directus/security/advisories/GHSA-7vcx-mhxq-9j96). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #530, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary Denial of service on `GET /assets/&lt;id&gt;` in Directus. The transform-eligibility check in `AssetsService.getAsset` validates only the source image's stored dimensions against `ASSETS_TRANSFORM_IMAGE_MAX_DIMENSION` (default `6000`). The user-supplied target dimensions in the `width` and `height` query parameters are passed to Sharp's resize operation with no equivalent cap, so a tiny source image can be transformed into a very large raster, materialising a gigabyte-scale RGBA pixel buffer per request. On deployments that have configured any of the four `directus_settings` branding-image fields (`project_logo`, `public_background`
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-x6rf-prwv-q8pp
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</atom:id>
+    <atom:title>unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</atom:title>
+    <atom:published>2026-12-07T22:12:24Z</atom:published>
+    <atom:updated>2026-12-11T23:33:40Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-2756-j7rr-9464" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory ("Path T
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2756-j7rr-9464
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-xgmw-vgg5-rr4v#findings</atom:id>
+    <atom:title>Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability</atom:title>
+    <atom:published>2026-12-11T22:35:41Z</atom:published>
+    <atom:updated>2026-12-11T22:35:44Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-xgmw-vgg5-rr4v#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-xgmw-vgg5-rr4v" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/535 ## CVSS Details - **Version:** 3.1 - **Severity:** Critical - **Score:** 9.8 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** x86, x64, Arm64 ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xgmw-vgg5-rr4v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</atom:id>
+    <atom:title>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-12-08T18:37:29Z</atom:published>
+    <atom:updated>2026-12-11T22:35:14Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g4r6-w5jw-q3j6" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-4jrm-58g5-fxfv. This link is maintained to preserve external references. ### Original Description Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g4r6-w5jw-q3j6
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-g5c8-w9fp-h5vm#findings</atom:id>
+    <atom:title>convex-helpers stream and paginator cursors can bypass index range constraints</atom:title>
+    <atom:published>2026-12-11T22:28:20Z</atom:published>
+    <atom:updated>2026-12-11T22:28:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-g5c8-w9fp-h5vm#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g5c8-w9fp-h5vm" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with. When such a cursor falls outside the declared range (for example `q.eq("userId", …)`), the helper may execute queries that escape that range. These cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand. We rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g5c8-w9fp-h5vm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-95858#findings</atom:id>
+    <atom:title>CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)</atom:title>
+    <atom:published>2026-12-11T22:26:20Z</atom:published>
+    <atom:updated>2026-12-11T22:26:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-95858#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: ### Summary @circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network  -  but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools  -  including run_pipeline, which accepts arbitrary pipeline YAML  -  using the server's org PAT, yielding code execution in the org's CI with access 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xv5j-cwgj-22r4
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-95857#findings</atom:id>
+    <atom:title>CircleCI MCP Server: Path Traversal / Arbitrary File Write</atom:title>
+    <atom:published>2026-12-11T22:23:03Z</atom:published>
+    <atom:updated>2026-12-11T22:23:05Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-95857#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-4pxc-9x5p-39fc" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
+
+Summary: ### Impact The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user  -  potentiall
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-4pxc-9x5p-39fc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-150315#findings</atom:id>
+    <atom:title>Incus from 6.0.0 before 6.0.8 contains a configuration injection vulnerability that allows...</atom:title>
+    <atom:published>2026-12-11T21:32:39Z</atom:published>
+    <atom:updated>2026-12-11T21:32:48Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-150315#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-pj4r-7x7q-wmx4" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: Incus from 6.0.0 before 6.0.8 contains a configuration injection vulnerability that allows restricted clients to inject liblxc directives by placing line breaks in instance configuration keys or values. Attackers can embed line feeds or carriage returns in linux.sysctl.*, environment.*, or limits.kernel.* entries to add hooks that run as unconfined root on the host at container start.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-pj4r-7x7q-wmx4
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings</atom:id>
+    <atom:title>Delegated django CMS administrators can take over superuser accounts</atom:title>
+    <atom:published>2026-12-09T00:46:30Z</atom:published>
+    <atom:updated>2026-12-11T21:22:04Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-vwcw-r26r-22cc#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-vwcw-r26r-22cc" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.2 (v3.1)
+
+Summary: ## Summary When the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the "Users (page)" admin, and then log in as that superuser. This converts a scoped, delegated administrator into a full site administrator. ## Details django-cms builds a delegation hierarchy on top of Django's admin. `PageUserAdmin` restricts what a delegated administrator may see and do to the set of *subordinate* users returned by `cms.utils.permissions.get_subordinate_users()`. That function had no notion of superusers being off-limits. At the top of the hierarchy it returned every user in the system: ```python # cms/utils/permissions.py (before the fix) if user_level == ROOT_USER_LEVEL: return get_user_model().objects.all() # includes superusers ``` `ROOT_USER_LEVEL` is reached by any us
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-vwcw-r26r-22cc
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-fw62-xhrf-f94v#findings</atom:id>
+    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</atom:title>
+    <atom:published>2026-12-08T18:37:46Z</atom:published>
+    <atom:updated>2026-12-11T20:41:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-fw62-xhrf-f94v#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-fw62-xhrf-f94v" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-cq3q-3qc2-2cpx. This link is maintained to preserve external references. ### Original Description Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fw62-xhrf-f94v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85710#findings</atom:id>
+    <atom:title>middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass</atom:title>
+    <atom:published>2026-12-11T17:59:31Z</atom:published>
+    <atom:updated>2026-12-11T17:59:36Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85710#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qh3v-q696-68m4" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary The `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials. ### Details **Vulnerable function  -  `index.js:20–34`** ```js function fastHashEndpoints (endpoints) { if (!Array.isArray(endpoints) || endpoints.length === 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qh3v-q696-68m4
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85998#findings</atom:id>
+    <atom:title>sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients</atom:title>
+    <atom:published>2026-12-11T17:58:38Z</atom:published>
+    <atom:updated>2026-12-11T17:58:40Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85998#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g5mh-6738-qgh9" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary A validating sdns instance (dnssec = "on") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries  -  which, per DNSSEC, must receive SERVFAIL. The effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it. ### Affected version - Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image). ### PoC Minimal validating config sdns.conf: ``` bind = ":53" dnssec = "on" # root trust anchors auto-bootstrap on first start ``` Start a fresh instance (cold cache): ``` docker run --rm
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-g5mh-6738-qgh9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85997#findings</atom:id>
+    <atom:title>sdns: Ghost-domain attack with prefetch after parent delegation withdrawal</atom:title>
+    <atom:published>2026-12-11T17:54:42Z</atom:published>
+    <atom:updated>2026-12-11T17:54:46Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85997#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-mqfw-f48p-2vc8" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ## Summary There appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled. In a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child. The key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server. Generative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue. ## Tested version ```text sdns v1.7.2 go version: go1.26.5 p
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-mqfw-f48p-2vc8
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-67532#findings</atom:id>
+    <atom:title>FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`</atom:title>
+    <atom:published>2026-12-11T17:53:21Z</atom:published>
+    <atom:updated>2026-12-11T17:53:24Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-67532#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-hvvp-67p3-j379" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology  -  a token's own claimed issuer is always accepted  -  allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode. ### Details **Flaw 1  -  Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)** `verifyTransparentToken()` decodes the JWT payload *before
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hvvp-67p3-j379
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85276#findings</atom:id>
     <atom:title>Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata</atom:title>
@@ -549,426 +965,5 @@ Original advisory: https://github.com/advisories/GHSA-qfp8-2jpp-4qjr
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128145#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-10T01:42:20Z</atom:published>
-    <atom:updated>2026-12-10T01:42:26Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128145#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-jhxf-6qff-p2jg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Validating crafted JSON or CBOR input can consume excessive CPU, allowing an unauthenticated attacker to cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/527 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone de
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jhxf-6qff-p2jg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-7rv9-x6r7-hp7m#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:35:36Z</atom:published>
-    <atom:updated>2026-12-10T01:40:31Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-7rv9-x6r7-hp7m#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7rv9-x6r7-hp7m" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-jhxf-6qff-p2jg. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7rv9-x6r7-hp7m
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136568#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-10T01:31:22Z</atom:published>
-    <atom:updated>2026-12-10T01:31:27Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136568#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-rqwp-67g9-2w53" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Quadratic error accumulation during ASP.NET Core validation can be triggered with crafted input to consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/544 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package version
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rqwp-67g9-2w53
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-hg6c-3fv5-jcfr#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:37:33Z</atom:published>
-    <atom:updated>2026-12-10T01:31:08Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-hg6c-3fv5-jcfr#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-hg6c-3fv5-jcfr" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-rqwp-67g9-2w53. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hg6c-3fv5-jcfr
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133293#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability</atom:title>
-    <atom:published>2026-12-10T00:33:48Z</atom:published>
-    <atom:updated>2026-12-10T00:33:54Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133293#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-f3q6-ghr7-mw27" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Reusing a SocketAsyncEventArgs instance after SendPacketsAsync can leave stale buffer pointers, which can allow an attacker to execute code over a network. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/533 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 8.1 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries a
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-f3q6-ghr7-mw27
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-xfq5-5vpx-pmm3#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:36:57Z</atom:published>
-    <atom:updated>2026-12-10T00:32:51Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-xfq5-5vpx-pmm3#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xfq5-5vpx-pmm3" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-f3q6-ghr7-mw27. This link is maintained to preserve external references. ### Original Description Use after free in .NET allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xfq5-5vpx-pmm3
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-135499#findings</atom:id>
-    <atom:title>JSONPath Plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the...</atom:title>
-    <atom:published>2026-12-10T00:31:51Z</atom:published>
-    <atom:updated>2026-12-10T00:32:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-135499#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8hfp-hf9h-g4f4" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: JSONPath Plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the default safe evaluator that allows attackers who can supply JSONPath expressions to execute arbitrary JavaScript in the embedding Node.js process. Attackers can use a nested filter expression to obtain the Object constructor, retrieve Function through a property descriptor, install it as the RegExp Symbol.match handler, and trigger it through native string matching to run arbitrary code with the privileges of the host process.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8hfp-hf9h-g4f4
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings</atom:id>
-    <atom:title>A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a...</atom:title>
-    <atom:published>2026-12-08T12:30:46Z</atom:published>
-    <atom:updated>2026-12-10T00:31:29Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133354#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-vxwj-92r2-mjgg" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to match Kubernetes’ aggregation rules for the built-in `admin` and `edit` ClusterRoles. Kubernetes’ RBAC aggregation controller folds the CRD’s permissions into those cluster-scoped `edit` and `admin` ClusterRoles. As a result, a tenant who already holds namespace-scoped `edit` or `admin` in one of those namespaces can therefore inherit the aggregated permissions, including rights over the operator’s custom resources. A namespace tenant could therefore leverage those aggregated permissions to provision Custom Resources (that could otherwise not reach) and, in specific operators scenarios, use t
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-vxwj-92r2-mjgg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136572#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-10T00:27:26Z</atom:published>
-    <atom:updated>2026-12-10T00:27:31Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136572#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xvjv-g278-r2pg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. Blazor static server-side rendering client validation can retain unbounded data for attacker-controlled field names, allowing memory exhaustion. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/545 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-770 (Allocation of Resources Without Limits or Throttling) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed pack
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xvjv-g278-r2pg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-8pv9-hr23-qgx9#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:37:34Z</atom:published>
-    <atom:updated>2026-12-10T00:26:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-8pv9-hr23-qgx9#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8pv9-hr23-qgx9" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8pv9-hr23-qgx9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136580#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-10T00:22:11Z</atom:published>
-    <atom:updated>2026-12-10T00:22:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136580#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7r29-2rcm-vc52" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components. SignalR connections hosted in IIS in-process can be disrupted by an attacker, causing a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/546 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliveries are listed separately. ### .NET 11.0 - aff
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7r29-2rcm-vc52
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-prp7-g49j-8qgw#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:37:37Z</atom:published>
-    <atom:updated>2026-12-10T00:21:58Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-prp7-g49j-8qgw#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-prp7-g49j-8qgw" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references. ### Original Description Use after free in ASP.NET Core allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-prp7-g49j-8qgw
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133286#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-10T00:09:27Z</atom:published>
-    <atom:updated>2026-12-10T00:09:31Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133286#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8r59-977p-9r4v" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Hash flooding through crafted COSE_Sign1 header labels can consume excessive CPU and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/530 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-407 (Inefficient Algorithmic Complexity) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected package versions and fixed versions. These are independently versioned NuGet packages, n
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8r59-977p-9r4v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-gxr8-rrgx-433v#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:36:54Z</atom:published>
-    <atom:updated>2026-12-10T00:09:11Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-gxr8-rrgx-433v#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-gxr8-rrgx-433v" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-8r59-977p-9r4v. This link is maintained to preserve external references. ### Original Description Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gxr8-rrgx-433v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144411#findings</atom:id>
-    <atom:title>Hermes Agent Messaging gateway: any allowed chat user could run host shell commands through /goal gate add</atom:title>
-    <atom:published>2026-12-10T00:06:48Z</atom:published>
-    <atom:updated>2026-12-10T00:06:51Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144411#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-8hwc-9vw4-p6q9" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.2 (v3.1)
-
-Summary: ### Summary On a messaging gateway, any chat user allowed to talk to the agent could run shell commands as the Hermes process by adding a goal quality gate. `/goal gate add &lt;command&gt;` stored the sender's command, and the goal loop later ran it with `shell=True` in the gateway process itself, outside the configured terminal backend. No admin entry and no approval was needed. ### Details - `/goal gate add &lt;command&gt;` was accepted from any authorized sender on a messaging platform. With no `allow_admin_from` configured (the default), every allowed user had full slash-command access. - The command was saved on the goal as a quality gate. - At the next goal turn, `run_gate` in `hermes_cli/goals.py` executed it with `subprocess.run(command, shell=True, ...)` as a child of the gateway process. The terminal backend (`TERMINAL_ENV`: docker, ssh, modal, singularity) was not consulted. - The gate st
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-8hwc-9vw4-p6q9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-105519#findings</atom:id>
-    <atom:title>Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</atom:title>
-    <atom:published>2026-12-10T00:00:00Z</atom:published>
-    <atom:updated>2026-12-10T00:00:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-105519#findings" type="text/html" />
-    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    <atom:summary type="text">Severity: UNKNOWN
-
-Summary: Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-129311#findings</atom:id>
-    <atom:title>Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core</atom:title>
-    <atom:published>2026-12-09T22:54:18Z</atom:published>
-    <atom:updated>2026-12-09T22:54:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-129311#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7h2h-f5h3-mjg5" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: ### Summary In the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Function` constructor and runs code in the process that runs the enclave. This was confirmed with the full default pipeline at all four security levels (`STRICT`, `SECURE`, `STANDARD`, `PERMISSIVE`). ### Details All references are to v2.18.0. The engine attributes a callable to the realm of its innermost target, looking through Proxy and bound-function layers, and creates some objects on the callable's behalf in that realm: the resolving functions it passes to a `then` when a thenable is adopted, and the fallback prototype of `Reflect.construct`. The membrane proxied host functions directly and hande
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7h2h-f5h3-mjg5
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-129310#findings</atom:id>
-    <atom:title>Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core</atom:title>
-    <atom:published>2026-12-09T22:53:34Z</atom:published>
-    <atom:updated>2026-12-09T22:53:36Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-129310#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-j3v4-xfqw-7r96" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary On Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the enclave does, is that pattern. ### Details All references are to v2.18.0. V8 returns the same compiled functions for the same source text, and a `vm.Script` run in several contexts instantiates the same compiled functions in each. Once such a function has baseline code, a new closure of it in a later context is entered straight into that code. In V8 13.x, in builds without the V8 sandbox (which is what Node.js ships), a garbage collection that starts during that entry reads a stale register as a pointer and the process dies (`SIGSEGV` in `ClearStaleLeftTrimmedPointerVisitor`, below `Builtins_Bas
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-j3v4-xfqw-7r96
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</atom:id>
-    <atom:title>Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</atom:title>
-    <atom:published>2026-12-09T22:53:03Z</atom:published>
-    <atom:updated>2026-12-09T22:53:05Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3pfc-79r8-p8r7" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8 (v3.1)
-
-Summary: ### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3pfc-79r8-p8r7
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-3hmc-phch-vq53#findings</atom:id>
-    <atom:title>d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver</atom:title>
-    <atom:published>2026-12-09T22:46:27Z</atom:published>
-    <atom:updated>2026-12-09T22:46:30Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-3hmc-phch-vq53#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3hmc-phch-vq53" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: &gt; Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25. ## Summary The GraphQL specification permits a single query to repeat the same field multiple times using aliases, with each alias resolved independently by default. Directus did not deduplicate resolver invocations within a single request, meaning each alias triggered a full, independent execution of the underlying resolver. The health check resolver ran all backend checks (database connectivity, cache, storage writes, and SMTP verification) on every invocation. Combined with unauthenticated access to the system GraphQL endpoint, this allowed an attacker to amplify resource consumption significantly from a single HTTP request, exhausting the database connection p
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3hmc-phch-vq53
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Authentication &amp; authorization" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-95856#findings</atom:id>
-    <atom:title>CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner</atom:title>
-    <atom:published>2026-12-09T22:41:41Z</atom:published>
-    <atom:updated>2026-12-09T22:41:44Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-95856#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-m9x7-h9px-p447" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: ### Summary The run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that configuration. A caller who controls fileName can inject arbitrary shell that runs in the CircleCI job, under the server's CircleCI token. In the documented "Shared token (interim)" remote deployment mode, the server requires no authentication, so the caller can be an unauthenticated network client. ### Impact Remote command execution in the CircleCI runner of the configured account, reachable over the network with no credentials in the documented shared-token deployment. The injected shell runs with the server's CircleCI token ($CIRCLE_TOKEN) and every context/environment secret bound to the p
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m9x7-h9px-p447
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-95855#findings</atom:id>
-    <atom:title>CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT</atom:title>
-    <atom:published>2026-12-09T22:41:15Z</atom:published>
-    <atom:updated>2026-12-09T22:41:17Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-95855#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-jwj7-74jh-p5c4" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: ### Summary The local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent. ### Impact An attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage. ### Patches Fixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_HOS
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jwj7-74jh-p5c4
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
   </atom:entry>
 </atom:feed>
