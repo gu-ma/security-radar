@@ -8,7 +8,26 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-12T03:30:39Z</atom:updated>
+  <atom:updated>2026-12-12T18:32:07Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-77936#findings</atom:id>
+    <atom:title>Letta through 0.16.8 ships a compose.yaml that does not enable LETTA_SERVER_SECURE, so the...</atom:title>
+    <atom:published>2026-10-20T03:32:45Z</atom:published>
+    <atom:updated>2026-12-12T18:32:07Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-77936#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g524-hhf9-5x95" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Letta through 0.16.8 ships a compose.yaml that does not enable LETTA_SERVER_SECURE, so the password middleware is never added and all API routes are unauthenticated, and it exposes a superuser PostgreSQL port with default credentials. Remote attackers can execute arbitrary Python via POST /v1/tools/run, manage /v1/admin users, or run OS commands via COPY PROGRAM.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g524-hhf9-5x95
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-150514#findings</atom:id>
     <atom:title>Wollomatic socket-proxy 1.8.0 before 1.13.0 contains an incorrect authorization vulnerability...</atom:title>
@@ -945,25 +964,6 @@ Original advisory: https://github.com/advisories/GHSA-v6gj-8rrw-2vg5
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-qfp8-2jpp-4qjr#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:36:54Z</atom:published>
-    <atom:updated>2026-12-10T01:44:08Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-qfp8-2jpp-4qjr#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qfp8-2jpp-4qjr" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-v6gj-8rrw-2vg5. This link is maintained to preserve external references. ### Original Description Improper handling of length parameter inconsistency in .NET allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qfp8-2jpp-4qjr
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Denial of service" />
   </atom:entry>
 </atom:feed>
