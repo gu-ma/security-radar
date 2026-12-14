@@ -1,55 +1,55 @@
 {
-  "duration_seconds": 5.45,
+  "duration_seconds": 3.59,
   "failed": false,
-  "finished_at": "2026-12-13T04:27:37Z",
-  "last_run": "2026-12-13T04:27:32Z",
-  "last_successful_run": "2026-12-13T04:27:32Z",
+  "finished_at": "2026-12-14T03:47:10Z",
+  "last_run": "2026-12-14T03:47:07Z",
+  "last_successful_run": "2026-12-14T03:47:07Z",
   "message": "Source outages are displayed and do not erase older records.",
   "new_relevant_alerts": 0,
   "partial": false,
-  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/49066665626",
+  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/49207701582",
   "source_errors": [],
   "sources": {
     "cisa_kev": {
-      "consecutive_failures": 0,
-      "count": 5,
-      "error": "",
-      "error_type": "",
-      "first_failure": "",
-      "last_attempt": "2026-12-13T04:27:32Z",
-      "last_success": "2026-12-13T04:27:32Z",
-      "state": "ok"
-    },
-    "github_advisories": {
-      "consecutive_failures": 0,
-      "count": 110,
-      "error": "",
-      "error_type": "",
-      "first_failure": "",
-      "last_attempt": "2026-12-13T04:27:32Z",
-      "last_success": "2026-12-13T04:27:32Z",
-      "state": "ok"
-    },
-    "nist_nvd": {
-      "consecutive_failures": 0,
-      "count": 35,
-      "error": "",
-      "error_type": "",
-      "first_failure": "",
-      "last_attempt": "2026-12-13T04:27:32Z",
-      "last_success": "2026-12-13T04:27:32Z",
-      "state": "ok"
-    },
-    "redhat_quay": {
       "consecutive_failures": 0,
       "count": 1,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-13T04:27:32Z",
-      "last_success": "2026-12-13T04:27:32Z",
+      "last_attempt": "2026-12-14T03:47:07Z",
+      "last_success": "2026-12-14T03:47:07Z",
+      "state": "ok"
+    },
+    "github_advisories": {
+      "consecutive_failures": 0,
+      "count": 64,
+      "error": "",
+      "error_type": "",
+      "first_failure": "",
+      "last_attempt": "2026-12-14T03:47:07Z",
+      "last_success": "2026-12-14T03:47:07Z",
+      "state": "ok"
+    },
+    "nist_nvd": {
+      "consecutive_failures": 0,
+      "count": 30,
+      "error": "",
+      "error_type": "",
+      "first_failure": "",
+      "last_attempt": "2026-12-14T03:47:07Z",
+      "last_success": "2026-12-14T03:47:07Z",
+      "state": "ok"
+    },
+    "redhat_quay": {
+      "consecutive_failures": 0,
+      "count": 0,
+      "error": "",
+      "error_type": "",
+      "first_failure": "",
+      "last_attempt": "2026-12-14T03:47:07Z",
+      "last_success": "2026-12-14T03:47:07Z",
       "state": "ok"
     }
   },
-  "stored_records": 2450
+  "stored_records": 2459
 }
