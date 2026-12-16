@@ -8,7 +8,106 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-16T00:31:47Z</atom:updated>
+  <atom:updated>2026-12-16T20:49:50Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings</atom:id>
+    <atom:title>Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to p</atom:title>
+    <atom:published>2024-04-10T19:15:49Z</atom:published>
+    <atom:updated>2026-12-16T20:49:50Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6
+
+Summary: Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2024-3157
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-66455#findings</atom:id>
+    <atom:title>LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py</atom:title>
+    <atom:published>2026-09-18T17:03:56Z</atom:published>
+    <atom:updated>2026-12-16T20:17:46Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-66455#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-2vh9-42vm-xmv2" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ## Summary LMDeploy's PyTorch DistServe/PD-disaggregation control plane used `recv_pyobj()` to deserialize messages received through a ZeroMQ PULL socket. PyZMQ implements `recv_pyobj()` using Python pickle deserialization, which can execute arbitrary code while reconstructing an object. The peer address used by the receiver was supplied through the `POST /distserve/p2p_connect` HTTP endpoint. An attacker who could reach an affected DistServe API server could cause the server to connect to an attacker-controlled ZeroMQ endpoint and deserialize a crafted pickle payload. API-key authentication is not enabled unless the operator explicitly configures it. As a result, affected DistServe deployments without API keys allowed unauthenticated remote code execution with the privileges of the LMDeploy serving process. This issue affects the PyTorch backend when PD-disaggregation/DistServe is enabl
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2vh9-42vm-xmv2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="AI &amp; ML tooling" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-61500#findings</atom:id>
+    <atom:title>Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic...</atom:title>
+    <atom:published>2026-07-13T18:30:54Z</atom:published>
+    <atom:updated>2026-12-16T19:29:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-61500#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-xxrm-3f86-v97j" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xxrm-3f86-v97j
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Supply chain" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140097#findings</atom:id>
+    <atom:title>Vite Improper Encoding or Escaping of Output Vulnerability</atom:title>
+    <atom:published>2026-11-30T23:17:24Z</atom:published>
+    <atom:updated>2026-12-16T17:26:42Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140097#findings" type="text/html" />
+    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
+
+Summary: ### Summary By sending an HTTP request to the dev server, a arbitrary code execution was possible. ### Impact Only apps that match the following condition are affected: - explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host)) ### Details Vite's resolver plugin has `__vite-browser-external:&lt;suffix&gt;` virtual module and `__vite-optional-peer-dep:&lt;suffix&gt;` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `&lt;suffix&gt;` can be any value, so any code was able to be injected in those modules. Since Vite trusts the module code, there was two problems with this injection. First, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/t
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-55255#findings</atom:id>
+    <atom:title>Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow</atom:title>
+    <atom:published>2026-06-19T21:16:46Z</atom:published>
+    <atom:updated>2026-12-16T12:22:24Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-55255#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qrpv-q767-xqq2" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.4 (v3.1)
+
+Summary: ## Summary Insecure Direct Object Reference (IDOR) vulnerability in `/api/v1/responses` endpoint allows an authenticated attacker to execute any flow belonging to another user by specifying the victim's flow ID in the request. ## Details The vulnerability exists in the `get_flow_by_id_or_endpoint_name` helper function in [`src/backend/base/langflow/helpers/flow.py` (lines 399-414)](https://github.com/langflow-ai/langflow/blob/v1.9.0/src/backend/base/langflow/helpers/flow.py#L399C1-L414C67). When a flow is accessed via UUID (flow_id), the function queries the database directly without verifying if the authenticated user owns that flow: ```python # src/backend/base/langflow/helpers/flow.py:399-414 async def get_flow_by_id_or_endpoint_name(flow_id_or_name: str, user_id: str | UUID | None = None) -&gt; FlowRead: async with session_scope() as session: try: flow_id = UUID(flow_id_or_name) # When 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qrpv-q767-xqq2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</atom:id>
     <atom:title>Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database...</atom:title>
@@ -26,6 +125,24 @@ Original advisory: https://github.com/advisories/GHSA-7982-752h-g78v
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142119#findings</atom:id>
+    <atom:title>ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of...</atom:title>
+    <atom:published>2026-12-07T09:30:29Z</atom:published>
+    <atom:updated>2026-12-15T21:31:20Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142119#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-r38c-jr6x-492v" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r38c-jr6x-492v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
   </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-1306#findings</atom:id>
@@ -851,119 +968,5 @@ Original advisory: https://github.com/advisories/GHSA-fw62-xhrf-f94v
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85710#findings</atom:id>
-    <atom:title>middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass</atom:title>
-    <atom:published>2026-12-11T17:59:31Z</atom:published>
-    <atom:updated>2026-12-11T17:59:36Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85710#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qh3v-q696-68m4" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
-
-Summary: ### Summary The `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element produce an identical cache key. When a consuming application calls `auth.unless()` twice under the same factory instance with such colliding arrays, the second call retrieves the stale router built for the first call. In the `unless` mode this causes the middleware wrapper to invoke `next()` instead of the protected middleware for routes that should be guarded, achieving a full authentication bypass over the network without any credentials. ### Details **Vulnerable function  -  `index.js:20–34`** ```js function fastHashEndpoints (endpoints) { if (!Array.isArray(endpoints) || endpoints.length === 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qh3v-q696-68m4
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85998#findings</atom:id>
-    <atom:title>sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients</atom:title>
-    <atom:published>2026-12-11T17:58:38Z</atom:published>
-    <atom:updated>2026-12-11T17:58:40Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85998#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g5mh-6738-qgh9" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A validating sdns instance (dnssec = "on") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subsequent CD=0 queries  -  which, per DNSSEC, must receive SERVFAIL. The effect is a DNSSEC downgrade / cache-poisoning primitive: on any resolver shared by more than one client, a client that sends CD=1 (or an attacker able to send queries to the resolver) can suppress DNSSEC validation for other clients who did not ask for it. ### Affected version - Confirmed on sdns 1.7.2 (tested via the c1982/sdns:1.7.2 image). ### PoC Minimal validating config sdns.conf: ``` bind = ":53" dnssec = "on" # root trust anchors auto-bootstrap on first start ``` Start a fresh instance (cold cache): ``` docker run --rm
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-g5mh-6738-qgh9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85997#findings</atom:id>
-    <atom:title>sdns: Ghost-domain attack with prefetch after parent delegation withdrawal</atom:title>
-    <atom:published>2026-12-11T17:54:42Z</atom:published>
-    <atom:updated>2026-12-11T17:54:46Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85997#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-mqfw-f48p-2vc8" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ## Summary There appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled. In a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset from the old child authoritative server and continued returning positive answers below the withdrawn child. The key observation is that the refresh/prefetch path did not go back to the parent authority to confirm that `loop.ghostzone.` was still delegated. Instead, SDNS reused the cached nameserver information for `loop.ghostzone.` and sent the refresh query to the former child server. Generative AI tools were used for lab automation and report drafting, but the behavior was manually verified in a Docker lab before writing this issue. ## Tested version ```text sdns v1.7.2 go version: go1.26.5 p
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-mqfw-f48p-2vc8
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-67532#findings</atom:id>
-    <atom:title>FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`</atom:title>
-    <atom:published>2026-12-11T17:53:21Z</atom:published>
-    <atom:updated>2026-12-11T17:53:24Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-67532#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-hvvp-67p3-j379" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ### Summary `verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology  -  a token's own claimed issuer is always accepted  -  allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode. ### Details **Flaw 1  -  Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)** `verifyTransparentToken()` decodes the JWT payload *before
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hvvp-67p3-j379
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85276#findings</atom:id>
-    <atom:title>Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata</atom:title>
-    <atom:published>2026-12-11T00:36:09Z</atom:published>
-    <atom:updated>2026-12-11T00:36:13Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85276#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xwg7-7579-vg67" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.7 (v3.1)
-
-Summary: ### Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - `api_key` - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the `braintrust` PyPI package, build, publishing process, LiteLLM, or Braintrust systems. When affected traces were sent to Braintrust, these values were transmitted and stored in customer traces. Users with access to the affected Braintrust project and traces may have been able to view them. The affected behavior was present when `wrap_litellm()` was fi
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-xwg7-7579-vg67
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Cloud &amp; identity" />
-    <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85273#findings</atom:id>
-    <atom:title>Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata</atom:title>
-    <atom:published>2026-12-11T00:35:49Z</atom:published>
-    <atom:updated>2026-12-11T00:35:52Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85273#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-h8xp-g5cq-35xw" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.7 (v3.1)
-
-Summary: ### Impact An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through `query({ options: { apiKey } })` to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process. The affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them. The affected behavior was present when `wrapClaudeAgentSDK()` was first released in `braintrust` version `0.4.0` on October 2, 2025 to npm. A deployment is affected when all of the following are true: 1. It uses the `braintrust` JavaScript SDK within: `&gt;=0.4.0, &lt;3.23.1`. 2. It instruments the Anthropic Claude Agent SDK through either: - `wrapClaudeAgentSDK()`, available beginning in `braintrust@0.4.0`; or - B
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-h8xp-g5cq-35xw
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Supply chain" />
   </atom:entry>
 </atom:feed>
