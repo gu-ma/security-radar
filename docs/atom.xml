@@ -8,7 +8,179 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-15T00:33:36Z</atom:updated>
+  <atom:updated>2026-12-16T00:31:47Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</atom:id>
+    <atom:title>Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database...</atom:title>
+    <atom:published>2026-12-15T22:19:24Z</atom:published>
+    <atom:updated>2026-12-16T00:31:47Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-7982-752h-g78v" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database Serverless (component: ADBS Docker Image). Supported versions that are affected are 26.9.4.1-26ai and 26.9.4.2. Easily exploitable vulnerability allows high privileged attacker with network access via Oracle Net to compromise Oracle Autonomous Database Serverless. While the vulnerability is in Oracle Autonomous Database Serverless, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Autonomous Database Serverless. CVSS 3.1 Base Score 9.1 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H).
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-7982-752h-g78v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-1306#findings</atom:id>
+    <atom:title>A remote code execution vulnerability exists when Azure DevOps Server (ADO) and Team Foundation Server (TFS) fail to validate input properly, aka 'Azu</atom:title>
+    <atom:published>2019-09-11T22:15:19Z</atom:published>
+    <atom:updated>2026-12-15T21:29:12Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2019-1306#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2019-1306" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: A remote code execution vulnerability exists when Azure DevOps Server (ADO) and Team Foundation Server (TFS) fail to validate input properly, aka 'Azure DevOps and Team Foundation Server Remote Code Execution Vulnerability'.
+
+Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2019-1306
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-1072#findings</atom:id>
+    <atom:title>A remote code execution vulnerability exists when Azure DevOps Server and Team Foundation Server (TFS) improperly handle user input, aka 'Azure DevOps</atom:title>
+    <atom:published>2019-07-15T19:15:17Z</atom:published>
+    <atom:updated>2026-12-15T21:17:36Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2019-1072#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2019-1072" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: A remote code execution vulnerability exists when Azure DevOps Server and Team Foundation Server (TFS) improperly handle user input, aka 'Azure DevOps Server and Team Foundation Server Remote Code Execution Vulnerability'.
+
+Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2019-1072
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-69154#findings</atom:id>
+    <atom:title>Coder VS Code extension allowed workspace settings to trigger command execution</atom:title>
+    <atom:published>2026-12-15T21:12:36Z</atom:published>
+    <atom:updated>2026-12-15T21:12:39Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-69154#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-9q2g-22gh-hmgg" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ### Impact The Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or `coder.tlsCertRefreshCommand`, which the extension later executed as shell commands. Other affected settings could redirect the Coder CLI binary or download source, inject CLI or SSH flags, replace TLS material, disable TLS verification, or change identity and credential-storage behavior. An attacker needs to convince a victim with the Coder extension installed to open a malicious workspace or repository. When the extension activates and reads the affected settings, attacker-controlled commands may execute with the victim user's privileges. The issue also applied to untrusted workspaces because the extension declared untrusted workspace supp
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9q2g-22gh-hmgg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings</atom:id>
+    <atom:title>A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TF</atom:title>
+    <atom:published>2018-11-15T19:29:00Z</atom:published>
+    <atom:updated>2026-12-15T19:39:45Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2018-8529" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TFS and Search services, aka "Team Foundation Server Remote Code Execution Vulnerability." This affects Team.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2018-8529
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</atom:id>
+    <atom:title>A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potentia</atom:title>
+    <atom:published>2025-12-10T09:15:47Z</atom:published>
+    <atom:updated>2026-12-15T19:18:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-14087" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potential code execution via a buffer-underflow in the GVariant parser when processing maliciously crafted input strings.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-14087
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings</atom:id>
+    <atom:title>Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`</atom:title>
+    <atom:published>2026-12-04T21:24:58Z</atom:published>
+    <atom:updated>2026-12-15T19:06:58Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-144409#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-mp7h-j8pr-w35w" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.3 (v3.1)
+
+Summary: ### Summary In vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the methods write into it: - With `'__proto__'`, all three methods write into `Object.prototype`. - With `'constructor'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into the global `Object`. A format with a key such as `keys` replaces `Object.keys`. - With the names of most other `Object.prototype` methods, such as `'toString'`, `mergeDateTimeFormat()` and `mergeNumberFormat()` write into those built-in functions. `setLocaleMessage()`, `setDateTimeFormat()` and `setNumberFormat()` do not write into built-in objects, but with `'__proto__'` they replace the prototype of the container: the `me
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-mp7h-j8pr-w35w
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-3jf7-33vc-hgf4#findings</atom:id>
+    <atom:title>network-ai: APSAdapter fail-open signature verification enables privilege escalation</atom:title>
+    <atom:published>2026-12-15T16:30:33Z</atom:published>
+    <atom:updated>2026-12-15T16:30:37Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-3jf7-33vc-hgf4#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3jf7-33vc-hgf4" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.6 (v3.1)
+
+Summary: ### Summary `APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer. ### Details `APSAdapter.verifyDelegation()` contains the following default implementation: ```ts // adapters/aps-adapter.ts:267-269 // Default: non-empty signature + valid depth = trusted // In production, replac
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3jf7-33vc-hgf4
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133315#findings</atom:id>
+    <atom:title>NVIDIA Cosmos for Linux contains a vulnerability where an attacker could cause a deserialization...</atom:title>
+    <atom:published>2026-12-15T15:31:20Z</atom:published>
+    <atom:updated>2026-12-15T15:31:25Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133315#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-j99m-8xw7-cr66" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: NVIDIA Cosmos for Linux contains a vulnerability where an attacker could cause a deserialization of untrusted data. A successful exploit of this vulnerability might lead to code execution, data tampering, information disclosure, and denial of service.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-j99m-8xw7-cr66
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Data exposure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-151973#findings</atom:id>
     <atom:title>Net-SNMP snmpd 5.10.pre2 before 5.10.rc2 contains a missing authorization vulnerability where...</atom:title>
@@ -793,177 +965,5 @@ Original advisory: https://github.com/advisories/GHSA-h8xp-g5cq-35xw
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-18407#findings</atom:id>
-    <atom:title>node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary...</atom:title>
-    <atom:published>2026-12-11T00:33:26Z</atom:published>
-    <atom:updated>2026-12-11T00:33:29Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-18407#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-cxfc-4f53-8588" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary options-object keys and, on macOS and Linux, join the resulting arguments into a command interpreted by a shell. An attacker who can cause a consuming application to pass an attacker-controlled options object can use shell metacharacters in an option name to execute commands with the Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cxfc-4f53-8588
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings</atom:id>
-    <atom:title>Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized...</atom:title>
-    <atom:published>2026-12-10T22:20:31Z</atom:published>
-    <atom:updated>2026-12-11T00:33:12Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g264-53f7-q3gv" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g264-53f7-q3gv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-82400#findings</atom:id>
-    <atom:title>OpenA2A AIM: Delegation verification does not enforce the signed expiry window (expired delegations verify as valid)</atom:title>
-    <atom:published>2026-12-11T00:32:17Z</atom:published>
-    <atom:updated>2026-12-11T00:32:20Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-82400#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-m735-6r63-9h7q" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ### Impact `verifyDelegation` and `verifyDelegationChain` in `@opena2a/aim-sdk` verified a delegation's Ed25519 signature, delegator-to-key identity binding, and scope narrowing, but never evaluated the delegation's signed `expiresAt` / `createdAt` window. As a result an **expired delegation still verified as valid**, and in a chain a **child delegation could remain valid after its parent had expired**. Applications relying on delegation verification to authorize agent-to-agent actions treated time-bounded authority as if it never expired. An actor holding a previously-legitimate but now-expired delegation could continue to pass verification indefinitely, and a sub-delegator could issue a child whose lifetime exceeded its parent's. `expiresAt` is part of the signed payload, so it cannot be forged  -  the flaw is solely that verification did not read it (a missing enforcement step, not a 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m735-6r63-9h7q
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-62981#findings</atom:id>
-    <atom:title>Bracex: Denial of Service via Omission of Empty Comma-Slot Counting</atom:title>
-    <atom:published>2026-12-11T00:29:07Z</atom:published>
-    <atom:updated>2026-12-11T00:29:10Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-62981#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-q3p5-v4g2-85hm" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary `bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`. An empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) is added to the output without incrementing the counter. Inputs that are small relative to common request-size limits can therefore cause `bracex.expand` and `bracex.iexpand` to have the following effects: - Return more results than `limit` permits, with unbounded memory use, - Terminate the Python process with a segmentation fault that cannot be caught by exception handling. The `limit` value does not prevent either behavior. Because empty slots are uncounted, the crash occurs at any `limit`, including the default and `limit=1`. An application that sets a strict `li
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-q3p5-v4g2-85hm
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-62980#findings</atom:id>
-    <atom:title>Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals</atom:title>
-    <atom:published>2026-12-11T00:28:31Z</atom:published>
-    <atom:updated>2026-12-11T00:28:34Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-62980#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-88pj-cgpg-492r" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary `bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`. The library gathers a run of literal characters by wrapping the partial result in a new generator for each character. A string that contains no braces, small relative to common request-size limits, causes `bracex.expand` and `bracex.iexpand` to have the following effects: - Raise `RecursionError` on input containing no braces, once the input length approaches the recursion limit (default ~1000), - Terminate the Python process with a segmentation fault that cannot be caught by exception handling if the application has raised its recursion limit. The `limit` value does not prevent either behavior: the input contains no braces, commas, or ranges,
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-88pj-cgpg-492r
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-77624#findings</atom:id>
-    <atom:title>Kargo: Privilege escalation via Generic Resource Creation API Endpoints</atom:title>
-    <atom:published>2026-12-11T00:25:37Z</atom:published>
-    <atom:updated>2026-12-11T00:25:43Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-77624#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xx8h-gw9m-m95p" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL
-
-Summary: ## Summary GHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo's project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they confer. That check lives in Kargo's dedicated Role-management layer. It is **not** reached by Kargo's generic resource endpoints -- `POST`/`PUT /v1beta1/resources` (backing `kargo create -f` and `kargo apply -f`) and their legacy gRPC equivalents -- which create and update raw Kubernetes RBAC resources directly. The generic endpoints authorize only the coarse standard verb (`create`/`update` on the resource _kind_) via the authorizing client, then perform the write with the Kargo API server's own, broadly-privileged credentials. This is the same condition GHSA-wp4p-hr79-q4g8 describes: the write is not performed as the requester, so Kubernetes' native escalation prevention (which evaluates the write
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-xx8h-gw9m-m95p
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-62678#findings</atom:id>
-    <atom:title>Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding</atom:title>
-    <atom:published>2026-12-11T00:24:15Z</atom:published>
-    <atom:updated>2026-12-11T00:24:18Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-62678#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-33x2-jv8j-4cxv" type="text/html" />
-    <atom:summary type="text">Severity: HIGH
-
-Summary: ### Summary The `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoint. Requires tricking the user into visiting a URL. The root cause for this issue is the server exposes a shell execution endpoint on localhost with no authentication  -  any client that can reach the port can execute arbitrary commands. CORS is enabled which prevents CSRF, but its still possible to reach this endpoint via DNS rebinding since Origin header is not checked. Add `Host` header validation as middleware applied to all incoming requests before routing. The rebinding attack depends on the browser using the attacker's domain as the `Host` header  -  rejecting anything other than `127.0.0.1` or `localhost` breaks the attack 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-33x2-jv8j-4cxv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-136570#findings</atom:id>
-    <atom:title>Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-11T00:19:08Z</atom:published>
-    <atom:updated>2026-12-11T00:19:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-136570#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-mr7c-36pq-2g89" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. Unbounded caching of JSON property names in System.Text.Json can exhaust memory and cause a denial of service. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/537 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 7.5 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-770 (Allocation of Resources Without Limits or Throttling) ## Affected Platforms - **Platforms:** Windows, Linux, macOS - **Architectures:** All ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and fixed package versions. Runtime and standalone deliv
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mr7c-36pq-2g89
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-6267-rq38-8fxf#findings</atom:id>
-    <atom:title>Duplicate Advisory: Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability</atom:title>
-    <atom:published>2026-12-08T18:37:33Z</atom:published>
-    <atom:updated>2026-12-11T00:18:49Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-6267-rq38-8fxf#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6267-rq38-8fxf" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-mr7c-36pq-2g89. This link is maintained to preserve external references. ### Original Description Allocation of resources without limits or throttling in .NET allows an unauthorized attacker to deny service over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6267-rq38-8fxf
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
   </atom:entry>
 </atom:feed>
