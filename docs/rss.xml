@@ -7,23 +7,210 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 17 Dec 2026 00:35:01 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 16:36:19 GMT</lastBuildDate>
     <item>
-      <title>An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</guid>
-      <pubDate>Wed, 16 Dec 2026 21:22:31 GMT</pubDate>
+      <title>Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</guid>
+      <pubDate>Tue, 15 Dec 2026 22:19:24 GMT</pubDate>
       <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
 
-Summary: An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.
+Summary: Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database Serverless (component: ADBS Docker Image). Supported versions that are affected are 26.9.4.1-26ai and 26.9.4.2. Easily exploitable vulnerability allows high privileged attacker with network access via Oracle Net to compromise Oracle Autonomous Database Serverless. While the vulnerability is in Oracle Autonomous Database Serverless, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Autonomous Database Serverless. CVSS 3.1 Base Score 9.1 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H).
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-7982-752h-g78v
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7982-752h-g78v" type="text/html" />
+    </item>
+    <item>
+      <title>AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthen</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155113#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155113#findings</guid>
+      <pubDate>Thu, 17 Dec 2026 16:19:01 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.3
+
+Summary: AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthenticated attackers to forge valid admin JSON Web Tokens when the SECRET environment variable is not configured. Attackers can use the publicly known hardcoded secret to sign admin-role JWTs and access the /api/config endpoint to steal stored service credentials, or invoke /api/system/update-container to trigger server-side docker exec() calls, resulting in full admin access, credential theft, and remote code execution in Docker deployments.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-155113
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155113" type="text/html" />
+    </item>
+    <item>
+      <title>A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-154890#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-154890#findings</guid>
+      <pubDate>Thu, 17 Dec 2026 15:34:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation as utilized by OpenShift Data Foundation. OLMv0 automatically aggregates permissions for operator-owned custom resources into default Kubernetes roles. A user granted an affected role through a namespace RoleBinding can create custom resources that trigger privileged actions by installed storage operators without sufficient authorization validation. Depending on the custom resource, an attacker can access sensitive storage secrets across namespaces, compromise volume snapshots, or escalate privileges to cluster administrator.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-xr4f-6q92-c7h2
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Privilege escalation</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xr4f-6q92-c7h2" type="text/html" />
+    </item>
+    <item>
+      <title>OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-154844#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-154844#findings</guid>
+      <pubDate>Thu, 17 Dec 2026 15:34:06 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule with a crafted IPv6 scope identifier to an NFS share, an authenticated project member may inject entries into the NFS exports of the machine serving the share (the manila-share manager host itself with the LVM driver), resulting in its entire root file system being exported read-write to any client and full root compromise of that machine. Only deployments running Python 3.9 or later with the LVM or generic share drivers, or out-of-tree drivers that write IP access rules into NFS export configuration, are affected.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hp98-xjqg-m8hv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-hp98-xjqg-m8hv" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+nvme: reject a controller...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-146045#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-146045#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 18:33:28 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: nvme: reject a controller type change on reinitialization nvme_init_identify() caches id-&gt;cntrltype on every initialization, and the Identify Controller data is read again on every reconnect. A fabrics controller that reported itself as an I/O controller on the first connect can therefore report itself as an administrative controller on a reconnect, after its namespaces are in use. nvme_init_ctrl_finish() then overrides queue_count to 1, so the transport skips I/O queue setup and the queues that error recovery freed are never reallocated, leaving queue-&gt;sock NULL. The controller is switched to LIVE anyway with the namespaces still present, and nvme_check_ready() lets any request through once the state is LIVE, so blk-mq dispatches to the freed queue: Oops: general protection fault, probably for non-canonical address 0xdf
 
 Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
 
-Original advisory: https://github.com/advisories/GHSA-6fvg-7q9g-wcf6
+Original advisory: https://github.com/advisories/GHSA-h948-hjg7-whfm
 
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6fvg-7q9g-wcf6" type="text/html" />
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h948-hjg7-whfm" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+xfrm: fix selector matching...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 18:33:25 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb-&gt;data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m5cp-6h8p-h8g9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m5cp-6h8p-h8g9" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+NFSv4/flexfiles: Hold a...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145952#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145952#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 18:33:05 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: NFSv4/flexfiles: Hold a device node reference for layoutstats encoding ff_layout_mirror_prepare_stats() records a stripe's device under i_lock, but the layoutstats/layoutreturn XDR encode runs later and dereferences the mirror's pinned device node (for the DS netaddr) with no reference of its own. Once a CHANGE notification can re-point the pinned node, that read becomes use-after-free. Take a node reference at prepare time and carry it with the stripe in a per-devinfo nfs4_ff_layoutstat_priv, released in ff_layout_free_layoutstats(). The priv entries live alongside the devinfo array: co-allocated for LAYOUTSTATS, an additional member of nfs4_flexfile_layoutreturn_args for LAYOUTRETURN.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5hv2-h2c3-fgvp
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-5hv2-h2c3-fgvp" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+xen/events: take xenbus...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145923#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145923#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 09:32:33 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.3 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xen/events: take xenbus device reference for events A concurrent spurious event for a device which is just being torn down might access the already freed per-device data when incrementing the spurious event counter. In order to avoid UAF, take a device reference when allocating a xenbus event and put the reference only when freeing the event. This is part of XSA-544.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-w867-jhmm-v8m9
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w867-jhmm-v8m9" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+usbip: clear actual_length...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-146174#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-146174#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 18:34:01 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.4 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: usbip: clear actual_length after a failed receive vhci_recv_ret_submit() receives the transfer buffer for an IN URB. When usbip_recv_xbuff() fails, it sets urb-&gt;status to -EPROTO and gives the URB back, but leaves urb-&gt;actual_length at the value supplied by the usbip peer. A malicious peer can set actual_length larger than transfer_buffer_length; usbfs then copies that many bytes from the kmalloc(transfer_buffer_length) buffer to userspace: BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0 Read of size 88 at addr ... copy_urb_data_to_user+0x36f/0x480 Clear actual_length on the failure path so the failed URB never carries a peer-controlled length. The URB is completed with -EPROTO and userspace observes a zero-length, failed transfer.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5p38-wxpr-6792
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-5p38-wxpr-6792" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+smb: client: retry writeback...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145989#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145989#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 18:33:16 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the 
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-j2pc-p785-8qxg
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-j2pc-p785-8qxg" type="text/html" />
+    </item>
+    <item>
+      <title>Improper control of generation of code ('code injection') in .NET Framework allows an...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:38:14 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-w9qr-77fg-vpph
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w9qr-77fg-vpph" type="text/html" />
     </item>
     <item>
       <title>Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to p</title>
@@ -41,6 +228,74 @@ Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2024-3157
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Applications</category>
       <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1
+
+Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133383
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133383" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1
+
+Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133382
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133382" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
+    </item>
+    <item>
+      <title>An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 21:22:31 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6fvg-7q9g-wcf6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6fvg-7q9g-wcf6" type="text/html" />
     </item>
     <item>
       <title>LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py</title>
@@ -136,23 +391,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Containers &amp; registries</category>
       <category>Supply chain</category>
       <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85466" type="text/html" />
-    </item>
-    <item>
-      <title>Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</guid>
-      <pubDate>Tue, 15 Dec 2026 22:19:24 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database Serverless (component: ADBS Docker Image). Supported versions that are affected are 26.9.4.1-26ai and 26.9.4.2. Easily exploitable vulnerability allows high privileged attacker with network access via Oracle Net to compromise Oracle Autonomous Database Serverless. While the vulnerability is in Oracle Autonomous Database Serverless, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Autonomous Database Serverless. CVSS 3.1 Base Score 9.1 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H).
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-7982-752h-g78v
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-7982-752h-g78v" type="text/html" />
     </item>
     <item>
       <title>Microsoft Windows Out-of-bounds Read Vulnerability</title>
@@ -387,24 +625,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-667v-p4hv-c6vx" type="text/html" />
-    </item>
-    <item>
-      <title>Improper control of generation of code ('code injection') in .NET Framework allows an...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:14 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-w9qr-77fg-vpph
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-w9qr-77fg-vpph" type="text/html" />
     </item>
     <item>
       <title>Flowise NodeVM sandbox escape via puppeteer allowlist - authenticated RCE and arbitrary file read via Chromium</title>
@@ -699,223 +919,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-p8mc-r577-q897" type="text/html" />
-    </item>
-    <item>
-      <title>Convex-dev/auth: Account takeover via verification-code brute force</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-hmvv-g278-4x95#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-hmvv-g278-4x95#findings</guid>
-      <pubDate>Sat, 12 Dec 2026 00:16:36 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ### Summary **We strongly recommend updating to `@convex-dev/auth@0.0.98` or later.** `@convex-dev/auth` from 0.0.25 up to 0.0.96 contains an authentication weakness in email and phone verification codes. In affected configurations, an unauthenticated attacker can sign in as another user of the application by performing a brute-force attack. Applications that use email or phone verification codes in any form (OTP sign-in, email verification, or password reset) should update. Not every configuration is exploitable, but the distinction depends on implementation details that we will publish with the full advisory, so we recommend that all users update rather than assess their configuration. Full details and a proof of concept will be published 30 days after this advisory. ### Details Withheld until the 30-day update. ### Proof of concept Withheld until the 30-day update. ### Impact Full acc
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hmvv-g278-4x95
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-hmvv-g278-4x95" type="text/html" />
-    </item>
-    <item>
-      <title>Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-g8h8-gjm6-rcx9#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-g8h8-gjm6-rcx9#findings</guid>
-      <pubDate>Sat, 12 Dec 2026 00:11:41 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/536 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 8.1 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** x86, x64, Arm64 ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed sep
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g8h8-gjm6-rcx9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g8h8-gjm6-rcx9" type="text/html" />
-    </item>
-    <item>
-      <title>msquic: Remote pre-auth QUIC path-compaction UAF leading to SYSTEM DoS</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-139922#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-139922#findings</guid>
-      <pubDate>Sat, 12 Dec 2026 00:11:37 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network. https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139922
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-cq3q-3qc2-2cpx
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-cq3q-3qc2-2cpx" type="text/html" />
-    </item>
-    <item>
-      <title>d9: Unauthenticated persistent Denial of Service via prototype pollution in the `deep` query parameter</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-3422-566c-6jgv#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-3422-566c-6jgv#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 23:39:20 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: &gt; Port of upstream [GHSA-gwvv-rr68-cmv6](https://github.com/directus/directus/security/advisories/GHSA-gwvv-rr68-cmv6). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #527, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary A single unauthenticated `GET` request to the Directus items API can crash the Node.js process and keep it down. The `deep` query parameter, when supplied as a JSON string, is parsed and its keys are used to build an object path that is written with a prototype-walking setter, with no validation of the key names. A crafted payload uses inherited built-in method names (rather than `__proto__`, `constructor`, or `prototype`) to corrupt a shared JavaScript built-in. Directus later invokes that built-in in its logging path, which now throws outside any request handler and terminates the server. The instance stays down until it is 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3422-566c-6jgv
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-3422-566c-6jgv" type="text/html" />
-    </item>
-    <item>
-      <title>d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-vj8w-6ggc-jp53#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-vj8w-6ggc-jp53#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 23:35:14 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: &gt; Port of upstream [GHSA-xw72-c69j-h2rj](https://github.com/directus/directus/security/advisories/GHSA-xw72-c69j-h2rj). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #529, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary Directus exposed the utility endpoints `POST /utils/hash/generate` and `POST /utils/hash/verify` to unauthenticated callers. The verify endpoint validated a caller-supplied Argon2 hash directly. Because Argon2 reads its cost parameters (memory, iterations, parallelism) from the encoded hash string, an unauthenticated attacker could supply a hash with very high cost parameters and force the server to perform an expensive verification for each request. ### Impact An unauthenticated attacker can trigger high-cost password-verification work with a small number of requests. Because each verification can be configured to allocate a 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vj8w-6ggc-jp53
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vj8w-6ggc-jp53" type="text/html" />
-    </item>
-    <item>
-      <title>d9: Denial of service via image-transform endpoint accepting unvalidated target dimensions</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-x6rf-prwv-q8pp#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-x6rf-prwv-q8pp#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 23:34:40 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: &gt; Port of upstream [GHSA-7vcx-mhxq-9j96](https://github.com/directus/directus/security/advisories/GHSA-7vcx-mhxq-9j96). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #530, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29. ## Summary Denial of service on `GET /assets/&lt;id&gt;` in Directus. The transform-eligibility check in `AssetsService.getAsset` validates only the source image's stored dimensions against `ASSETS_TRANSFORM_IMAGE_MAX_DIMENSION` (default `6000`). The user-supplied target dimensions in the `width` and `height` query parameters are passed to Sharp's resize operation with no equivalent cap, so a tiny source image can be transformed into a very large raster, materialising a gigabyte-scale RGBA pixel buffer per request. On deployments that have configured any of the four `directus_settings` branding-image fields (`project_logo`, `public_background`
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x6rf-prwv-q8pp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x6rf-prwv-q8pp" type="text/html" />
-    </item>
-    <item>
-      <title>unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-59972#findings</guid>
-      <pubDate>Mon, 07 Dec 2026 22:12:24 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory. Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix. For example: * Extraction directory: `/tmp/dest` * Malicious archive entry: `../dest-evil/escaped.txt` This results in a file being written to: ```text /tmp/dest-evil/escaped.txt ``` which is outside the intended extraction root. ## Affected Versions * All versions up to and including `0.12.3` * No patched version currently available ## Vulnerability Type * CWE-22: Improper Limitation of a Pathname to a Restricted Directory ("Path T
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2756-j7rr-9464
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-2756-j7rr-9464" type="text/html" />
-    </item>
-    <item>
-      <title>Microsoft Security Advisory CVE-2026-135352 - Microsoft QUIC Remote Code Execution Vulnerability</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-xgmw-vgg5-rr4v#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-xgmw-vgg5-rr4v#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 22:35:41 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ## Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components. A vulnerability in MsQuic receive-path reference handling during path updates affects .NET QUIC support on Windows. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/535 ## CVSS Details - **Version:** 3.1 - **Severity:** Critical - **Score:** 9.8 (base score) - **Vector:** `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-416 (Use After Free) ## Affected Platforms - **Platforms:** Windows - **Architectures:** x86, x64, Arm64 ## &lt;a name="affected-packages"&gt;&lt;/a&gt;Affected Packages The tables list affected version ranges and patched versions when available. Runtime packages and the MsQuic package are listed
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xgmw-vgg5-rr4v
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-xgmw-vgg5-rr4v" type="text/html" />
-    </item>
-    <item>
-      <title>Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-135352#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:29 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-4jrm-58g5-fxfv. This link is maintained to preserve external references. ### Original Description Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g4r6-w5jw-q3j6
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g4r6-w5jw-q3j6" type="text/html" />
-    </item>
-    <item>
-      <title>convex-helpers stream and paginator cursors can bypass index range constraints</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-g5c8-w9fp-h5vm#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-g5c8-w9fp-h5vm#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 22:28:20 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ## Summary In `convex-helpers` before 0.1.127, the `paginate()` method of the [`stream` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#composable-querystreams) (`convex-helpers/server/stream`) and the [`paginator` helper](https://github.com/get-convex/convex-helpers/blob/main/packages/convex-helpers/README.md#manual-pagination) (`convex-helpers/server/pagination`) may not validate the `cursor` / `endCursor` it receives against the index range the query was declared with. When such a cursor falls outside the declared range (for example `q.eq("userId", …)`), the helper may execute queries that escape that range. These cursors are plain JSON-encoded index keys, so a client can supply one that was issued for a different query, or craft one by hand. We rolled out a temporary server-side fix to all Convex cloud deployments that applies the fix 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g5c8-w9fp-h5vm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g5c8-w9fp-h5vm" type="text/html" />
-    </item>
-    <item>
-      <title>CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-95858#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-95858#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 22:26:20 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ### Summary @circleci/mcp-server-circleci's remote (Streamable HTTP/SSE) transport supports a shared-token deployment mode (REQUIRE_REQUEST_TOKEN=false) where the org's CircleCI Personal API Token lives on the server and callers don't present a credential. This mode is only safe if the port is reachable only from a trusted network  -  but nothing enforced that. The transport defaults to binding 0.0.0.0, and the only network-facing control on /mcp, a Host/Origin check introduced in 0.17.0 to mitigate browser-based DNS rebinding, validates headers that a non-browser client fully controls. Sending Host: localhost with no Origin satisfies the check. A network-adjacent, unauthenticated attacker could reach /mcp, pass the check, and invoke tools  -  including run_pipeline, which accepts arbitrary pipeline YAML  -  using the server's org PAT, yielding code execution in the org's CI with access 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xv5j-cwgj-22r4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" type="text/html" />
-    </item>
-    <item>
-      <title>CircleCI MCP Server: Path Traversal / Arbitrary File Write</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-95857#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-95857#findings</guid>
-      <pubDate>Fri, 11 Dec 2026 22:23:03 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Impact The get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user  -  potentiall
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4pxc-9x5p-39fc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4pxc-9x5p-39fc" type="text/html" />
     </item>
   </channel>
 </rss>
