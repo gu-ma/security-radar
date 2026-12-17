@@ -1,6 +1,127 @@
 {
-  "alerts": [],
-  "generated_at": "2026-12-16T21:04:25Z",
+  "alerts": [
+    {
+      "affected": [
+        "Microsoft",
+        "Windows"
+      ],
+      "aliases": [
+        "CVE-2026-145705"
+      ],
+      "attention_score": 110,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": true,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-17T05:53:00Z",
+      "id": "CVE-2026-145705",
+      "last_seen": "2026-12-17T05:53:00Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-16T00:00:00Z",
+      "priority": "investigate",
+      "published": "2026-12-16T00:00:00Z",
+      "security_topics": [],
+      "severity": "unknown",
+      "sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+      "summary": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "why_it_matters": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests."
+    },
+    {
+      "affected": [
+        "Red Hat Quay"
+      ],
+      "aliases": [
+        "CVE-2026-85466"
+      ],
+      "attention_score": 105,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 7.7,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-17T05:53:00Z",
+      "id": "CVE-2026-85466",
+      "last_seen": "2026-12-17T05:53:00Z",
+      "matched_topics": [
+        "Quay"
+      ],
+      "modified": "2026-12-16T11:38:12Z",
+      "priority": "review",
+      "published": "2026-12-16T11:38:12Z",
+      "security_topics": [
+        "Supply chain"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "Red Hat Security Data API",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-85466"
+        }
+      ],
+      "suggested_next_step": "Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.",
+      "summary": "A flaw was found in quay-bridge-operator. A low-privileged tenant can exploit this by manipulating a Build object's annotation. This manipulation allows the operator to create an ImageStreamImport in a victim namespace, overwriting the victim's ImageStreamTag with an attacker-controlled image. This leads to a cross-tenant supply-chain compromise, where other deployments or builds referencing the overwritten tag will pull and run the malicious image.",
+      "title": "quay-bridge-operator: quay-bridge-operator: Cross-namespace ImageStreamImport via user-controlled Build annotation (confused deputy)",
+      "why_it_matters": "A flaw was found in quay-bridge-operator. A low-privileged tenant can exploit this by manipulating a Build object's annotation. This manipulation allows the operator to create an ImageStreamImport in a victim namespace, overwriting the victim's ImageStreamTag with an attacker-controlled image. This leads to a cross-tenant supply-chain compromise, where other deployments or builds referencing the overwritten tag will pull and run the malicious image."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-28706",
+        "GHSA-6fvg-7q9g-wcf6"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-17T05:53:00Z",
+      "id": "CVE-2026-28706",
+      "last_seen": "2026-12-17T05:53:00Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-17T00:35:01Z",
+      "priority": "review",
+      "published": "2026-12-16T21:22:31.093",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6fvg-7q9g-wcf6"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28706"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.",
+      "title": "An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....",
+      "why_it_matters": "An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability."
+    }
+  ],
+  "generated_at": "2026-12-17T05:53:00Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
