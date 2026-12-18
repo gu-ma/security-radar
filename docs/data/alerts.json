@@ -3,156 +3,8 @@
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-145989",
-        "GHSA-j2pc-p785-8qxg"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.1,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-145989",
-      "last_seen": "2026-12-17T17:55:35Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-17T15:32:19Z",
-      "priority": "review",
-      "published": "2026-12-16T18:33:16Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-j2pc-p785-8qxg"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the ",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: retry writeback...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the "
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-146174",
-        "GHSA-5p38-wxpr-6792"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.4,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-146174",
-      "last_seen": "2026-12-17T17:55:35Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-17T15:32:29Z",
-      "priority": "review",
-      "published": "2026-12-16T18:34:01Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5p38-wxpr-6792"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: usbip: clear actual_length after a failed receive vhci_recv_ret_submit() receives the transfer buffer for an IN URB. When usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB back, but leaves urb->actual_length at the value supplied by the usbip peer. A malicious peer can set actual_length larger than transfer_buffer_length; usbfs then copies that many bytes from the kmalloc(transfer_buffer_length) buffer to userspace: BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0 Read of size 88 at addr ... copy_urb_data_to_user+0x36f/0x480 Clear actual_length on the failure path so the failed URB never carries a peer-controlled length. The URB is completed with -EPROTO and userspace observes a zero-length, failed transfer.",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nusbip: clear actual_length...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: usbip: clear actual_length after a failed receive vhci_recv_ret_submit() receives the transfer buffer for an IN URB. When usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB back, but leaves urb->actual_length at the value supplied by the usbip peer. A malicious peer can set actual_length larger than transfer_buffer_length; usbfs then copies that many bytes from the kmalloc(transfer_buffer_length) buffer to userspace: BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0 Read of size 88 at addr ... copy_urb_data_to_user+0x36f/0x480 Clear actual_length on the failure path so the failed URB never carries a peer-controlled length. The URB is completed with -EPROTO and userspace observes a zero-length, failed transfer."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-145952",
-        "GHSA-5hv2-h2c3-fgvp"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.1,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-145952",
-      "last_seen": "2026-12-17T17:55:35Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-17T15:33:18Z",
-      "priority": "review",
-      "published": "2026-12-16T18:33:05Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5hv2-h2c3-fgvp"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: NFSv4/flexfiles: Hold a device node reference for layoutstats encoding ff_layout_mirror_prepare_stats() records a stripe's device under i_lock, but the layoutstats/layoutreturn XDR encode runs later and dereferences the mirror's pinned device node (for the DS netaddr) with no reference of its own. Once a CHANGE notification can re-point the pinned node, that read becomes use-after-free. Take a node reference at prepare time and carry it with the stripe in a per-devinfo nfs4_ff_layoutstat_priv, released in ff_layout_free_layoutstats(). The priv entries live alongside the devinfo array: co-allocated for LAYOUTSTATS, an additional member of nfs4_flexfile_layoutreturn_args for LAYOUTRETURN.",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSv4/flexfiles: Hold a...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: NFSv4/flexfiles: Hold a device node reference for layoutstats encoding ff_layout_mirror_prepare_stats() records a stripe's device under i_lock, but the layoutstats/layoutreturn XDR encode runs later and dereferences the mirror's pinned device node (for the DS netaddr) with no reference of its own. Once a CHANGE notification can re-point the pinned node, that read becomes use-after-free. Take a node reference at prepare time and carry it with the stripe in a per-devinfo nfs4_ff_layoutstat_priv, released in ff_layout_free_layoutstats(). The priv entries live alongside the devinfo array: co-allocated for LAYOUTSTATS, an additional member of nfs4_flexfile_layoutreturn_args for LAYOUTRETURN."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-146029",
-        "GHSA-m5cp-6h8p-h8g9"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.1,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-146029",
-      "last_seen": "2026-12-17T17:55:35Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-17T15:33:23Z",
-      "priority": "review",
-      "published": "2026-12-16T18:33:25Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-m5cp-6h8p-h8g9"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb->data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb.",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfrm: fix selector matching...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb->data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-146045",
-        "GHSA-h948-hjg7-whfm"
+        "CVE-2026-149288",
+        "GHSA-9ghf-q8x5-8pmg"
       ],
       "attention_score": 75,
       "categories": [
@@ -163,89 +15,96 @@
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-146045",
-      "last_seen": "2026-12-17T17:55:35Z",
+      "first_seen": "2026-12-18T05:24:12Z",
+      "id": "CVE-2026-149288",
+      "last_seen": "2026-12-18T05:24:12Z",
       "matched_topics": [
         "Linux"
       ],
-      "modified": "2026-12-17T15:33:24Z",
+      "modified": "2026-12-18T00:32:05Z",
       "priority": "review",
-      "published": "2026-12-16T18:33:28Z",
+      "published": "2026-12-17T15:33:12Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-h948-hjg7-whfm"
+          "url": "https://github.com/advisories/GHSA-9ghf-q8x5-8pmg"
         }
       ],
       "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: nvme: reject a controller type change on reinitialization nvme_init_identify() caches id->cntrltype on every initialization, and the Identify Controller data is read again on every reconnect. A fabrics controller that reported itself as an I/O controller on the first connect can therefore report itself as an administrative controller on a reconnect, after its namespaces are in use. nvme_init_ctrl_finish() then overrides queue_count to 1, so the transport skips I/O queue setup and the queues that error recovery freed are never reallocated, leaving queue->sock NULL. The controller is switched to LIVE anyway with the namespaces still present, and nvme_check_ready() lets any request through once the state is LIVE, so blk-mq dispatches to the freed queue: Oops: general protection fault, probably for non-canonical address 0xdf",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: reject a controller...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: nvme: reject a controller type change on reinitialization nvme_init_identify() caches id->cntrltype on every initialization, and the Identify Controller data is read again on every reconnect. A fabrics controller that reported itself as an I/O controller on the first connect can therefore report itself as an administrative controller on a reconnect, after its namespaces are in use. nvme_init_ctrl_finish() then overrides queue_count to 1, so the transport skips I/O queue setup and the queues that error recovery freed are never reallocated, leaving queue->sock NULL. The controller is switched to LIVE anyway with the namespaces still present, and nvme_check_ready() lets any request through once the state is LIVE, so blk-mq dispatches to the freed queue: Oops: general protection fault, probably for non-canonical address 0xdf"
+      "summary": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions earlier than 26.7.3, 25.10.6 and 24.10.9. SR Linux has several commands which are only available in the CLI. An authenticated user with access to the CLI or JSON-RPC interface can execute unauthorized CLI-only commands by creating an alias to them or by entering them and then using command history to recall them.",
+      "title": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions...",
+      "why_it_matters": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions earlier than 26.7.3, 25.10.6 and 24.10.9. SR Linux has several commands which are only available in the CLI. An authenticated user with access to the CLI or JSON-RPC interface can execute unauthorized CLI-only commands by creating an alias to them or by entering them and then using command history to recall them."
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-154844",
-        "GHSA-hp98-xjqg-m8hv"
+        "CVE-2026-125148",
+        "GHSA-7crm-42g2-hw6p"
       ],
       "attention_score": 75,
       "categories": [
-        "dependencies"
+        "unclassified"
       ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-154844",
-      "last_seen": "2026-12-17T17:55:35Z",
-      "matched_topics": [
-        "Python"
-      ],
-      "modified": "2026-12-17T15:34:08Z",
-      "priority": "review",
-      "published": "2026-12-17T15:34:06Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-hp98-xjqg-m8hv"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule with a crafted IPv6 scope identifier to an NFS share, an authenticated project member may inject entries into the NFS exports of the machine serving the share (the manila-share manager host itself with the LVM driver), resulting in its entire root file system being exported read-write to any client and full root compromise of that machine. Only deployments running Python 3.9 or later with the LVM or generic share drivers, or out-of-tree drivers that write IP access rules into NFS export configuration, are affected.",
-      "title": "OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule...",
-      "why_it_matters": "OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule with a crafted IPv6 scope identifier to an NFS share, an authenticated project member may inject entries into the NFS exports of the machine serving the share (the manila-share manager host itself with the LVM driver), resulting in its entire root file system being exported read-write to any client and full root compromise of that machine. Only deployments running Python 3.9 or later with the LVM or generic share drivers, or out-of-tree drivers that write IP access rules into NFS export configuration, are affected."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-154890",
-        "GHSA-xr4f-6q92-c7h2"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers"
-      ],
-      "cvss": 9.9,
+      "cvss": 9.8,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-154890",
-      "last_seen": "2026-12-17T17:55:35Z",
+      "first_seen": "2026-12-18T05:24:12Z",
+      "id": "CVE-2026-125148",
+      "last_seen": "2026-12-18T05:24:12Z",
       "matched_topics": [
-        "Kubernetes"
+        "Microsoft"
       ],
-      "modified": "2026-12-17T15:34:14Z",
+      "modified": "2026-12-18T00:32:31Z",
       "priority": "review",
-      "published": "2026-12-17T15:34:12Z",
+      "published": "2026-12-17T23:19:14.153",
+      "security_topics": [
+        "Privilege escalation",
+        "Authentication & authorization"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7crm-42g2-hw6p"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
+      "title": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate...",
+      "why_it_matters": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-122186",
+        "GHSA-6h4m-7fc9-6737"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": 9.3,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-18T05:24:12Z",
+      "id": "CVE-2026-122186",
+      "last_seen": "2026-12-18T05:24:12Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-18T00:32:37Z",
+      "priority": "review",
+      "published": "2026-12-17T23:18:24.527",
       "security_topics": [
         "Privilege escalation"
       ],
@@ -253,56 +112,59 @@
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-xr4f-6q92-c7h2"
+          "url": "https://github.com/advisories/GHSA-6h4m-7fc9-6737"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186"
         }
       ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation as utilized by OpenShift Data Foundation. OLMv0 automatically aggregates permissions for operator-owned custom resources into default Kubernetes roles. A user granted an affected role through a namespace RoleBinding can create custom resources that trigger privileged actions by installed storage operators without sufficient authorization validation. Depending on the custom resource, an attacker can access sensitive storage secrets across namespaces, compromise volume snapshots, or escalate privileges to cluster administrator.",
-      "title": "A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation...",
-      "why_it_matters": "A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation as utilized by OpenShift Data Foundation. OLMv0 automatically aggregates permissions for operator-owned custom resources into default Kubernetes roles. A user granted an affected role through a namespace RoleBinding can create custom resources that trigger privileged actions by installed storage operators without sufficient authorization validation. Depending on the custom resource, an attacker can access sensitive storage secrets across namespaces, compromise volume snapshots, or escalate privileges to cluster administrator."
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.",
+      "title": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft...",
+      "why_it_matters": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network."
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-155113"
+        "CVE-2026-143945",
+        "GHSA-x786-6gw9-p85p"
       ],
       "attention_score": 75,
       "categories": [
-        "containers",
-        "infrastructure"
+        "dependencies"
       ],
-      "cvss": 9.3,
-      "cvss_version": "",
+      "cvss": 9.8,
+      "cvss_version": "3.0",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-17T17:55:35Z",
-      "id": "CVE-2026-155113",
-      "last_seen": "2026-12-17T17:55:35Z",
+      "first_seen": "2026-12-18T05:24:12Z",
+      "id": "CVE-2026-143945",
+      "last_seen": "2026-12-18T05:24:12Z",
       "matched_topics": [
-        "Docker"
+        "Node.js"
       ],
-      "modified": "2026-12-17T16:19:01.777",
+      "modified": "2026-12-18T03:33:30Z",
       "priority": "review",
-      "published": "2026-12-17T16:19:01.777",
+      "published": "2026-12-17T21:34:47Z",
       "security_topics": [
-        "Remote code execution",
-        "Authentication & authorization"
+        "Remote code execution"
       ],
       "severity": "critical",
       "sources": [
         {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155113"
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-x786-6gw9-p85p"
         }
       ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthenticated attackers to forge valid admin JSON Web Tokens when the SECRET environment variable is not configured. Attackers can use the publicly known hardcoded secret to sign admin-role JWTs and access the /api/config endpoint to steal stored service credentials, or invoke /api/system/update-container to trigger server-side docker exec() calls, resulting in full admin access, credential theft, and remote code execution in Docker deployments.",
-      "title": "AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthen",
-      "why_it_matters": "AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthenticated attackers to forge valid admin JSON Web Tokens when the SECRET environment variable is not configured. Attackers can use the publicly known hardcoded secret to sign admin-role JWTs and access the /api/config endpoint to steal stored service credentials, or invoke /api/system/update-container to trigger server-side docker exec() calls, resulting in full admin access, credential theft, and remote code execution in Docker deployments."
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+      "title": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets...",
+      "why_it_matters": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x."
     }
   ],
-  "generated_at": "2026-12-17T17:55:35Z",
+  "generated_at": "2026-12-18T05:24:12Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
