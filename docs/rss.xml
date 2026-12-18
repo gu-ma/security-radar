@@ -7,7 +7,78 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 18 Dec 2026 03:33:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 17:10:54 GMT</lastBuildDate>
+    <item>
+      <title>An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</guid>
+      <pubDate>Wed, 16 Dec 2026 21:22:31 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6fvg-7q9g-wcf6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6fvg-7q9g-wcf6" type="text/html" />
+    </item>
+    <item>
+      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155121#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155121#findings</guid>
+      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 10 (v3.1)
+
+Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6wjm-582w-v6xp
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6wjm-582w-v6xp" type="text/html" />
+    </item>
+    <item>
+      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155119#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155119#findings</guid>
+      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-c73r-p59c-94mq
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-c73r-p59c-94mq" type="text/html" />
+    </item>
+    <item>
+      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155120#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155120#findings</guid>
+      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 10 (v3.1)
+
+Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r2v5-qrh3-r3pg
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-r2v5-qrh3-r3pg" type="text/html" />
+    </item>
     <item>
       <title>A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets...</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-143945#findings</link>
@@ -403,23 +474,6 @@ Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
-    </item>
-    <item>
-      <title>An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</guid>
-      <pubDate>Wed, 16 Dec 2026 21:22:31 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6fvg-7q9g-wcf6
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6fvg-7q9g-wcf6" type="text/html" />
     </item>
     <item>
       <title>LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py</title>
@@ -862,59 +916,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
       <category>Authentication &amp; authorization</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-v5f6-vr9p-5pr6" type="text/html" />
-    </item>
-    <item>
-      <title>Convex Auth v1: Password brute force bypassing the sign-in rate limit</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-8294-qrgq-r2pw#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-8294-qrgq-r2pw#findings</guid>
-      <pubDate>Mon, 14 Dec 2026 16:20:54 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: ### Summary **Convex strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.** `@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user. This affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk. ### Impact Account takeover of users of the application, through password guessing. The attacker can read and change everything that the user can. This happens when: - The application uses `@convex-dev/auth` &lt; 0.0.99. - AND it uses a password-based provider: the built-in `Password` provider, or a custom provider (built on `ConvexCredent
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8294-qrgq-r2pw
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-8294-qrgq-r2pw" type="text/html" />
-    </item>
-    <item>
-      <title>Convex CLI hardcoded local deployment secret enables code execution via malicious websites</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-x7w9-v9f4-288p#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-x7w9-v9f4-288p#findings</guid>
-      <pubDate>Mon, 14 Dec 2026 16:17:11 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: ## Summary **Fix: in each project that uses a local deployment, update to `convex@1.41.0` or later, then run `npx convex dev` before using the local deployment again.** Before `convex@1.41.0`, the Convex CLI started every local deployment with the same hardcoded instance secret. Anyone could use it to create a valid admin key. Because the local backend accepts cross-origin requests from any website, a malicious page visited while a local deployment runs could deploy code to it with that admin key, and run it on the developer's computer. This affects [local deployments](https://docs.convex.dev/cli/local-deployments): dev deployments that the Convex CLI runs on your computer while you are logged in to Convex, for example with `npx convex dev --local` or `npx convex deployment create local`. Other ways of using Convex are not affected (see Impact). **Convex strongly recommends updating to `
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x7w9-v9f4-288p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x7w9-v9f4-288p" type="text/html" />
-    </item>
-    <item>
-      <title>convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-579h-4cfp-fh53#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-579h-4cfp-fh53#findings</guid>
-      <pubDate>Mon, 14 Dec 2026 16:11:20 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Impact An unauthenticated caller could delete or modify a document in any table by ID. Convex IDs can't be guessed, but are often available within apps that query data. ### Patches Upgrading to v0.0.96 closes the attack vector with no further changes required. ### Workarounds If unable to upgrade, replace the `store` export in `convex/auth.ts` with a wrapper that checks IDs before calling the library. This requires `convex` 1.17 or later. ```ts // convex/auth.ts import { convexAuth } from "@convex-dev/auth/server"; import { v } from "convex/values"; import { internal } from "./_generated/api"; import { internalMutation } from "./_generated/server"; export const { auth, signIn, signOut, store: authStore, isAuthenticated } = convexAuth({ // your existing config }); export const store = internalMutation({ args: { args: v.any() }, handler: async (ctx, { args }): Promise&lt;any&gt; =&gt; { if (arg
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-579h-4cfp-fh53
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-579h-4cfp-fh53" type="text/html" />
     </item>
   </channel>
 </rss>

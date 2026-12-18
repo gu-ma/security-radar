@@ -3,151 +3,27 @@
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-149288",
-        "GHSA-9ghf-q8x5-8pmg"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-18T05:24:12Z",
-      "id": "CVE-2026-149288",
-      "last_seen": "2026-12-18T05:24:12Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-18T00:32:05Z",
-      "priority": "review",
-      "published": "2026-12-17T15:33:12Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-9ghf-q8x5-8pmg"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions earlier than 26.7.3, 25.10.6 and 24.10.9. SR Linux has several commands which are only available in the CLI. An authenticated user with access to the CLI or JSON-RPC interface can execute unauthorized CLI-only commands by creating an alias to them or by entering them and then using command history to recall them.",
-      "title": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions...",
-      "why_it_matters": "A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions earlier than 26.7.3, 25.10.6 and 24.10.9. SR Linux has several commands which are only available in the CLI. An authenticated user with access to the CLI or JSON-RPC interface can execute unauthorized CLI-only commands by creating an alias to them or by entering them and then using command history to recall them."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-125148",
-        "GHSA-7crm-42g2-hw6p"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-18T05:24:12Z",
-      "id": "CVE-2026-125148",
-      "last_seen": "2026-12-18T05:24:12Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-18T00:32:31Z",
-      "priority": "review",
-      "published": "2026-12-17T23:19:14.153",
-      "security_topics": [
-        "Privilege escalation",
-        "Authentication & authorization"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-7crm-42g2-hw6p"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
-      "title": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate...",
-      "why_it_matters": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-122186",
-        "GHSA-6h4m-7fc9-6737"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "unclassified"
-      ],
-      "cvss": 9.3,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-18T05:24:12Z",
-      "id": "CVE-2026-122186",
-      "last_seen": "2026-12-18T05:24:12Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-18T00:32:37Z",
-      "priority": "review",
-      "published": "2026-12-17T23:18:24.527",
-      "security_topics": [
-        "Privilege escalation"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6h4m-7fc9-6737"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.",
-      "title": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft...",
-      "why_it_matters": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-143945",
-        "GHSA-x786-6gw9-p85p"
+        "CVE-2026-155120",
+        "GHSA-r2v5-qrh3-r3pg"
       ],
       "attention_score": 75,
       "categories": [
         "dependencies"
       ],
-      "cvss": 9.8,
-      "cvss_version": "3.0",
+      "cvss": 10.0,
+      "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-18T05:24:12Z",
-      "id": "CVE-2026-143945",
-      "last_seen": "2026-12-18T05:24:12Z",
+      "first_seen": "2026-12-18T17:43:10Z",
+      "id": "CVE-2026-155120",
+      "last_seen": "2026-12-18T17:43:10Z",
       "matched_topics": [
-        "Node.js"
+        "npm"
       ],
-      "modified": "2026-12-18T03:33:30Z",
+      "modified": "2026-12-18T15:32:16Z",
       "priority": "review",
-      "published": "2026-12-17T21:34:47Z",
+      "published": "2026-12-18T15:32:08Z",
       "security_topics": [
         "Remote code execution"
       ],
@@ -155,16 +31,94 @@
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-x786-6gw9-p85p"
+          "url": "https://github.com/advisories/GHSA-r2v5-qrh3-r3pg"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
-      "title": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets...",
-      "why_it_matters": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x."
+      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system.",
+      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
+      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-155121",
+        "GHSA-6wjm-582w-v6xp"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 10.0,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-18T17:43:10Z",
+      "id": "CVE-2026-155121",
+      "last_seen": "2026-12-18T17:43:10Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-18T15:32:17Z",
+      "priority": "review",
+      "published": "2026-12-18T15:32:08Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6wjm-582w-v6xp"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.",
+      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
+      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-155119",
+        "GHSA-c73r-p59c-94mq"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-18T17:43:10Z",
+      "id": "CVE-2026-155119",
+      "last_seen": "2026-12-18T17:43:10Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-18T15:32:17Z",
+      "priority": "review",
+      "published": "2026-12-18T15:32:08Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-c73r-p59c-94mq"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.",
+      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
+      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
     }
   ],
-  "generated_at": "2026-12-18T05:24:12Z",
+  "generated_at": "2026-12-18T17:43:10Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
