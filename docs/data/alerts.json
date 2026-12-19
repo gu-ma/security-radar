@@ -1,124 +1,88 @@
 {
   "alerts": [
     {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-155120",
-        "GHSA-r2v5-qrh3-r3pg"
+      "affected": [
+        "MiCollab",
+        "Mitel"
       ],
-      "attention_score": 75,
+      "aliases": [
+        "CVE-2026-155117"
+      ],
+      "attention_score": 110,
       "categories": [
         "dependencies"
       ],
-      "cvss": 10.0,
-      "cvss_version": "3.1",
+      "cvss": null,
+      "cvss_version": "",
       "ecosystems": [],
-      "exploited": false,
+      "exploited": true,
       "exposure": "not assessed",
-      "first_seen": "2026-12-18T17:43:10Z",
-      "id": "CVE-2026-155120",
-      "last_seen": "2026-12-18T17:43:10Z",
+      "first_seen": "2026-12-19T05:14:10Z",
+      "id": "CVE-2026-155117",
+      "last_seen": "2026-12-19T05:14:10Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-18T15:32:16Z",
-      "priority": "review",
-      "published": "2026-12-18T15:32:08Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "critical",
+      "modified": "2026-12-18T00:00:00Z",
+      "priority": "investigate",
+      "published": "2026-12-18T00:00:00Z",
+      "security_topics": [],
+      "severity": "unknown",
       "sources": [
         {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-r2v5-qrh3-r3pg"
+          "name": "CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system.",
-      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
-      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system."
+      "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+      "summary": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "why_it_matters": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files."
     },
     {
-      "affected": [],
+      "affected": [
+        "terriajs-server"
+      ],
       "aliases": [
-        "CVE-2026-155121",
-        "GHSA-6wjm-582w-v6xp"
+        "CVE-2026-34583",
+        "GHSA-r86g-382c-jjp2"
       ],
-      "attention_score": 75,
+      "attention_score": 55,
       "categories": [
-        "dependencies"
+        "dependencies",
+        "infrastructure"
       ],
-      "cvss": 10.0,
+      "cvss": 7.5,
       "cvss_version": "3.1",
-      "ecosystems": [],
+      "ecosystems": [
+        "npm"
+      ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-18T17:43:10Z",
-      "id": "CVE-2026-155121",
-      "last_seen": "2026-12-18T17:43:10Z",
+      "first_seen": "2026-12-19T05:14:10Z",
+      "id": "CVE-2026-34583",
+      "last_seen": "2026-12-19T05:14:10Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-18T15:32:17Z",
+      "modified": "2026-12-18T23:13:25Z",
       "priority": "review",
-      "published": "2026-12-18T15:32:08Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "critical",
+      "published": "2026-12-18T23:13:21Z",
+      "security_topics": [],
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6wjm-582w-v6xp"
+          "url": "https://github.com/advisories/GHSA-r86g-382c-jjp2"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.",
-      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
-      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-155119",
-        "GHSA-c73r-p59c-94mq"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-18T17:43:10Z",
-      "id": "CVE-2026-155119",
-      "last_seen": "2026-12-18T17:43:10Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-18T15:32:17Z",
-      "priority": "review",
-      "published": "2026-12-18T15:32:08Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-c73r-p59c-94mq"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.",
-      "title": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...",
-      "why_it_matters": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
+      "summary": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several important blocks. #### Missing IPv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (Carrier-Grade NAT) * `192.0.0.0/24` * `192.0.2.0/24` (TEST-NET-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### Missing IPv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/8` (multicast) * `2001:db8::/32` (documentation) * `2001:10::/28` * `::ffff:0:0/96` (IPv4-mapped) * `fec0::/10` Example bypass: ``` GET /proxy?url=http://[::ffff:127.0.0.1]/ ``` If not explicitly blocked, this may reach localhost via IPv4-mapped IPv6. ### PoC Example direct access: ``` GET /proxy?url=http",
+      "title": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
+      "why_it_matters": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several important blocks. #### Missing IPv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (Carrier-Grade NAT) * `192.0.0.0/24` * `192.0.2.0/24` (TEST-NET-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### Missing IPv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/8` (multicast) * `2001:db8::/32` (documentation) * `2001:10::/28` * `::ffff:0:0/96` (IPv4-mapped) * `fec0::/10` Example bypass: ``` GET /proxy?url=http://[::ffff:127.0.0.1]/ ``` If not explicitly blocked, this may reach localhost via IPv4-mapped IPv6. ### PoC Example direct access: ``` GET /proxy?url=http"
     }
   ],
-  "generated_at": "2026-12-18T17:43:10Z",
+  "generated_at": "2026-12-19T05:14:10Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
