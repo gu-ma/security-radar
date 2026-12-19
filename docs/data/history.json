@@ -1,5 +1,53 @@
 [
   {
+    "duration_seconds": 5.56,
+    "finished_at": "2026-12-19T17:06:12Z",
+    "new_relevant_alerts": 0,
+    "result": "healthy",
+    "run_url": "https://github.com/gu-ma/security-radar/actions/runs/50515012601",
+    "source_errors": [],
+    "sources": {
+      "cisa_kev": {
+        "consecutive_failures": 0,
+        "count": 35,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-19T17:06:07Z",
+        "last_success": "2026-12-19T17:06:07Z",
+        "state": "ok"
+      },
+      "github_advisories": {
+        "consecutive_failures": 0,
+        "count": 133,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-19T17:06:07Z",
+        "last_success": "2026-12-19T17:06:07Z",
+        "state": "ok"
+      },
+      "nist_nvd": {
+        "consecutive_failures": 0,
+        "count": 65,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-19T17:06:07Z",
+        "last_success": "2026-12-19T17:06:07Z",
+        "state": "ok"
+      },
+      "redhat_quay": {
+        "consecutive_failures": 0,
+        "count": 1,
+        "error": "",
+        "error_type": "",
+        "last_attempt": "2026-12-19T17:06:07Z",
+        "last_success": "2026-12-19T17:06:07Z",
+        "state": "ok"
+      }
+    },
+    "started_at": "2026-12-19T17:06:07Z",
+    "stored_records": 2500
+  },
+  {
     "duration_seconds": 6.4,
     "finished_at": "2026-12-19T05:14:17Z",
     "new_relevant_alerts": 2,
@@ -1870,53 +1918,5 @@
     },
     "started_at": "2026-11-23T07:39:52Z",
     "stored_records": 1046
-  },
-  {
-    "duration_seconds": 7.64,
-    "finished_at": "2026-11-22T19:41:22Z",
-    "new_relevant_alerts": 12,
-    "result": "healthy",
-    "run_url": "https://github.com/gu-ma/security-radar/actions/runs/45062132633",
-    "source_errors": [],
-    "sources": {
-      "cisa_kev": {
-        "consecutive_failures": 0,
-        "count": 4,
-        "error": "",
-        "error_type": "",
-        "last_attempt": "2026-11-22T19:41:14Z",
-        "last_success": "2026-11-22T19:41:14Z",
-        "state": "ok"
-      },
-      "github_advisories": {
-        "consecutive_failures": 0,
-        "count": 107,
-        "error": "",
-        "error_type": "",
-        "last_attempt": "2026-11-22T19:41:14Z",
-        "last_success": "2026-11-22T19:41:14Z",
-        "state": "ok"
-      },
-      "nist_nvd": {
-        "consecutive_failures": 0,
-        "count": 20,
-        "error": "",
-        "error_type": "",
-        "last_attempt": "2026-11-22T19:41:14Z",
-        "last_success": "2026-11-22T19:41:14Z",
-        "state": "ok"
-      },
-      "redhat_quay": {
-        "consecutive_failures": 0,
-        "count": 7,
-        "error": "",
-        "error_type": "",
-        "last_attempt": "2026-11-22T19:41:14Z",
-        "last_success": "2026-11-22T19:41:14Z",
-        "state": "ok"
-      }
-    },
-    "started_at": "2026-11-22T19:41:14Z",
-    "stored_records": 1042
   }
 ]
