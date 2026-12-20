@@ -8,7 +8,65 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-19T01:22:26Z</atom:updated>
+  <atom:updated>2026-12-20T02:12:19Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-q84f-53jg-9ppm#findings</atom:id>
+    <atom:title>better-auth: Device login approval does not show the requesting client or permissions</atom:title>
+    <atom:published>2026-10-27T14:49:53Z</atom:published>
+    <atom:updated>2026-12-20T02:12:19Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-q84f-53jg-9ppm#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-q84f-53jg-9ppm" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Am I affected? You may be affected if you use `better-auth` from `1.3.8-beta.3` up to, but not including, `1.7.0-rc.3`, and you enable the `deviceAuthorization()` plugin. This range includes all 1.6 releases. You are affected only if all of these are also true: - An attacker can start a device request: `validateClient` is not configured, or the attacker can use a valid public client. - Before allowing approval, your approval page does not show, from server-checked data, which client is asking and the exact permissions it requests. - Users may approve a code or complete verification link they did not start and cannot compare with a device they have. - Your application accepts the session token that the device flow returns, for example through the bearer plugin. You are not affected if you do not enable the opt-in `deviceAuthorization()` plugin. ## Summary The device authorization plugi
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-q84f-53jg-9ppm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-10561#findings</atom:id>
+    <atom:title>Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation</atom:title>
+    <atom:published>2026-10-06T13:38:28Z</atom:published>
+    <atom:updated>2026-12-20T02:12:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-10561#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-8qpj-27x8-pwpq" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: ### Summary Langflow's built-in Python interpreter components  -  `PythonREPLComponent` (Python Interpreter) and the legacy `PythonREPLToolComponent` (Python REPL Tool)  -  executed arbitrary user- or model-supplied Python code inside flows without effective sandboxing. Because the code ran in-process with the privileges of the Langflow service, any **authenticated** user who could edit and run a flow could achieve remote code execution and, from there, escalate privileges to superuser (e.g. by opening a database session and flipping `is_superuser`) or compromise the host. **This issue is fixed as of 1.10.1**, with additional hardening through 1.12.3. See *Remediation* below. ### Affected - **Package:** `langflow` (PyPI), and the underlying `lfx` package that ships the component. - **Vulnerable versions:** `&lt; 1.10.1`. - **Patched:** `1.10.1` (core fix). Upgrade to `&gt;= 1.12.3` for the com
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8qpj-27x8-pwpq
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85463#findings</atom:id>
+    <atom:title>quay-operator: quay-operator: routes/custom-host confused-deputy allows tenant-controlled hostname created with operator's cluster privilege</atom:title>
+    <atom:published>2026-12-19T16:00:00Z</atom:published>
+    <atom:updated>2026-12-19T16:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85463#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85463" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.6
+
+Summary: A flaw was found in the quay-operator. A low-privileged user, by creating a QuayRegistry, can manipulate the operator to claim or contest a network route's hostname. This bypasses security mechanisms intended to prevent unauthorized hostname assignments. This vulnerability could enable traffic interception or denial of service for other services or tenants within the cluster.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85463
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-56833#findings</atom:id>
     <atom:title>PraisonAI Dynamic Context history and terminal tools read files outside configured storage via path traversal</atom:title>
@@ -249,6 +307,176 @@ Original advisory: https://github.com/advisories/GHSA-5jv7-2mjm-h6qj
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85472#findings</atom:id>
+    <atom:title>quay: quay: Second-order SSRF and credential disclosure via WWW-Authenticate realm follow</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85472#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85472" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.6
+
+Summary: A flaw was found in Quay. The proxy-cache client and repository mirror worker do not properly validate the WWW-Authenticate realm Uniform Resource Locator (URL) provided by an upstream registry. A remote attacker, by controlling or compromising an upstream registry, could redirect token requests to arbitrary internal network endpoints. This could lead to Server-Side Request Forgery (SSRF), allowing the attacker to bypass network restrictions and disclose user-stored registry credentials.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85472
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85470#findings</atom:id>
+    <atom:title>quay-builder-qemu: quay-builder-qemu: start.sh enables set -x and echoes USERDATA, leaking Ignition secrets to container logs</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85470#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85470" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.1
+
+Summary: A flaw was found in quay/quay-builder-qemu. The entrypoint script incorrectly enables shell xtrace (`set -x`), which causes sensitive user data, including SSH keys and registry pull secrets, to be written to container logs. A local attacker with `pods/log` or node filesystem access could obtain this information. This vulnerability leads to unauthorized information disclosure.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85470
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Data exposure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85462#findings</atom:id>
+    <atom:title>quay-operator: quay-operator: Cluster-wide wildcard verbs on Secrets, Pods, ServiceAccounts, Roles/RoleBindings via OLM AllNamespaces install</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85462#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85462" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.7
+
+Summary: A flaw was found in quay-operator. When the operator is installed in AllNamespaces mode, its permissions are elevated to a ClusterRole, granting excessive cluster-wide wildcard verbs on various resources such as secrets and pods. An attacker who has compromised the operator pod could exploit this to gain read and write access to all cluster secrets and schedule arbitrary workloads in any namespace. This effectively grants cluster-admin equivalent privileges for confidentiality and most integrity purposes.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85462
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85461#findings</atom:id>
+    <atom:title>quay-builder: quay-builder: Registration JWT logged at INFO level</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85461#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85461" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5
+
+Summary: A flaw was found in quay-builder where a registration JSON Web Token (JWT), used for authenticating the builder, is logged at an informational level during startup. This sensitive token is printed verbatim in container logs, which can be accessed by users with namespace view permissions or log-platform operators. An attacker with such access could read the JWT from the logs and use it to impersonate the builder, potentially gaining unauthorized access to push and pull tokens, and SSH deploy keys. This could lead to unauthorized registry operations.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85461
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125962#findings</atom:id>
+    <atom:title>quay: Red Hat Quay: AngularJS template injection in the OAuth consent page allows session compromise</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125962#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125962" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.3
+
+Summary: A flaw was found in the OAuth consent page of Red Hat Quay. Application names are rendered into a page that bootstraps AngularJS without being marked non-bindable, so a crafted application name is evaluated as an AngularJS expression. An organization administrator can store a name that executes script in the session of any user who opens the consent page, including co-administrators and superusers, which can lead to session compromise.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-125962
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Cloud &amp; identity" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125931#findings</atom:id>
+    <atom:title>quay: Red Hat Quay: scoped credentials can authorise an OAuth application for any scope</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125931#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125931" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1
+
+Summary: A flaw was found in Red Hat Quay. The OAuth application authorization endpoint does not compare the scope requested for a new token with the scopes of the credential used to authorize the application. An attacker holding a token of limited scope can obtain a token with any scope its user can approve, escalating a read only credential to repository, organization or user administration.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-125931
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Cloud &amp; identity" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125930#findings</atom:id>
+    <atom:title>quay: Red Hat Quay: scoped credentials gain full account rights over /v1 through a signed grant</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125930#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125930" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1
+
+Summary: A flaw was found in the legacy v1 API of Red Hat Quay. A signed grant issued by the v1 API carries the full rights of the account named in it, regardless of the scope of the credential used to obtain it. A credential of any scope, such as an OAuth token with read only access, can therefore be used to read private repository metadata and to set the account password, leading to account takeover.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-125930
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Cloud &amp; identity" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125929#findings</atom:id>
+    <atom:title>quay: Red Hat Quay: upstream proxy forwards the browser session and returns upstream headers on the registry origin</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125929#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125929" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.3
+
+Summary: A flaw was found in the upstream proxy of Red Hat Quay. When proxy cache is enabled, the proxy forwards the browsing user's cookies, including the session cookie, to the upstream configured by an organization administrator, and returns the upstream's response headers and body on the registry origin. An attacker who controls an upstream can obtain a user's session, or run script in that user's session, when the user opens a crafted link.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-125929
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125928#findings</atom:id>
+    <atom:title>quay: Red Hat Quay: v1 image IDs resolved without a repository check allow cross-repository tag writes</atom:title>
+    <atom:published>2026-12-19T00:00:00Z</atom:published>
+    <atom:updated>2026-12-19T00:00:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-125928#findings" type="text/html" />
+    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125928" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.1
+
+Summary: A flaw was found in the legacy v1 API of Red Hat Quay. Image identifiers supplied in a request body are resolved to a manifest without checking that the manifest belongs to the repository named in the request. A user with write access to any repository can create or move tags in another repository, and a user with read access to any repository can read another repository's v1 image metadata.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-125928
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
   </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-34583#findings</atom:id>
@@ -724,234 +952,6 @@ Original advisory: https://github.com/advisories/GHSA-w9qr-77fg-vpph
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Unclassified" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings</atom:id>
-    <atom:title>Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to p</atom:title>
-    <atom:published>2024-04-10T19:15:49Z</atom:published>
-    <atom:updated>2026-12-17T15:21:09Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.6
-
-Summary: Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2024-3157
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:12Z</atom:published>
-    <atom:updated>2026-12-17T14:49:45Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133383" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133383
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:12Z</atom:published>
-    <atom:updated>2026-12-17T14:48:49Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133382" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133382
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:12Z</atom:published>
-    <atom:updated>2026-12-17T14:00:07Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-66455#findings</atom:id>
-    <atom:title>LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py</atom:title>
-    <atom:published>2026-09-18T17:03:56Z</atom:published>
-    <atom:updated>2026-12-16T20:17:46Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-66455#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2vh9-42vm-xmv2" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ## Summary LMDeploy's PyTorch DistServe/PD-disaggregation control plane used `recv_pyobj()` to deserialize messages received through a ZeroMQ PULL socket. PyZMQ implements `recv_pyobj()` using Python pickle deserialization, which can execute arbitrary code while reconstructing an object. The peer address used by the receiver was supplied through the `POST /distserve/p2p_connect` HTTP endpoint. An attacker who could reach an affected DistServe API server could cause the server to connect to an attacker-controlled ZeroMQ endpoint and deserialize a crafted pickle payload. API-key authentication is not enabled unless the operator explicitly configures it. As a result, affected DistServe deployments without API keys allowed unauthenticated remote code execution with the privileges of the LMDeploy serving process. This issue affects the PyTorch backend when PD-disaggregation/DistServe is enabl
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2vh9-42vm-xmv2
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="AI &amp; ML tooling" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-61500#findings</atom:id>
-    <atom:title>Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic...</atom:title>
-    <atom:published>2026-07-13T18:30:54Z</atom:published>
-    <atom:updated>2026-12-16T19:29:09Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-61500#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xxrm-3f86-v97j" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-xxrm-3f86-v97j
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Supply chain" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140097#findings</atom:id>
-    <atom:title>Vite Improper Encoding or Escaping of Output Vulnerability</atom:title>
-    <atom:published>2026-11-30T23:17:24Z</atom:published>
-    <atom:updated>2026-12-16T17:26:42Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140097#findings" type="text/html" />
-    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
-
-Summary: ### Summary By sending an HTTP request to the dev server, a arbitrary code execution was possible. ### Impact Only apps that match the following condition are affected: - explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host)) ### Details Vite's resolver plugin has `__vite-browser-external:&lt;suffix&gt;` virtual module and `__vite-optional-peer-dep:&lt;suffix&gt;` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `&lt;suffix&gt;` can be any value, so any code was able to be injected in those modules. Since Vite trusts the module code, there was two problems with this injection. First, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/t
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-55255#findings</atom:id>
-    <atom:title>Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow</atom:title>
-    <atom:published>2026-06-19T21:16:46Z</atom:published>
-    <atom:updated>2026-12-16T12:22:24Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-55255#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qrpv-q767-xqq2" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.4 (v3.1)
-
-Summary: ## Summary Insecure Direct Object Reference (IDOR) vulnerability in `/api/v1/responses` endpoint allows an authenticated attacker to execute any flow belonging to another user by specifying the victim's flow ID in the request. ## Details The vulnerability exists in the `get_flow_by_id_or_endpoint_name` helper function in [`src/backend/base/langflow/helpers/flow.py` (lines 399-414)](https://github.com/langflow-ai/langflow/blob/v1.9.0/src/backend/base/langflow/helpers/flow.py#L399C1-L414C67). When a flow is accessed via UUID (flow_id), the function queries the database directly without verifying if the authenticated user owns that flow: ```python # src/backend/base/langflow/helpers/flow.py:399-414 async def get_flow_by_id_or_endpoint_name(flow_id_or_name: str, user_id: str | UUID | None = None) -&gt; FlowRead: async with session_scope() as session: try: flow_id = UUID(flow_id_or_name) # When 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qrpv-q767-xqq2
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-85466#findings</atom:id>
-    <atom:title>quay-bridge-operator: quay-bridge-operator: Cross-namespace ImageStreamImport via user-controlled Build annotation (confused deputy)</atom:title>
-    <atom:published>2026-12-16T11:38:12Z</atom:published>
-    <atom:updated>2026-12-16T11:38:12Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-85466#findings" type="text/html" />
-    <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85466" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.7
-
-Summary: A flaw was found in quay-bridge-operator. A low-privileged tenant can exploit this by manipulating a Build object's annotation. This manipulation allows the operator to create an ImageStreamImport in a victim namespace, overwriting the victim's ImageStreamTag with an attacker-controlled image. This leads to a cross-tenant supply-chain compromise, where other deployments or builds referencing the overwritten tag will pull and run the malicious image.
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85466
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Supply chain" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145705#findings</atom:id>
-    <atom:title>Microsoft Windows Out-of-bounds Read Vulnerability</atom:title>
-    <atom:published>2026-12-16T00:00:00Z</atom:published>
-    <atom:updated>2026-12-16T00:00:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145705#findings" type="text/html" />
-    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    <atom:summary type="text">Severity: UNKNOWN
-
-Summary: Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142119#findings</atom:id>
-    <atom:title>ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of...</atom:title>
-    <atom:published>2026-12-07T09:30:29Z</atom:published>
-    <atom:updated>2026-12-15T21:31:20Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142119#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-r38c-jr6x-492v" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-r38c-jr6x-492v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-1306#findings</atom:id>
-    <atom:title>A remote code execution vulnerability exists when Azure DevOps Server (ADO) and Team Foundation Server (TFS) fail to validate input properly, aka 'Azu</atom:title>
-    <atom:published>2019-09-11T22:15:19Z</atom:published>
-    <atom:updated>2026-12-15T21:29:12Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2019-1306#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2019-1306" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: A remote code execution vulnerability exists when Azure DevOps Server (ADO) and Team Foundation Server (TFS) fail to validate input properly, aka 'Azure DevOps and Team Foundation Server Remote Code Execution Vulnerability'.
-
-Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2019-1306
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Cloud &amp; identity" />
     <atom:category term="Remote code execution" />
   </atom:entry>
 </atom:feed>
