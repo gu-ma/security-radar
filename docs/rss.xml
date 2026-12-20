@@ -7,7 +7,24 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 20 Dec 2026 02:12:19 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 07:22:24 GMT</lastBuildDate>
+    <item>
+      <title>Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</guid>
+      <pubDate>Wed, 09 Dec 2026 22:53:03 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8 (v3.1)
+
+Summary: ### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3pfc-79r8-p8r7
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3pfc-79r8-p8r7" type="text/html" />
+    </item>
     <item>
       <title>better-auth: Device login approval does not show the requesting client or permissions</title>
       <link>https://apps.massol.me/security-radar/?q=GHSA-q84f-53jg-9ppm#findings</link>
@@ -884,24 +901,6 @@ Original advisory: https://github.com/advisories/GHSA-j2pc-p785-8qxg
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-j2pc-p785-8qxg" type="text/html" />
-    </item>
-    <item>
-      <title>Improper control of generation of code ('code injection') in .NET Framework allows an...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-142748#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:14 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-w9qr-77fg-vpph
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-w9qr-77fg-vpph" type="text/html" />
     </item>
   </channel>
 </rss>
