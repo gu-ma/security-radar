@@ -7,7 +7,345 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 21 Dec 2026 01:10:08 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 19:32:16 GMT</lastBuildDate>
+    <item>
+      <title>mysql2 before 3.25.0 contains an sql injection vulnerability in Connection.format() and...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-139877#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-139877#findings</guid>
+      <pubDate>Mon, 30 Nov 2026 18:32:20 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 7.4 (v3.1)
+
+Summary: ## Summary When a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s client-side escaping is unsafe and values passed to `connection.query()` are vulnerable to SQL injection - including through the standard parameterised `connection.query('… WHERE x = ?', [value])` pattern that is relied on as safe. - **Root cause:** mysql2 escapes a single quote as `\'` regardless of SQL mode. Under `NO_BACKSLASH_ESCAPES` the server reads `\` as a literal character, so the `'` closes the string literal and the text after it runs as SQL. - **Affected path:** values sent via `connection.query()` / `connection.escape()` / `SqlString.escape()` (text protocol). `connection.execute()` (prepared statements) is **not** affected. - **Fix:** fixed in 3.25.0 by commit `ef0dfa4` (PR #4684), which tracks the server's `NO_BACKSLASH_ESCAPES` status and doubles quotes (`''`) when the mode is active.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fx9j-5664-pqx4
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-fx9j-5664-pqx4" type="text/html" />
+    </item>
+    <item>
+      <title>parse5: denial of service through incorrect low-surrogate pairing</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133245#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133245#findings</guid>
+      <pubDate>Thu, 19 Nov 2026 18:31:57 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-wp8c-jm64-5g84
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-wp8c-jm64-5g84" type="text/html" />
+    </item>
+    <item>
+      <title>PapaParse: quadratic-time quoted CSV parsing causes denial of service</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-127056#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-127056#findings</guid>
+      <pubDate>Thu, 12 Nov 2026 15:31:55 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: PapaParse before 5.7.1 contains an inefficient algorithmic complexity vulnerability that allows remote unauthenticated attackers to cause denial of service by submitting delimiter-free quoted CSV input to Papa.parse(). Attackers can supply a single-column quoted CSV with no delimiters, triggering repeated full-buffer indexOf scans per row that grow quadratically with input size, exhausting CPU and blocking the Node.js event loop or freezing a browser tab.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2m3w-6mh6-8j3w
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-2m3w-6mh6-8j3w" type="text/html" />
+    </item>
+    <item>
+      <title>mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bi</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 19:18:57 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.3
+
+Summary: mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-155815
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155815" type="text/html" />
+    </item>
+    <item>
+      <title>plist has uncontrolled recursion in its binary property-list parser</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-124078#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-124078#findings</guid>
+      <pubDate>Fri, 06 Nov 2026 21:31:32 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-rwwr-mcmf-whxp
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-rwwr-mcmf-whxp" type="text/html" />
+    </item>
+    <item>
+      <title>Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-123859#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-123859#findings</guid>
+      <pubDate>Fri, 06 Nov 2026 18:35:24 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-wfjf-896m-7r59
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-wfjf-896m-7r59" type="text/html" />
+    </item>
+    <item>
+      <title>A potential security vulnerability identified with HPE IceWall MFA products could be exploited allow improper authentication.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-95792#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-95792#findings</guid>
+      <pubDate>Tue, 01 Dec 2026 07:17:19 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: A potential security vulnerability identified with HPE IceWall MFA products could be exploited allow improper authentication.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-95792
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-95792" type="text/html" />
+    </item>
+    <item>
+      <title>Mammoth.js: style-map tokenizer regular expression denial of service</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-105219#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-105219#findings</guid>
+      <pubDate>Sun, 04 Oct 2026 18:30:21 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: Mammoth.js 1.3.0 before 1.12.3 contains a regular expression denial of service vulnerability in the style map tokeniser in lib/styles/parser/tokeniser.js due to overlapping regex alternatives. Attackers can supply a crafted .docx with an unterminated quoted string of repeated backslash escapes in mammoth/style-map to block the Node.js event loop.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fp33-4hh4-xjj5
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-fp33-4hh4-xjj5" type="text/html" />
+    </item>
+    <item>
+      <title>http-cache-semantics: improperly matches Vary wildcard values</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-93750#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-93750#findings</guid>
+      <pubDate>Fri, 18 Sep 2026 18:31:44 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 5.9 (v3.1)
+
+Summary: http-cache-semantics through 4.2.0 contains a cache validation vulnerability in the _varyMatches() function that fails to properly validate Vary header wildcards due to byte-for-byte string comparison. Attackers can request URLs previously fetched by other clients to receive cached responses intended for different users, disclosing sensitive information across clients.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-f27v-pv5m-c5g6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-f27v-pv5m-c5g6" type="text/html" />
+    </item>
+    <item>
+      <title>A flaw was found in GIMP's PSD file format plugin. This vulnerability, an unsigned integer underflow in the `block_rem` variable, occurs when a user o</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-59090#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-59090#findings</guid>
+      <pubDate>Mon, 10 Aug 2026 13:19:51 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9
+
+Summary: A flaw was found in GIMP's PSD file format plugin. This vulnerability, an unsigned integer underflow in the `block_rem` variable, occurs when a user opens a specially crafted `.psd` image file. The underflow leads to parser confusion, enabling an attacker to inject arbitrary data as layer resource blocks. This can ultimately result in arbitrary code execution, allowing the attacker to run malicious code on the victim's system.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-59090
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-59090" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in Microsoft Windows Search Component allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-124096#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-124096#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:20:05 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in Microsoft Windows Search Component allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-124096
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-124096" type="text/html" />
+    </item>
+    <item>
+      <title>Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33940#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33940#findings</guid>
+      <pubDate>Fri, 27 Mar 2026 18:21:44 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Summary A crafted object placed in the template context can bypass all conditional guards in `resolvePartial()` and cause `invokePartial()` to return `undefined`. The Handlebars runtime then treats the unresolved partial as a source that needs to be compiled, passing the crafted object to `env.compile()`. Because the object is a valid Handlebars AST containing injected code, the generated JavaScript executes arbitrary commands on the server. The attack requires the adversary to control a value that can be returned by a dynamic partial lookup. ## Description The vulnerable code path spans two functions in `lib/handlebars/runtime.js`: **`resolvePartial()`:** A crafted object with `call: true` satisfies the first branch condition (`partial.call`) and causes an early return of the original object itself, because none of the remaining conditionals (string check, `options.partials` lookup, 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xhpv-hc6g-r9c6
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xhpv-hc6g-r9c6" type="text/html" />
+    </item>
+    <item>
+      <title>Handlebars.js has JavaScript Injection via AST Type Confusion</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33937#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33937#findings</guid>
+      <pubDate>Fri, 27 Mar 2026 18:19:58 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ## Summary `Handlebars.compile()` accepts a pre-parsed AST object in addition to a template string. The `value` field of a `NumberLiteral` AST node is emitted directly into the generated JavaScript without quoting or sanitization. An attacker who can supply a crafted AST to `compile()` can therefore inject and execute arbitrary JavaScript, leading to Remote Code Execution on the server. ## Description `Handlebars.compile()` accepts either a template string or a pre-parsed AST. When an AST is supplied, the JavaScript code generator in `lib/handlebars/compiler/javascript-compiler.js` emits `NumberLiteral` values verbatim: ```javascript // Simplified representation of the vulnerable code path: // NumberLiteral.value is appended to the generated code without escaping compiledCode += numberLiteralNode.value; ``` Because the value is not wrapped in quotes or otherwise sanitized, passing a stri
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2w6w-674q-4c4q
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-2w6w-674q-4c4q" type="text/html" />
+    </item>
+    <item>
+      <title>Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33941#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33941#findings</guid>
+      <pubDate>Fri, 27 Mar 2026 18:22:10 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.2 (v3.1)
+
+Summary: ## Summary The Handlebars CLI precompiler (`bin/handlebars` / `lib/precompiler.js`) concatenates user-controlled strings  -  template file names and several CLI options  -  directly into the JavaScript it emits, without any escaping or sanitization. An attacker who can influence template filenames or CLI arguments can inject arbitrary JavaScript that executes when the generated bundle is loaded in Node.js or a browser. ## Description `lib/precompiler.js` generates JavaScript source by string-interpolating several values directly into the output. Four distinct injection points exist: ### 1. Template name injection ```javascript // Vulnerable code pattern output += 'templates["' + template.name + '"] = template(...)'; ``` `template.name` is derived from the file system path. A filename containing `"` or `'];` breaks out of the string literal and injects arbitrary JavaScript. ### 2. Namespa
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-xjpj-3mr7-gcpf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-xjpj-3mr7-gcpf" type="text/html" />
+    </item>
+    <item>
+      <title>LiquidJS: memoryLimit Bypass through Negative Range Values Leads to Process Crash</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33285#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33285#findings</guid>
+      <pubDate>Wed, 25 Mar 2026 17:40:53 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary LiquidJS's `memoryLimit` security mechanism can be completely bypassed by using reverse range expressions (e.g., `(100000000..1)`), allowing an attacker to allocate unlimited memory. Combined with a string flattening operation (e.g., `replace` filter), this causes a **V8 Fatal error that crashes the Node.js process**, resulting in complete denial of service from a single HTTP request. ### Details When LiquidJS evaluates a range token `(low..high)`, it calls `ctx.memoryLimit.use(high - low + 1)` in `src/render/expression.ts:70` to account for memory usage. However, for reverse ranges where `low &gt; high` (e.g., `(100000000..1)`), this computation yields a negative value (`1 - 100000000 + 1 = -99999998`). The `Limiter.use()` method in `src/util/limiter.ts:11-14` does not validate that the `count` parameter is non-negative. It simply adds `count` to `this.base`, causing the intern
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9r5m-9576-7f6x
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-9r5m-9576-7f6x" type="text/html" />
+    </item>
+    <item>
+      <title>Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to p</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2024-3157#findings</guid>
+      <pubDate>Wed, 10 Apr 2024 19:15:49 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.6
+
+Summary: Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2024-3157
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" type="text/html" />
+    </item>
+    <item>
+      <title>Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-156317#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-156317#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 12:31:10 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-w3fg-6gf8-p2gg
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-w3fg-6gf8-p2gg" type="text/html" />
+    </item>
+    <item>
+      <title>Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-156316#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-156316#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 12:31:10 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-6hh8-wcqw-qhvm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6hh8-wcqw-qhvm" type="text/html" />
+    </item>
+    <item>
+      <title>HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-156301#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-156301#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 12:31:05 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-56x4-hjg6-p7hf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-56x4-hjg6-p7hf" type="text/html" />
+    </item>
     <item>
       <title>node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</link>
@@ -565,342 +903,6 @@ Original advisory: https://access.redhat.com/security/cve/CVE-2026-85462
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Containers &amp; registries</category>
       <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85462" type="text/html" />
-    </item>
-    <item>
-      <title>quay-builder: quay-builder: Registration JWT logged at INFO level</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85461#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85461#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5
-
-Summary: A flaw was found in quay-builder where a registration JSON Web Token (JWT), used for authenticating the builder, is logged at an informational level during startup. This sensitive token is printed verbatim in container logs, which can be accessed by users with namespace view permissions or log-platform operators. An attacker with such access could read the JWT from the logs and use it to impersonate the builder, potentially gaining unauthorized access to push and pull tokens, and SSH deploy keys. This could lead to unauthorized registry operations.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85461
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85461" type="text/html" />
-    </item>
-    <item>
-      <title>quay: Red Hat Quay: AngularJS template injection in the OAuth consent page allows session compromise</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125962#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125962#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.3
-
-Summary: A flaw was found in the OAuth consent page of Red Hat Quay. Application names are rendered into a page that bootstraps AngularJS without being marked non-bindable, so a crafted application name is evaluated as an AngularJS expression. An organization administrator can store a name that executes script in the session of any user who opens the consent page, including co-administrators and superusers, which can lead to session compromise.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-125962
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125962" type="text/html" />
-    </item>
-    <item>
-      <title>quay: Red Hat Quay: scoped credentials can authorise an OAuth application for any scope</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125931#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125931#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1
-
-Summary: A flaw was found in Red Hat Quay. The OAuth application authorization endpoint does not compare the scope requested for a new token with the scopes of the credential used to authorize the application. An attacker holding a token of limited scope can obtain a token with any scope its user can approve, escalating a read only credential to repository, organization or user administration.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-125931
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125931" type="text/html" />
-    </item>
-    <item>
-      <title>quay: Red Hat Quay: scoped credentials gain full account rights over /v1 through a signed grant</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125930#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125930#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1
-
-Summary: A flaw was found in the legacy v1 API of Red Hat Quay. A signed grant issued by the v1 API carries the full rights of the account named in it, regardless of the scope of the credential used to obtain it. A credential of any scope, such as an OAuth token with read only access, can therefore be used to read private repository metadata and to set the account password, leading to account takeover.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-125930
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Cloud &amp; identity</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125930" type="text/html" />
-    </item>
-    <item>
-      <title>quay: Red Hat Quay: upstream proxy forwards the browser session and returns upstream headers on the registry origin</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125929#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125929#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.3
-
-Summary: A flaw was found in the upstream proxy of Red Hat Quay. When proxy cache is enabled, the proxy forwards the browsing user's cookies, including the session cookie, to the upstream configured by an organization administrator, and returns the upstream's response headers and body on the registry origin. An attacker who controls an upstream can obtain a user's session, or run script in that user's session, when the user opens a crafted link.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-125929
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125929" type="text/html" />
-    </item>
-    <item>
-      <title>quay: Red Hat Quay: v1 image IDs resolved without a repository check allow cross-repository tag writes</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125928#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125928#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.1
-
-Summary: A flaw was found in the legacy v1 API of Red Hat Quay. Image identifiers supplied in a request body are resolved to a manifest without checking that the manifest belongs to the repository named in the request. A user with write access to any repository can create or move tags in another repository, and a user with read access to any repository can read another repository's v1 image metadata.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-125928
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-125928" type="text/html" />
-    </item>
-    <item>
-      <title>TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-34583#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-34583#findings</guid>
-      <pubDate>Fri, 18 Dec 2026 23:13:21 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces. ### Details The current blacklist includes common private ranges but omits several important blocks. #### Missing IPv4 ranges * `0.0.0.0/8` * `100.64.0.0/10` (Carrier-Grade NAT) * `192.0.0.0/24` * `192.0.2.0/24` (TEST-NET-1) * `198.18.0.0/15` * `198.51.100.0/24` * `203.0.113.0/24` * `224.0.0.0/4` (multicast) * `240.0.0.0/4` (reserved) #### Missing IPv6 ranges * `::/128` (unspecified) * `fe80::/10` (link-local) * `ff00::/8` (multicast) * `2001:db8::/32` (documentation) * `2001:10::/28` * `::ffff:0:0/96` (IPv4-mapped) * `fec0::/10` Example bypass: ``` GET /proxy?url=http://[::ffff:127.0.0.1]/ ``` If not explicitly blocked, this may reach localhost via IPv4-mapped IPv6. ### PoC Example direct access: ``` GET /proxy?url=http
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-r86g-382c-jjp2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-r86g-382c-jjp2" type="text/html" />
-    </item>
-    <item>
-      <title>A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-143945#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-143945#findings</guid>
-      <pubDate>Thu, 17 Dec 2026 21:34:47 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.0)
-
-Summary: A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x786-6gw9-p85p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x786-6gw9-p85p" type="text/html" />
-    </item>
-    <item>
-      <title>Out-of-bounds read in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-129213#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-129213#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:21:15 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Out-of-bounds read in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-129213
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-129213" type="text/html" />
-    </item>
-    <item>
-      <title>An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20....</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-28706#findings</guid>
-      <pubDate>Wed, 16 Dec 2026 21:22:31 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: An unsafe default password exists for the Linux root user of Econolite Cobalt 03.02.20. Successful recovery of `/etc/shadow` enables an attacker to crack the cryptographically weak password hash to the root account, shared across devices. An attacker can authenticate with default credentials to trigger this vulnerability.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6fvg-7q9g-wcf6
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6fvg-7q9g-wcf6" type="text/html" />
-    </item>
-    <item>
-      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155121#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155121#findings</guid>
-      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6wjm-582w-v6xp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6wjm-582w-v6xp" type="text/html" />
-    </item>
-    <item>
-      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155119#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155119#findings</guid>
-      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-c73r-p59c-94mq
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-c73r-p59c-94mq" type="text/html" />
-    </item>
-    <item>
-      <title>A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155120#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155120#findings</guid>
-      <pubDate>Fri, 18 Dec 2026 15:32:08 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-r2v5-qrh3-r3pg
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-r2v5-qrh3-r3pg" type="text/html" />
-    </item>
-    <item>
-      <title>Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-122186#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-122186#findings</guid>
-      <pubDate>Thu, 17 Dec 2026 23:18:24 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.3 (v3.1)
-
-Summary: Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6h4m-7fc9-6737
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6h4m-7fc9-6737" type="text/html" />
-    </item>
-    <item>
-      <title>Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125148#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125148#findings</guid>
-      <pubDate>Thu, 17 Dec 2026 23:19:14 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7crm-42g2-hw6p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Unclassified</category>
-      <category>Privilege escalation</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-7crm-42g2-hw6p" type="text/html" />
-    </item>
-    <item>
-      <title>OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-154844#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-154844#findings</guid>
-      <pubDate>Thu, 17 Dec 2026 15:34:06 GMT</pubDate>
-      <description>Severity: CRITICAL
-
-Summary: OpenStack Manila before 23.0.2 mishandles validation of IP access rules. By adding an access rule with a crafted IPv6 scope identifier to an NFS share, an authenticated project member may inject entries into the NFS exports of the machine serving the share (the manila-share manager host itself with the LVM driver), resulting in its entire root file system being exported read-write to any client and full root compromise of that machine. Only deployments running Python 3.9 or later with the LVM or generic share drivers, or out-of-tree drivers that write IP access rules into NFS export configuration, are affected.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hp98-xjqg-m8hv
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-hp98-xjqg-m8hv" type="text/html" />
-    </item>
-    <item>
-      <title>A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-149288#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-149288#findings</guid>
-      <pubDate>Thu, 17 Dec 2026 15:33:12 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: A CLI command authorization RBAC vulnerability was discovered in Nokia SR Linux in versions earlier than 26.7.3, 25.10.6 and 24.10.9. SR Linux has several commands which are only available in the CLI. An authenticated user with access to the CLI or JSON-RPC interface can execute unauthorized CLI-only commands by creating an alias to them or by entering them and then using command history to recall them.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9ghf-q8x5-8pmg
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-9ghf-q8x5-8pmg" type="text/html" />
-    </item>
-    <item>
-      <title>Mitel MiCollab Untrusted Search Path Vulnerability</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155117#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155117#findings</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: UNKNOWN
-
-Summary: Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in Windows NetBIOS allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-125554#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-125554#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:34 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Heap-based buffer overflow in Windows NetBIOS allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-125554
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-125554" type="text/html" />
     </item>
   </channel>
 </rss>

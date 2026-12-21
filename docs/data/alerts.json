@@ -1,13 +1,54 @@
 {
   "alerts": [
     {
+      "affected": [
+        "Red Hat Quay"
+      ],
+      "aliases": [
+        "CVE-2026-155794"
+      ],
+      "attention_score": 105,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-21T21:04:07Z",
+      "id": "CVE-2026-155794",
+      "last_seen": "2026-12-21T21:04:07Z",
+      "matched_topics": [
+        "Quay"
+      ],
+      "modified": "2026-12-18T19:17:13Z",
+      "priority": "review",
+      "published": "2026-12-18T19:17:13Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "Red Hat Security Data API",
+          "url": "https://access.redhat.com/security/cve/CVE-2026-155794"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "svglib before 2.6.0 contains an uncontrolled resource consumption vulnerability in svg2rlg() because the use clone budget in _UseExpansionCounter.allow_clone ignores element size. Attackers can supply a small SVG where many use elements reference one element with a huge d or points attribute, exhausting CPU and memory of the converting process.",
+      "title": "svglib: svglib: Denial of Service via excessive SVG element expansion",
+      "why_it_matters": "svglib before 2.6.0 contains an uncontrolled resource consumption vulnerability in svg2rlg() because the use clone budget in _UseExpansionCounter.allow_clone ignores element size. Attackers can supply a small SVG where many use elements reference one element with a huge d or points attribute, exhausting CPU and memory of the converting process."
+    },
+    {
       "affected": [],
       "aliases": [
-        "CVE-2026-155756",
-        "GHSA-4w9p-q5wh-ph36"
+        "CVE-2026-156301",
+        "GHSA-56x4-hjg6-p7hf"
       ],
       "attention_score": 75,
       "categories": [
+        "containers",
         "infrastructure"
       ],
       "cvss": 9.8,
@@ -15,72 +56,143 @@
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T05:41:12Z",
-      "id": "CVE-2026-155756",
-      "last_seen": "2026-12-21T05:41:12Z",
+      "first_seen": "2026-12-21T21:04:07Z",
+      "id": "CVE-2026-156301",
+      "last_seen": "2026-12-21T21:04:07Z",
       "matched_topics": [
-        "Linux"
+        "Docker"
       ],
-      "modified": "2026-12-20T21:32:00Z",
+      "modified": "2026-12-21T12:31:07Z",
       "priority": "review",
-      "published": "2026-12-20T21:31:58Z",
+      "published": "2026-12-21T12:31:05Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-4w9p-q5wh-ph36"
+          "url": "https://github.com/advisories/GHSA-56x4-hjg6-p7hf"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows).",
-      "title": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication...",
-      "why_it_matters": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows)."
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
+      "title": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose...",
+      "why_it_matters": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state."
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-91974",
-        "GHSA-7qfq-hcwq-pmcj"
+        "CVE-2026-156317",
+        "GHSA-w3fg-6gf8-p2gg"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-21T21:04:07Z",
+      "id": "CVE-2026-156317",
+      "last_seen": "2026-12-21T21:04:07Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-21T12:31:12Z",
+      "priority": "review",
+      "published": "2026-12-21T12:31:10Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-w3fg-6gf8-p2gg"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0.",
+      "title": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot...",
+      "why_it_matters": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-156316",
+        "GHSA-6hh8-wcqw-qhvm"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-21T21:04:07Z",
+      "id": "CVE-2026-156316",
+      "last_seen": "2026-12-21T21:04:07Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-21T12:31:12Z",
+      "priority": "review",
+      "published": "2026-12-21T12:31:10Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6hh8-wcqw-qhvm"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root.",
+      "title": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild...",
+      "why_it_matters": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-155815"
       ],
       "attention_score": 75,
       "categories": [
         "dependencies",
         "infrastructure"
       ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
+      "cvss": 9.3,
+      "cvss_version": "",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T05:41:12Z",
-      "id": "CVE-2026-91974",
-      "last_seen": "2026-12-21T05:41:12Z",
+      "first_seen": "2026-12-21T21:04:07Z",
+      "id": "CVE-2026-155815",
+      "last_seen": "2026-12-21T21:04:07Z",
       "matched_topics": [
-        "npm"
+        "Python"
       ],
-      "modified": "2026-12-21T00:30:48Z",
+      "modified": "2026-12-21T19:18:57.693",
       "priority": "review",
-      "published": "2026-12-20T23:16:05.313",
-      "security_topics": [],
+      "published": "2026-12-21T19:18:57.693",
+      "security_topics": [
+        "Remote code execution"
+      ],
       "severity": "critical",
       "sources": [
         {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-7qfq-hcwq-pmcj"
-        },
-        {
           "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91974"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155815"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root.",
-      "title": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on...",
-      "why_it_matters": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root."
+      "summary": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.",
+      "title": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bi",
+      "why_it_matters": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process."
     }
   ],
-  "generated_at": "2026-12-21T05:41:12Z",
+  "generated_at": "2026-12-21T21:04:07Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
