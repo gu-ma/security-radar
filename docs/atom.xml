@@ -8,7 +8,222 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-20T07:22:24Z</atom:updated>
+  <atom:updated>2026-12-21T01:10:08Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</atom:id>
+    <atom:title>node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</atom:title>
+    <atom:published>2026-12-05T00:16:01Z</atom:published>
+    <atom:updated>2026-12-21T01:10:08Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-9239-v992-p74f" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Summary The `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny service with 65,608 bytes, at stock settings. ### Details The check runs from the decompressor's `'data'` event, which fires once per call to node zlib's *synchronous* `_processChunk`  -  by then that input chunk's entire inflated output is resident: ```ts // src/parse.ts:550-555 this[UNZIP].on('data', chunk =&gt; { if (this[CHECKDECOMPRESSIONRATIO](chunk)) { this[CONSUMECHUNK](chunk) } }) ``` Compressed bytes are credited per `write()`, so the guard's resolution is the *caller's write size*, not the codec's output: a single large write front-loads the whole `inputSize × 1000` budget before the ra
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-9239-v992-p74f
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-74752#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+sctp: validate cookie AUTH...</atom:title>
+    <atom:published>2026-08-27T06:31:31Z</atom:published>
+    <atom:updated>2026-12-21T00:31:35Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-74752#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3494-mfxc-798j" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: sctp: validate cookie AUTH state before use When cookie authentication is disabled, COOKIE_ECHO restores fixed-size AUTH fields directly from peer-controlled cookie bytes. A forged RANDOM length, HMAC list, or CHUNKS list can then reach association consumers with lengths or identifiers that were never validated against the local backing arrays. A forged RANDOM length can cause out-of-bounds reads during key-vector construction. A forged HMAC identifier also caused a 32-byte write past a zero-length AUTH chunk, providing a primitive for a local privilege escalation chain. Validate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie trust boundary before copying them into the association. Reject invalid types, malformed lengths, unsupported HMAC identifiers, HMAC lists without SHA1, and forbidden chunk ids.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3494-mfxc-798j
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Privilege escalation" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-72472#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+nfs: use nfsi-&gt;rwsem to...</atom:title>
+    <atom:published>2026-08-15T06:32:26Z</atom:published>
+    <atom:updated>2026-12-21T00:31:34Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-72472#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-r6m9-5pwq-jfm2" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: nfs: use nfsi-&gt;rwsem to protect traversal of the file lock list Lingfeng identified a bug and suggested two solutions, but both appear to have issues. Generally, we cannot release flc_lock while iterating over the file lock list to avoid use-after-free (UAF) problems with file locks. However, functions like nfs_delegation_claim_locks and nfs4_reclaim_locks cannot adhere to this rule because recover_lock or nfs4_lock_delegation_recall may take a long time. To resolve this, NFS switches to using nfsi-&gt;rwsem for the same protection, and nfs_reclaim_locks follows this approach. Although nfs_delegation_claim_locks uses so_delegreturn_mutex instead, this is inadequate since a single inode can have multiple nfs4_state instances. Therefore, the fix is to also use nfsi-&gt;rwsem in this case. Furthermore, after commit c69899a17ca4 (
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r6m9-5pwq-jfm2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-91974#findings</atom:id>
+    <atom:title>xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on...</atom:title>
+    <atom:published>2026-12-20T23:16:05Z</atom:published>
+    <atom:updated>2026-12-21T00:30:48Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-91974#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-7qfq-hcwq-pmcj" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7qfq-hcwq-pmcj
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-89637#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+smb: client: fix UAF and...</atom:title>
+    <atom:published>2026-09-11T21:31:34Z</atom:published>
+    <atom:updated>2026-12-21T00:30:33Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-89637#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-q27p-5553-xhrr" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2 When a valid primary TRANSACT2 response has been received (mid-&gt;resp_buf set, mid-&gt;multiRsp true) and a subsequent secondary response causes cifs_check_trans2() to return false -- either because the SMB header is invalid (malformed != 0) or because check2ndT2() rejects the PDU -- handle_mid() overwrites mid-&gt;resp_buf with the new buffer (leaking the primary buffer) and, because mid-&gt;multiRsp is set, skips the server-&gt;smallbuf/bigbuf NULL-out. When the user thread frees mid-&gt;resp_buf, server-&gt;smallbuf or server-&gt;bigbuf is left dangling; the demux thread reuses it for the next packet, resulting in a use-after-free. Combine both early-exit conditions and, when mid-&gt;multiRsp is already set, abort the pending transaction inline: set multiEn
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-q27p-5553-xhrr
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-72463#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+xfrm: Fix dev use-after-free...</atom:title>
+    <atom:published>2026-08-15T06:32:25Z</atom:published>
+    <atom:updated>2026-12-21T00:30:29Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-72463#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-23r2-6gqr-3m38" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xfrm: Fix dev use-after-free in xfrm async resumption xfrm async resumption hold skb-&gt;dev refcnt until after transport_finish. However, xfrm_rcv_cb may modify skb-&gt;dev to tunnel dev without taking device reference, such as vti_rcv_cb. The subsequent async resumption will decrement the tunnel device's reference count, which lead to uaf of tunnel dev and refcnt leak of orig dev as below: unregister_netdevice: waiting for vti1 to become free. Usage count = -2 Stash the original skb-&gt;dev to fix refcnt imbalance. The new skb-&gt;dev set by xfrm_rcv_cb can race with device teardown. Extend rcu protection over xfrm_rcv_cb and transport_finish to prevent races.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-23r2-6gqr-3m38
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-155756#findings</atom:id>
+    <atom:title>A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication...</atom:title>
+    <atom:published>2026-12-20T21:31:58Z</atom:published>
+    <atom:updated>2026-12-20T21:32:00Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-155756#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-4w9p-q5wh-ph36" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows).
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-4w9p-q5wh-ph36
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+xfrm: fix selector matching...</atom:title>
+    <atom:published>2026-12-16T18:33:25Z</atom:published>
+    <atom:updated>2026-12-20T21:31:42Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-m5cp-6h8p-h8g9" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb-&gt;data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m5cp-6h8p-h8g9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139120#findings</atom:id>
+    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
+
+blk-mq: set up a queue under...</atom:title>
+    <atom:published>2026-11-30T15:32:17Z</atom:published>
+    <atom:updated>2026-12-20T21:30:29Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139120#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-c7w3-2hgr-3wfm" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: blk-mq: set up a queue under tag_list_lock blk_mq_init_allocated_queue() only takes tag_list_lock at the end, when it adds the queue to the set. Before that it sizes the queue by set-&gt;nr_hw_queues, hands out set-&gt;tags[], maps by set-&gt;map[], and blk_mq_map_swqueue() frees tags of the set. An update clearing the maps at that time makes the new queue free tags that all the other queues share. An NVMe controller reset during a namespace scan does exactly that. Take the lock before the first look at the set. An update can be part of error handling, so the allocations under the lock must not wait for IO: memalloc_noio_save(), as in add_disk_fwnode().
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-c7w3-2hgr-3wfm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings</atom:id>
+    <atom:title>supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via</atom:title>
+    <atom:published>2026-12-07T15:22:52Z</atom:published>
+    <atom:updated>2026-12-20T21:06:47Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146635" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.6
+
+Summary: supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI points to attacker hosts, capturing authorization codes and id_tokens to take over victim accounts via /auth/signinup.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-146635
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Cloud &amp; identity" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</atom:id>
+    <atom:title>A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potentia</atom:title>
+    <atom:published>2025-12-10T09:15:47Z</atom:published>
+    <atom:updated>2026-12-20T18:51:13Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-14087" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potential code execution via a buffer-underflow in the GVariant parser when processing maliciously crafted input strings.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-14087
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</atom:id>
     <atom:title>Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</atom:title>
@@ -721,25 +936,6 @@ Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
   </atom:entry>
   <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings</atom:id>
-    <atom:title>supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via</atom:title>
-    <atom:published>2026-12-07T15:22:52Z</atom:published>
-    <atom:updated>2026-12-17T20:48:06Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146635" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.6
-
-Summary: supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI points to attacker hosts, capturing authorization codes and id_tokens to take over victim accounts via /auth/signinup.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-146635
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Cloud &amp; identity" />
-  </atom:entry>
-  <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-125554#findings</atom:id>
     <atom:title>Heap-based buffer overflow in Windows NetBIOS allows an unauthorized attacker to execute code over a network.</atom:title>
     <atom:published>2026-12-08T18:20:34Z</atom:published>
@@ -753,202 +949,6 @@ Summary: Heap-based buffer overflow in Windows NetBIOS allows an unauthorized at
 Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
 
 Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-125554
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:11Z</atom:published>
-    <atom:updated>2026-12-17T18:42:48Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133381" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133381
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-155113#findings</atom:id>
-    <atom:title>AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthen</atom:title>
-    <atom:published>2026-12-17T16:19:01Z</atom:published>
-    <atom:updated>2026-12-17T18:34:56Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-155113#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155113" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: AnthonyGress lab-dash before version 2.0.0 contains a hard-coded JWT signing secret embedded across multiple backend source files that allows unauthenticated attackers to forge valid admin JSON Web Tokens when the SECRET environment variable is not configured. Attackers can use the publicly known hardcoded secret to sign admin-role JWTs and access the /api/config endpoint to steal stored service credentials, or invoke /api/system/update-container to trigger server-side docker exec() calls, resulting in full admin access, credential theft, and remote code execution in Docker deployments.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-155113
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings</atom:id>
-    <atom:title>Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database...</atom:title>
-    <atom:published>2026-12-15T22:19:24Z</atom:published>
-    <atom:updated>2026-12-17T16:36:19Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-127505#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7982-752h-g78v" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Vulnerability in the Oracle Autonomous Database Serverless product of Oracle Autonomous Database Serverless (component: ADBS Docker Image). Supported versions that are affected are 26.9.4.1-26ai and 26.9.4.2. Easily exploitable vulnerability allows high privileged attacker with network access via Oracle Net to compromise Oracle Autonomous Database Serverless. While the vulnerability is in Oracle Autonomous Database Serverless, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in takeover of Oracle Autonomous Database Serverless. CVSS 3.1 Base Score 9.1 (Confidentiality, Integrity and Availability impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H).
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-7982-752h-g78v
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-154890#findings</atom:id>
-    <atom:title>A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation...</atom:title>
-    <atom:published>2026-12-17T15:34:12Z</atom:published>
-    <atom:updated>2026-12-17T15:34:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-154890#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-xr4f-6q92-c7h2" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: A privilege escalation flaw was found in Operator Lifecycle Manager v0 (OLMv0) role aggregation as utilized by OpenShift Data Foundation. OLMv0 automatically aggregates permissions for operator-owned custom resources into default Kubernetes roles. A user granted an affected role through a namespace RoleBinding can create custom resources that trigger privileged actions by installed storage operators without sufficient authorization validation. Depending on the custom resource, an attacker can access sensitive storage secrets across namespaces, compromise volume snapshots, or escalate privileges to cluster administrator.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-xr4f-6q92-c7h2
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146045#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-nvme: reject a controller...</atom:title>
-    <atom:published>2026-12-16T18:33:28Z</atom:published>
-    <atom:updated>2026-12-17T15:33:24Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146045#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-h948-hjg7-whfm" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: nvme: reject a controller type change on reinitialization nvme_init_identify() caches id-&gt;cntrltype on every initialization, and the Identify Controller data is read again on every reconnect. A fabrics controller that reported itself as an I/O controller on the first connect can therefore report itself as an administrative controller on a reconnect, after its namespaces are in use. nvme_init_ctrl_finish() then overrides queue_count to 1, so the transport skips I/O queue setup and the queues that error recovery freed are never reallocated, leaving queue-&gt;sock NULL. The controller is switched to LIVE anyway with the namespaces still present, and nvme_check_ready() lets any request through once the state is LIVE, so blk-mq dispatches to the freed queue: Oops: general protection fault, probably for non-canonical address 0xdf
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-h948-hjg7-whfm
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-xfrm: fix selector matching...</atom:title>
-    <atom:published>2026-12-16T18:33:25Z</atom:published>
-    <atom:updated>2026-12-17T15:33:23Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-m5cp-6h8p-h8g9" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb-&gt;data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m5cp-6h8p-h8g9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145952#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-NFSv4/flexfiles: Hold a...</atom:title>
-    <atom:published>2026-12-16T18:33:05Z</atom:published>
-    <atom:updated>2026-12-17T15:33:18Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145952#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-5hv2-h2c3-fgvp" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: NFSv4/flexfiles: Hold a device node reference for layoutstats encoding ff_layout_mirror_prepare_stats() records a stripe's device under i_lock, but the layoutstats/layoutreturn XDR encode runs later and dereferences the mirror's pinned device node (for the DS netaddr) with no reference of its own. Once a CHANGE notification can re-point the pinned node, that read becomes use-after-free. Take a node reference at prepare time and carry it with the stripe in a per-devinfo nfs4_ff_layoutstat_priv, released in ff_layout_free_layoutstats(). The priv entries live alongside the devinfo array: co-allocated for LAYOUTSTATS, an additional member of nfs4_flexfile_layoutreturn_args for LAYOUTRETURN.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5hv2-h2c3-fgvp
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145923#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-xen/events: take xenbus...</atom:title>
-    <atom:published>2026-12-10T09:32:33Z</atom:published>
-    <atom:updated>2026-12-17T15:32:43Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145923#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-w867-jhmm-v8m9" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: xen/events: take xenbus device reference for events A concurrent spurious event for a device which is just being torn down might access the already freed per-device data when incrementing the spurious event counter. In order to avoid UAF, take a device reference when allocating a xenbus event and put the reference only when freeing the event. This is part of XSA-544.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-w867-jhmm-v8m9
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146174#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-usbip: clear actual_length...</atom:title>
-    <atom:published>2026-12-16T18:34:01Z</atom:published>
-    <atom:updated>2026-12-17T15:32:29Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146174#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-5p38-wxpr-6792" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: usbip: clear actual_length after a failed receive vhci_recv_ret_submit() receives the transfer buffer for an IN URB. When usbip_recv_xbuff() fails, it sets urb-&gt;status to -EPROTO and gives the URB back, but leaves urb-&gt;actual_length at the value supplied by the usbip peer. A malicious peer can set actual_length larger than transfer_buffer_length; usbfs then copies that many bytes from the kmalloc(transfer_buffer_length) buffer to userspace: BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0 Read of size 88 at addr ... copy_urb_data_to_user+0x36f/0x480 Clear actual_length on the failure path so the failed URB never carries a peer-controlled length. The URB is completed with -EPROTO and userspace observes a zero-length, failed transfer.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5p38-wxpr-6792
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-145989#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-smb: client: retry writeback...</atom:title>
-    <atom:published>2026-12-16T18:33:16Z</atom:published>
-    <atom:updated>2026-12-17T15:32:19Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-145989#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-j2pc-p785-8qxg" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the 
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-j2pc-p785-8qxg
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Servers &amp; infrastructure" />

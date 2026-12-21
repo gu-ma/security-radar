@@ -1,6 +1,86 @@
 {
-  "alerts": [],
-  "generated_at": "2026-12-20T17:20:35Z",
+  "alerts": [
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-155756",
+        "GHSA-4w9p-q5wh-ph36"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-21T05:41:12Z",
+      "id": "CVE-2026-155756",
+      "last_seen": "2026-12-21T05:41:12Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-20T21:32:00Z",
+      "priority": "review",
+      "published": "2026-12-20T21:31:58Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-4w9p-q5wh-ph36"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows).",
+      "title": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication...",
+      "why_it_matters": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows)."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-91974",
+        "GHSA-7qfq-hcwq-pmcj"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-21T05:41:12Z",
+      "id": "CVE-2026-91974",
+      "last_seen": "2026-12-21T05:41:12Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-21T00:30:48Z",
+      "priority": "review",
+      "published": "2026-12-20T23:16:05.313",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-7qfq-hcwq-pmcj"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-91974"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root.",
+      "title": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on...",
+      "why_it_matters": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root."
+    }
+  ],
+  "generated_at": "2026-12-21T05:41:12Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
