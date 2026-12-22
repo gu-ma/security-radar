@@ -7,7 +7,459 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 21 Dec 2026 19:32:16 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 05:08:48 GMT</lastBuildDate>
+    <item>
+      <title>Vue I18n: sanitizeTranslatedHtml allows DOM XSS via javascript: URLs after an unquoted attribute value that contains a quote</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-144407#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-144407#findings</guid>
+      <pubDate>Fri, 04 Dec 2026 22:13:17 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.2 (v3.1)
+
+Summary: ### Summary When `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer replaces `javascript:` URLs in `href`, `xlink:href`, `src`, `action` and `formaction` with `about:blank`. It finds attributes with regular expressions, not with an HTML tokenizer. The two disagree when an **unquoted** attribute value contains a quote character. HTML allows that: `x=y"z="q` is one attribute, `x`, with the value `y"z="q`. The sanitizer instead reads `z="q href="` as a quoted attribute named `z`, and so it consumes the opening quote of the real `href`. The real `href="javascript:..."` is then never inspected: ```html &lt;iframe x=y"z="q src="javascript:alert(document.domain)"&gt;&lt;/iframe&gt; &lt;a x=y"z="q href="javascript:alert(document.domain)"&gt;click&lt;/a&gt; ``` Both strings come out of `sanitizeTranslatedHtml()` 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7356-3q55-jvxm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7356-3q55-jvxm" type="text/html" />
+    </item>
+    <item>
+      <title>OpenStack Object Storage (swift) Code Injection vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2012-4406#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2012-4406#findings</guid>
+      <pubDate>Tue, 17 May 2022 01:42:16 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: OpenStack Object Storage (swift) before 1.7.0 uses the loads function in the pickle Python module unsafely when storing and loading metadata in memcached, which allows remote attackers to execute arbitrary code via a crafted pickle object.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-v7mh-3jgf-r26c
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-v7mh-3jgf-r26c" type="text/html" />
+    </item>
+    <item>
+      <title>PySyft server-side arbitrary Python execution after code approval</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-31220#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-31220#findings</guid>
+      <pubDate>Tue, 12 May 2026 18:30:38 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: PySyft (Syft Datasite/Server) versions 0.9.5 and earlier are vulnerable to remote code execution due to insufficient validation and sandboxing of user-submitted code. The system allows low-privileged users to submit Python functions (via @sy.syft_function()) for remote execution on the server. While a code approval mechanism exists, the submitted code undergoes no security checks for dangerous operations (e.g., file access, command execution). Once approved, the code is executed within the server process using exec() and eval() functions without proper isolation. A remote attacker can leverage this to execute arbitrary Python code on the server, leading to complete compromise of the server environment.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-cfpg-c974-jfhq
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-cfpg-c974-jfhq" type="text/html" />
+    </item>
+    <item>
+      <title>TorchServe Server-Side Request Forgery vulnerability</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2023-43654#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2023-43654#findings</guid>
+      <pubDate>Mon, 02 Oct 2023 20:39:20 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ## Impact **Remote Server-Side Request Forgery (SSRF)** **Issue**: TorchServe default configuration lacks proper input validation, enabling third parties to invoke remote HTTP download requests and write files to the disk. This issue could be taken advantage of to compromise the integrity of the system and sensitive data. This issue is present in versions `0.1.0` to `0.8.1`. **Mitigation**: The user is able to load the model of their choice from any URL that they would like to use. The user of TorchServe is responsible for configuring both the [allowed_urls](https://github.com/pytorch/serve/blob/b3eced56b4d9d5d3b8597aa506a0bcf954d291bc/docs/configuration.md?plain=1#L296) and specifying the model URL to be used. A pull request to warn the user when the default value for `allowed_urls` is used has been merged - https://github.com/pytorch/serve/pull/2534. TorchServe release `0.8.2` includes
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8fxr-qfr9-p34w
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>AI &amp; ML tooling</category>
+      <category>Data exposure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8fxr-qfr9-p34w" type="text/html" />
+    </item>
+    <item>
+      <title>TensorFlow has a heap out-of-buffer read vulnerability in the QuantizeAndDequantize operation</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2023-25668#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2023-25668#findings</guid>
+      <pubDate>Fri, 24 Mar 2023 21:57:01 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Impact Attackers using Tensorflow can exploit the vulnerability. They can access heap memory which is not in the control of user, leading to a crash or RCE. When axis is larger than the dim of input, c-&gt;Dim(input,axis) goes out of bound. Same problem occurs in the QuantizeAndDequantizeV2/V3/V4/V4Grad operations too. ```python import tensorflow as tf @tf.function def test(): tf.raw_ops.QuantizeAndDequantizeV2(input=[2.5], input_min=[1.0], input_max=[10.0], signed_input=True, num_bits=1, range_given=True, round_mode='HALF_TO_EVEN', narrow_range=True, axis=0x7fffffff) test() ``` ### Patches We have patched the issue in GitHub commit [7b174a0f2e40ff3f3aa957aecddfd5aaae35eccb](https://github.com/tensorflow/tensorflow/commit/7b174a0f2e40ff3f3aa957aecddfd5aaae35eccb). The fix will be included in TensorFlow 2.12.0. We will also cherrypick this commit on TensorFlow 2.11.1 ### For more informa
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gw97-ff7c-9v96
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>AI &amp; ML tooling</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gw97-ff7c-9v96" type="text/html" />
+    </item>
+    <item>
+      <title>ReviewBoard and Djblets library are vulnerable to code execution</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2013-4409#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2013-4409#findings</guid>
+      <pubDate>Thu, 05 May 2022 00:29:00 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: An eval() vulnerability exists in Python Software Foundation Djblets version before 0.6.30 and 0.7.0 before 0.7.19 and Beanbag Review Board before 1.7.15 when parsing JSON requests allowing an attacker to execute arbitrary Python code.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-58h8-44mg-r43x
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-58h8-44mg-r43x" type="text/html" />
+    </item>
+    <item>
+      <title>amazon-redshift-python-driver vulnerable to Remote Code Execution via eval() Injection</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-8838#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-8838#findings</guid>
+      <pubDate>Fri, 29 May 2026 19:32:28 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Summary amazon-redshift-python-driver is the official Python connector for Amazon Redshift. In versions 2.1.13 and earlier, the driver insufficiently validates data received from the server during query result processing. A rogue server or man-in-the-middle could leverage this to execute arbitrary code on the client. ### Impact When a client connects to a rogue server implementing the PostgreSQL wire protocol, the server can send specially crafted query responses that the driver processes without adequate input validation. This could result in arbitrary code execution in the client process, potentially enabling command execution, file system access, or credential theft with the privileges of the client application. Impacted versions: &lt;=2.1.13 ### Patches This has been addressed in amazon-redshift-python-driver version 2.1.14 (https://github.com/aws/amazon-redshift-python-driver/relea
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-29h4-r29x-hchv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Cloud &amp; identity</category>
+      <category>Remote code execution</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-29h4-r29x-hchv" type="text/html" />
+    </item>
+    <item>
+      <title>decompress permits arbitrary symlink creation during archive extraction</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-39246#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-39246#findings</guid>
+      <pubDate>Fri, 10 Jul 2026 00:31:25 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: decompress through 4.2.1 allows arbitrary symlink creation during archive extraction. When processing symlink entries (type === 'symlink'), the x.linkname field from the archive is passed directly to fs.symlink() without validation (index.js line 121). The preventWritingThroughSymlink check on line 98 only applies to file entries, not symlink creation. An attacker can craft an archive with symlink entries pointing to sensitive files outside the extraction directory (e.g., /etc/passwd), enabling information disclosure when the application reads the extracted contents.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m5fg-qjq5-56fv
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Data exposure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m5fg-qjq5-56fv" type="text/html" />
+    </item>
+    <item>
+      <title>SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult()...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-156935#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-156935#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 23:19:05 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult() that allows unauthenticated attackers to execute code by sending crafted query packets. Attackers who can connect to the unauthenticated database server socket can place Python code in the last colon-separated query field to run code as the server user.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p6rw-cmqg-2qh7
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-p6rw-cmqg-2qh7" type="text/html" />
+    </item>
+    <item>
+      <title>orjson: compact serializer can write past the output buffer when closing nested arrays</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-120506#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-120506#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:33:23 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-x24x-6cph-g679
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-x24x-6cph-g679" type="text/html" />
+    </item>
+    <item>
+      <title>orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-111186#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-111186#findings</guid>
+      <pubDate>Thu, 10 Dec 2026 15:32:42 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.4 (v3.1)
+
+Summary: Affects orjson 3.12.0 and 3.13.0. The default compact serializer reserves output space for a Python list or tuple before writing its elements. Encoded strings can consume the space reserved for subsequent numbers, which the serializer writes without rechecking the remaining capacity in release builds. An attacker who can cause a service to serialize a crafted list of strings followed by numbers with orjson.dumps() can trigger a heap buffer overflow. The overflow can crash the process or disclose data from an earlier request in the returned JSON. With a suitable heap layout, subsequent use of a corrupted object can also allow the attacker to execute arbitrary code. Unfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gxwc-9pfr-x84p
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gxwc-9pfr-x84p" type="text/html" />
+    </item>
+    <item>
+      <title>Improper Privilege Management vulnerability in SUSE Rancher allows Privilege Escalation. A failure in the update logic of Rancher's admission Webhook</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2023-22651#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2023-22651#findings</guid>
+      <pubDate>Thu, 04 May 2023 08:15:22 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9
+
+Summary: Improper Privilege Management vulnerability in SUSE Rancher allows Privilege Escalation. A failure in the update logic of Rancher's admission Webhook may lead to the misconfiguration of the Webhook. This component enforces validation rules and security checks before resources are admitted into the Kubernetes cluster. The issue only affects users that upgrade from 2.6.x or 2.7.x to 2.7.2. Users that did a fresh install of 2.7.2 (and did not follow an upgrade path) are not affected.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2023-22651
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Privilege escalation</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2023-22651" type="text/html" />
+    </item>
+    <item>
+      <title>browser-use: SecurityWatchdog allowed-domains bypass through raw URL prefix matching</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-136453#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-136453#findings</guid>
+      <pubDate>Tue, 24 Nov 2026 21:31:24 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 6.5 (v3.1)
+
+Summary: browser-use before 1.0.0 contains an allowlist bypass vulnerability in the SecurityWatchdog's _is_url_match function that allows attackers to bypass domain restrictions by exploiting a raw-string startswith() comparison instead of parsed hostname validation. Attackers can craft URLs using userinfo injection or domain prefix confusion (e.g..com@attacker.com or .com.attacker.com) to redirect an LLM-controlled navigation to an arbitrary host, exfiltrating sensitive data such as secrets embedded in the URL to an attacker-controlled endpoint.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-4vv7-w5fq-6r65
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <category>Data exposure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-4vv7-w5fq-6r65" type="text/html" />
+    </item>
+    <item>
+      <title>A remote command execution vulnerability exists in gogs/gogs versions &lt;=0.12.7 when deployed on a Windows server. The vulnerability arises due to impr</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2022-1884#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2022-1884#findings</guid>
+      <pubDate>Fri, 15 Nov 2024 11:15:07 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: A remote command execution vulnerability exists in gogs/gogs versions &lt;=0.12.7 when deployed on a Windows server. The vulnerability arises due to improper validation of the `tree_path` parameter during file uploads. An attacker can set `tree_path=.git.` to upload a file into the .git directory, allowing them to write or rewrite the `.git/config` file. If the `core.sshCommand` is set, this can lead to remote command execution.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-1884
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-1884" type="text/html" />
+    </item>
+    <item>
+      <title>promzard context property names allow JavaScript code injection</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-127109#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-127109#findings</guid>
+      <pubDate>Thu, 12 Nov 2026 18:31:44 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: A code injection vulnerability in promzard’s template-loading functionality allows an attacker who can control property names in the context object (ctx) to execute arbitrary code with the privileges of the Node.js process. The library inserts context property names into a generated function’s parameter list without validation or escaping and evaluates the resulting source using `vm.runInThisContext()`. A crafted property name can escape the parameter list and inject JavaScript code, even when the template file is fully trusted.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fc4x-77cm-c82f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-fc4x-77cm-c82f" type="text/html" />
+    </item>
+    <item>
+      <title>probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-134164#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-134164#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 22:54:31 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: Found with AploSec and confirmed by execution. ## Summary A 9.6 KB JPEG whose EXIF IFD points back at itself through many sub-IFD tags makes `probe.sync` block the event loop for about 23 seconds. The cost grows about 15x each time the entry count doubles. The same code runs for `probe(stream)` and `probe(url)`. ## Affected versions - probe-image-size 7.4.0 (npm latest, published 2026-08-15). Default-branch HEAD 64565c3c ("7.4.0 released") is identical to the release, and it is still the latest commit and version as of 2026-10-22. - Also present, unchanged, in 7.3.0 (same timings). This is not the SVG advisory GHSA-gjj5-9665-rwrc; it is a different file and predates that fix. ## Details `lib/exif_utils.js:212`. While looking for the orientation tag, entries with tag 0x8769 (ExifIFD pointer) and 0xA005 (InteropIFD pointer) are queued and followed without remembering which IFD offsets were
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gvwc-5hr5-44p8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gvwc-5hr5-44p8" type="text/html" />
+    </item>
+    <item>
+      <title>mcp-remote OAuth authorization-server metadata allows blind SSRF</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-51995#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-51995#findings</guid>
+      <pubDate>Thu, 24 Sep 2026 15:31:34 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: An issue in mcp-remote 0.1.32 through 0.1.38 allows a remote attacker to obtain sensitive information via the src/lib/authorization-server-metadata.ts, src/lib/utils.ts components
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-5wmf-76f4-cg47
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Cloud &amp; identity</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-5wmf-76f4-cg47" type="text/html" />
+    </item>
+    <item>
+      <title>mcp-remote: SSE bearer-token origin binding claim requires validity review</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-52001#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-52001#findings</guid>
+      <pubDate>Thu, 24 Sep 2026 15:31:34 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: An issue in mcp-remote 0.1.18 through 0.1.38 allows a remote attacker to obtain sensitive information via the SSE transport eventSourceInit fetch wrapper " src/lib/utils.ts
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-4gh6-j99c-x6g2
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-4gh6-j99c-x6g2" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-r36q-8586-9vhq#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-r36q-8586-9vhq#findings</guid>
+      <pubDate>Wed, 25 Nov 2026 21:30:37 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-r9w7-75q6-r884. This link is maintained to preserve external references. ## Original Description Cron-parser through 5.10.0 contains an unbounded memory allocation vulnerability in CronExpressionParser.parse() that allows unauthenticated attackers to exhaust memory by supplying oversized cron fields. Attackers can submit a roughly 1.6 MB expression of repeated wildcard tokens that expand into huge arrays, exhausting the V8 heap and crashing the Node.js process.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r36q-8586-9vhq
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-r36q-8586-9vhq" type="text/html" />
+    </item>
+    <item>
+      <title>Docker Engine insecure-registry fallback via malicious DNS responses</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-92543#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-92543#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 22:36:26 GMT</pubDate>
+      <description>Severity: HIGH
+
+Summary: Docker Engine classifies a registry hostname as insecure using a DNS check that matches if any resolved address is insecure. `loadInsecureRegistries()` injects `127.0.0.0/8` and `::1/128` as insecure CIDRs by default. `isCIDRMatch` resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection. ### Impact Disclosure of registry credentials sent via `X-Registry-Auth` to an attacker-controlled host with an invalid certificate, or substitution of a trusted image tag with attacker-controlled manifest and layers in image store. ### Patches The issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-7cfq-22r6-qp73
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-7cfq-22r6-qp73" type="text/html" />
+    </item>
+    <item>
+      <title>Snowflake Snowpark Python SDK SQL injection through unescaped identifiers and path locations</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-15062#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-15062#findings</guid>
+      <pubDate>Wed, 08 Jul 2026 15:32:02 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.6 (v3.1)
+
+Summary: SQL injection vulnerabilities in the Snowflake Snowpark Python SDK (snowpark-python) versions prior to 1.53.0 could allow authenticated low-privilege users to execute SQL beyond their authorization scope. An attacker could exploit these vulnerabilities by embedding SQL payloads in source database column names to escalate privileges via the DataFrameReader.dbapi() API by supplying a specially crafted location parameter to DataFrameWriter write methods to redirect a COPY INTO to an arbitrary source query, or by including a backslash-single-quote sequence in an export path to defeat the normalize_path() sanitizer and inject SQL via DataFrame.to_csv(). Successful exploitation may result in source database compromise, unauthorized cross-tenant data exfiltration, or unauthorized read of Snowflake account data.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-872q-cxrp-279p
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-872q-cxrp-279p" type="text/html" />
+    </item>
+    <item>
+      <title>mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bi</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 19:18:57 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-155815
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155815" type="text/html" />
+    </item>
+    <item>
+      <title>Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 21:34:06 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 8.1 (v3.1)
+
+Summary: Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuration that allows unauthenticated remote attackers to forge valid authentication tokens. When neither BACKEND_JWT_SECRET nor SECRET_KEY is set, the backend signs and verifies JWTs with a built-in secret that is published in the project's public source code, and the instance starts with only a log warning. The vendor's standalone Docker example ships with SECRET_KEY commented out. An attacker who knows a valid user ID or base ID can sign a token with the public secret to impersonate that user, including an instance administrator, or to obtain owner permissions on that base, allowing them to read, modify, and delete its data.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-3pqf-3m4r-2mp8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3pqf-3m4r-2mp8" type="text/html" />
+    </item>
+    <item>
+      <title>Camunda 8.8.0 before 8.8.47, 8.9.0 before 8.9.29, 8.10.0 before 8.10.10, and 8.11.0-alpha1...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-77230#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-77230#findings</guid>
+      <pubDate>Wed, 25 Nov 2026 21:30:37 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 8.1 (v3.1)
+
+Summary: Camunda 8.8.0 before 8.8.47, 8.9.0 before 8.9.29, 8.10.0 before 8.10.10, and 8.11.0-alpha1 contain an insecure deserialization vulnerability in the persistent web session feature, which stores session attributes as Java-serialized data in secondary storage and deserializes them via an ObjectInputStream without an ObjectInputFilter. Attackers with write access to the web session index, such as an unauthenticated Elasticsearch cluster deployed via Camunda's docker-compose files, can plant a crafted serialized object and trigger deserialization by presenting a matching session cookie, which combined with a gadget chain like the bundled Commons Collections 3.1-RC1 library can lead to code execution as the Camunda service account.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-3r7p-3996-7mrq
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3r7p-3996-7mrq" type="text/html" />
+    </item>
+    <item>
+      <title>Duplicate Advisory: probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)</title>
+      <link>https://apps.massol.me/security-radar/?q=GHSA-mgwr-4754-f2x8#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-mgwr-4754-f2x8#findings</guid>
+      <pubDate>Sat, 21 Nov 2026 00:31:25 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-gvwc-5hr5-44p8. This link is maintained to preserve external references. ## Original Description probe-image-size before 7.5.0 contains an algorithmic-complexity denial of service vulnerability in lib/exif_utils.js that allows remote unauthenticated attackers to exhaust CPU by supplying self-referencing EXIF IFDs. Attackers can submit a crafted 9.6 KB JPEG with repeated ExifIFD and InteropIFD pointers to block the Node.js event loop for about 23 seconds.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mgwr-4754-f2x8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-mgwr-4754-f2x8" type="text/html" />
+    </item>
     <item>
       <title>mysql2 before 3.25.0 contains an sql injection vulnerability in Connection.format() and...</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-139877#findings</link>
@@ -62,25 +514,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Denial of service</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-2m3w-6mh6-8j3w" type="text/html" />
-    </item>
-    <item>
-      <title>mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bi</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155815#findings</guid>
-      <pubDate>Mon, 21 Dec 2026 19:18:57 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.3
-
-Summary: mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-155815
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-155815" type="text/html" />
     </item>
     <item>
       <title>plist has uncontrolled recursion in its binary property-list parser</title>
@@ -347,6 +780,23 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-56x4-hjg6-p7hf" type="text/html" />
     </item>
     <item>
+      <title>quay-bridge-operator: quay-bridge-operator: TLS certificate verification unconditionally disabled for Quay API client carrying superuser token</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85465#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85465#findings</guid>
+      <pubDate>Mon, 21 Dec 2026 11:39:33 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4
+
+Summary: A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://access.redhat.com/security/cve/CVE-2026-85465
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85465" type="text/html" />
+    </item>
+    <item>
       <title>node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</link>
       <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-140229#findings</guid>
@@ -458,451 +908,6 @@ Original advisory: https://github.com/advisories/GHSA-23r2-6gqr-3m38
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-23r2-6gqr-3m38" type="text/html" />
-    </item>
-    <item>
-      <title>A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-155756#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-155756#findings</guid>
-      <pubDate>Sun, 20 Dec 2026 21:31:58 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows).
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4w9p-q5wh-ph36
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4w9p-q5wh-ph36" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-xfrm: fix selector matching...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-146029#findings</guid>
-      <pubDate>Wed, 16 Dec 2026 18:33:25 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: xfrm: fix selector matching for IPv6 atomic fragments IPv6 atomic fragments contain a complete packet, but XFRM leaves the port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a matching policy. Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields only when every Fragment header is atomic. Use its offset when the transport header is before skb-&gt;data. Read with skb_header_pointer() so decoding does not pull or reallocate the skb.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m5cp-6h8p-h8g9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-m5cp-6h8p-h8g9" type="text/html" />
-    </item>
-    <item>
-      <title>In the Linux kernel, the following vulnerability has been resolved:
-
-blk-mq: set up a queue under...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-139120#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-139120#findings</guid>
-      <pubDate>Mon, 30 Nov 2026 15:32:17 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: blk-mq: set up a queue under tag_list_lock blk_mq_init_allocated_queue() only takes tag_list_lock at the end, when it adds the queue to the set. Before that it sizes the queue by set-&gt;nr_hw_queues, hands out set-&gt;tags[], maps by set-&gt;map[], and blk_mq_map_swqueue() frees tags of the set. An update clearing the maps at that time makes the new queue free tags that all the other queues share. An NVMe controller reset during a namespace scan does exactly that. Take the lock before the first look at the set. An update can be part of error handling, so the allocations under the lock must not wait for IO: memalloc_noio_save(), as in add_disk_fwnode().
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-c7w3-2hgr-3wfm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-c7w3-2hgr-3wfm" type="text/html" />
-    </item>
-    <item>
-      <title>supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-146635#findings</guid>
-      <pubDate>Mon, 07 Dec 2026 15:22:52 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.6
-
-Summary: supertokens-python before 0.29.3, 0.30.4, and 0.31.4 contains an open redirect vulnerability in apple_redirect_handler_post that leaks OAuth codes via unsigned state. Attackers can send crafted Apple sign-in links whose state frontendRedirectURI points to attacker hosts, capturing authorization codes and id_tokens to take over victim accounts via /auth/signinup.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-146635
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-146635" type="text/html" />
-    </item>
-    <item>
-      <title>A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potentia</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2025-14087#findings</guid>
-      <pubDate>Wed, 10 Dec 2025 09:15:47 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: A flaw was found in GLib (Gnome Lib). This vulnerability allows a remote attacker to cause heap corruption, leading to a denial of service or potential code execution via a buffer-underflow in the GVariant parser when processing maliciously crafted input strings.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2025-14087
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2025-14087" type="text/html" />
-    </item>
-    <item>
-      <title>Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-126195#findings</guid>
-      <pubDate>Wed, 09 Dec 2026 22:53:03 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8 (v3.1)
-
-Summary: ### Summary Ray is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embedded in object-dtype `.npy` files to be deserialized and executed. Because `allow_pickle=True` is bound before `**numpy_load_args` is forwarded, callers cannot restore NumPy's safer `allow_pickle=False` default through the public API; passing `allow_pickle=False` instead raises `TypeError`. An attacker who can influence the contents of a `.npy` file that a Ray Data pipeline later reads, for example on a shared filesystem, a multi-tenant object storage bucket, or an upstream ETL artifact, can execute arbitrary Python code in the Ray driver or worker process performing the read, with access to tha
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3pfc-79r8-p8r7
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-3pfc-79r8-p8r7" type="text/html" />
-    </item>
-    <item>
-      <title>better-auth: Device login approval does not show the requesting client or permissions</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-q84f-53jg-9ppm#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-q84f-53jg-9ppm#findings</guid>
-      <pubDate>Tue, 27 Oct 2026 14:49:53 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: ## Am I affected? You may be affected if you use `better-auth` from `1.3.8-beta.3` up to, but not including, `1.7.0-rc.3`, and you enable the `deviceAuthorization()` plugin. This range includes all 1.6 releases. You are affected only if all of these are also true: - An attacker can start a device request: `validateClient` is not configured, or the attacker can use a valid public client. - Before allowing approval, your approval page does not show, from server-checked data, which client is asking and the exact permissions it requests. - Users may approve a code or complete verification link they did not start and cannot compare with a device they have. - Your application accepts the session token that the device flow returns, for example through the bearer plugin. You are not affected if you do not enable the opt-in `deviceAuthorization()` plugin. ## Summary The device authorization plugi
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-q84f-53jg-9ppm
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-q84f-53jg-9ppm" type="text/html" />
-    </item>
-    <item>
-      <title>Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-10561#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-10561#findings</guid>
-      <pubDate>Tue, 06 Oct 2026 13:38:28 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: ### Summary Langflow's built-in Python interpreter components  -  `PythonREPLComponent` (Python Interpreter) and the legacy `PythonREPLToolComponent` (Python REPL Tool)  -  executed arbitrary user- or model-supplied Python code inside flows without effective sandboxing. Because the code ran in-process with the privileges of the Langflow service, any **authenticated** user who could edit and run a flow could achieve remote code execution and, from there, escalate privileges to superuser (e.g. by opening a database session and flipping `is_superuser`) or compromise the host. **This issue is fixed as of 1.10.1**, with additional hardening through 1.12.3. See *Remediation* below. ### Affected - **Package:** `langflow` (PyPI), and the underlying `lfx` package that ships the component. - **Vulnerable versions:** `&lt; 1.10.1`. - **Patched:** `1.10.1` (core fix). Upgrade to `&gt;= 1.12.3` for the com
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8qpj-27x8-pwpq
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-8qpj-27x8-pwpq" type="text/html" />
-    </item>
-    <item>
-      <title>quay-operator: quay-operator: routes/custom-host confused-deputy allows tenant-controlled hostname created with operator's cluster privilege</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85463#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85463#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.6
-
-Summary: A flaw was found in the quay-operator. A low-privileged user, by creating a QuayRegistry, can manipulate the operator to claim or contest a network route's hostname. This bypasses security mechanisms intended to prevent unauthorized hostname assignments. This vulnerability could enable traffic interception or denial of service for other services or tenants within the cluster.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85463
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Denial of service</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85463" type="text/html" />
-    </item>
-    <item>
-      <title>PraisonAI Dynamic Context history and terminal tools read files outside configured storage via path traversal</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-56833#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-56833#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 13:52:32 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: # PraisonAI Dynamic Context history and terminal tools read files outside configured storage via path traversal ## Summary PraisonAI's Dynamic Context module provides filesystem-backed history and terminal-log storage. The SDK reference describes the module as providing: - artifact storage for tool outputs, history, and terminal logs; - history persistence with search; and - terminal session logging. The module also exports agent-callable tool factories: - `create_history_tools()` returns `history_search`, `history_tail`, and `history_get`. - `create_terminal_tools()` returns `terminal_tail`, `terminal_grep`, and `terminal_commands`. Those tools accept `run_id` and `agent_id` arguments from the tool caller. The underlying stores join those values into filesystem paths without rejecting absolute paths or `..` traversal: ```python history_dir = self.base_dir / run_id / "history" return his
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-22cj-m4wf-fv2c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-22cj-m4wf-fv2c" type="text/html" />
-    </item>
-    <item>
-      <title>PraisonAI dynamic-context artifact tools read arbitrary host files outside artifact storage</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-56834#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-56834#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 13:52:51 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: # PraisonAI dynamic-context artifact tools read arbitrary host files outside artifact storage ## Summary PraisonAI's Dynamic Context Discovery feature exposes artifact helper tools through `ctx.get_tools()`: ```python ctx = setup_dynamic_context() agent = Agent( instructions="You are a data analyst.", tools=ctx.get_tools(), hooks=[ctx.get_middleware()], ) ``` The official documentation describes these helpers as a way for the agent to explore large tool-output artifacts that were queued by the middleware: - large tool outputs are saved as artifacts; - the agent receives compact artifact references; and - the agent uses `artifact_tail` and `artifact_grep` to explore that data. The implemented artifact tools do not enforce that the supplied `artifact_path` is an artifact created by the configured store or that it lives under the configured artifact base directory. Instead, `artifact_head`,
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-j7qx-p75m-wp7g
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-j7qx-p75m-wp7g" type="text/html" />
-    </item>
-    <item>
-      <title>PraisonAI: Compute-bridged file tools allow shell command injection</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57117#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57117#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 13:55:08 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: # Compute-bridged file tools allow shell command injection ## Summary `LocalManagedAgent` / `SandboxedAgent` compute bridging wraps `read_file`, `list_files`, and `write_file` when a compute provider is attached. The bridge converts those file operations into shell command strings using raw path arguments, then sends those strings to shell-backed compute providers. An attacker who can influence a file-tool path argument can break out of the quoted path and execute arbitrary shell commands in the compute environment. With `compute="local"`, commands execute through the local subprocess compute provider on the host. With Docker, commands execute in the container. ## Affected Product - Repository: `MervinPraison/PraisonAI` - Package: `praisonai` - Component: `src/praisonai/praisonai/integrations/managed_local.py` - Confirmed affected: - `v4.6.10` - `v4.6.56` - `v4.6.57` - current `main` at 
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-w6h2-fr4q-xvxv
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Containers &amp; registries</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-w6h2-fr4q-xvxv" type="text/html" />
-    </item>
-    <item>
-      <title>PraisonAI AgentTeam.launch exposes unauthenticated remote agent listing and invocation endpoints</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57118#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57118#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 13:57:32 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: # PraisonAI `AgentTeam.launch()` exposes unauthenticated remote agent invocation endpoints ## Summary PraisonAI's documented Python `AgentTeam.launch()` / `Agents.launch()` HTTP server starts externally reachable agent invocation endpoints without any authentication enforcement. The current implementation registers `GET /{path}/list`, `POST /{path}`, and `POST /{path}/{agent_id}` routes. The POST routes directly call `agent.chat(...)`. Requests with no `Authorization` header are accepted, and requests with an obviously wrong bearer token are also accepted. The default Python API bind host for `Agents.launch()` is `0.0.0.0`, and official documentation shows `host="0.0.0.0"` for remote access. This is a sibling/incomplete-fix variant of PraisonAI's prior unauthenticated API server and call server advisory family. Nearby server surfaces were hardened to require tokens, fail closed, or bind 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x8cv-xmq7-p8xp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x8cv-xmq7-p8xp" type="text/html" />
-    </item>
-    <item>
-      <title>PraisonAI Code agent tools fail open without a workspace boundary</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-56839#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-56839#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 13:59:26 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.3 (v3.1)
-
-Summary: # PraisonAI Code agent tools fail open without a workspace boundary ## Summary PraisonAI Code's agent-compatible `CODE_TOOLS` wrappers keep a global workspace root initialized to `None`. If an application uses `CODE_TOOLS`, `code_read_file`, `code_search_replace`, or `code_apply_diff` before calling `set_workspace()`, the wrappers pass `workspace=None` into lower-level helpers that only enforce path containment when a workspace is truthy. Absolute paths outside the intended project workspace are then read and modified. The official examples correctly call `set_workspace()` before `CODE_TOOLS`, and this report does not claim configured workspaces are ineffective. The issue is the fail-open default. PraisonAI's security documentation describes workspace boundaries as the path-traversal protection mechanism, and the already-published Python API arbitrary file write advisory (`GHSA-hvhp-v2gc
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gcq3-mfvh-3x25
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-gcq3-mfvh-3x25" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI MCPSecurity Basic/OAuth authentication policies accept invalid credentials without validation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57134#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57134#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:25:17 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.2 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports an `MCPSecurity` helper described in source as: ```text MCP Security - Authentication, authorization, and rate limiting Provides security policies for MCP servers. ``` Its `AuthMethod` type advertises five authentication methods: ```ts export type AuthMethod = 'none' | 'api-key' | 'bearer' | 'basic' | 'oauth'; ``` The authentication-policy evaluator, however, only validates credentials for `api-key` and `bearer`: ```ts if (policy.auth.method === 'api-key' || policy.auth.method === 'bearer') { const valid = policy.auth.validate ? await policy.auth.validate(token) : this.validateApiKey(token); if (!valid) { return { allowed: false, reason: 'Invalid credentials' }; } } return { allowed: true, context: { authenticated: true } }; ``` For `basic` and `oauth`, any non-empty `Authorization` header skips the supplied `validate` callback and
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4qq2-2j2x-x62c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4qq2-2j2x-x62c" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI SandboxExecutor network-isolated mode does not block non-proxy-aware network clients</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57135#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57135#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:28 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.6 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports a TypeScript `SandboxExecutor` with a `network-isolated` mode. The CLI lists that mode as: ```text network-isolated No network access (proxy blocked) ``` The implementation does not create a network namespace, firewall rule, socket filter, or proxy-enforced execution boundary. It only injects proxy environment variables into the child process: ```ts http_proxy: 'http://localhost:0', https_proxy: 'http://localhost:0', HTTP_PROXY: 'http://localhost:0', HTTPS_PROXY: 'http://localhost:0', no_proxy: '', NO_PROXY: '' ``` Clients that do not explicitly honor those proxy variables continue to use the host network stack. A local-only PoV shows that, inside `mode: "network-isolated"`, a proxy-aware Node invocation is stopped, while a plain Node HTTP client reaches a loopback HTTP server from the same sandboxed command environment. This is a 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-gqmf-56h7-rrpf
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-gqmf-56h7-rrpf" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI codeMode sandbox escape via Function constructor</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57138#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57138#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:32 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports a TypeScript built-in tool named `codeMode`. The package describes this tool as executing code in a sandboxed environment, marks its capability as `sandbox: true`, and registers it through the public tools facade. The implementation does not create an isolation boundary. It applies a small regular-expression blocklist, sets `process` and `require` to `undefined` inside a plain JavaScript object, and then executes attacker-controlled code with the host process `new Function` constructor: ```text const fn = new Function('sandbox', `with (sandbox) { ${code} }`); const result = fn(sandbox); ``` Because this runs in the host V8 context, code inside `codeMode` can use the JavaScript prototype chain to recover the real `Function` constructor: ```text ({}).constructor.constructor('return process')() ``` From a normal CommonJS application s
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vmmj-pfw7-fjwp
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vmmj-pfw7-fjwp" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI SandboxExecutor allowedCommands bypass via shell chaining</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57136#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57136#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:34 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports `SandboxExecutor`, `CommandValidator`, and `sandboxExec` as "safe command execution with restrictions." When `allowedCommands` is configured, `CommandValidator` checks only the first whitespace-delimited token of the command string. `SandboxExecutor` then passes the entire original string to `spawn("sh", ["-c", command])`. With a policy that allows only `echo`, this direct command is correctly rejected: ```sh cat /tmp/marker ``` but this chained command is accepted and executed: ```sh echo allowed; cat /tmp/marker ``` The shell executes `cat` even though `cat` is not allowlisted. This bypasses the command allowlist and can execute arbitrary shell commands with the PraisonAI process privileges when an application, CLI workflow, or agent pipeline exposes sandbox command execution to lower-trust users, prompts, or model output. The Po
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vjv9-7m7j-h833
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-vjv9-7m7j-h833" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI AgentOS exposes unauthenticated agent listing and invocation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57140#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57140#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:42 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.4 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` ships a TypeScript `AgentOS` HTTP server that defaults to `host: "0.0.0.0"` and registers sensitive agent routes without any authentication or authorization middleware. When a developer starts `AgentOS`, a network attacker who can reach the service can: - read configured agent names, roles, and the first 100 characters of each agent's instructions through `GET /api/agents`; and - invoke the selected agent through `POST /api/chat` without credentials. This is distinct from the existing Python/PyPI AgentOS and API-server advisories. The affected package here is `npm:praisonai`; the current published npm package is `1.7.1`, and the same TypeScript source is still present in refreshed `origin/main` at `v4.6.58`. ## Technical Details `AgentOSConfig` exposes host, CORS, and API-prefix settings but no authentication token, auth mode, or authoriza
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9752-mhqh-h34f
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-9752-mhqh-h34f" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI MCPServer exposes unauthenticated HTTP tools/call</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57139#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57139#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:48 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports a TypeScript `MCPServer` that can expose tools, resources, and prompts over an HTTP JSON-RPC transport with: ```ts await server.start({ port: 3000 }); ``` The HTTP transport has no authentication or authorization path. `MCPServerConfig` does not expose an auth/security setting, `startHttp()` ignores the `Authorization` header, and every POST request is parsed and forwarded directly to `handleRequest()`. That request handler dispatches sensitive MCP methods such as `tools/call`, `resources/read`, and `prompts/get`. The implementation also calls `this.httpServer.listen(port)` without a host argument. In Node.js this binds to the unspecified address; the local PoV observed `{ address: "::", family: "IPv6" }`, making the service reachable on all interfaces on systems where the port is exposed. This lets any network client that can reac
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-j4f3-55x4-r6q2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-j4f3-55x4-r6q2" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI AgentLoop onToolCall approval runs after tool execution</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57137#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57137#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:51 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` exports `createAgentLoop()`, whose `onToolCall` callback is documented and exampled as an approval hook. The implementation calls PraisonAI's `generateText()` wrapper with the caller's executable tools first, receives `toolResults`, and only then calls `onToolCall()`. Because AI SDK `generateText()` executes tools with an `execute` function as part of the generation call, `onToolCall` can deny a tool only after the sensitive side effect has already happened. PraisonAI then returns `finishReason: "tool_rejected"`, which is a false security signal: the rejected tool already ran. The PoV is deterministic and local-only. It uses mock AI SDK modules, no live model call, no API key, and no network target. The tool increments an in-memory counter rather than touching the filesystem or executing commands. ## Technical Details In `src/praisonai-ts/
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-h2w2-v7j6-xqm4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-h2w2-v7j6-xqm4" type="text/html" />
-    </item>
-    <item>
-      <title>npm PraisonAI utility shell safe-command wrapper allowlist bypass via shell chaining</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-57133#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-57133#findings</guid>
-      <pubDate>Thu, 18 Jun 2026 14:26:54 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ## Summary The published npm package `praisonai` ships `dist/tools/utility-tools.js`, which exports a `shell(command)` helper described in source as: ```text Execute shell command (safe version - read-only commands) ``` The helper attempts to enforce a safe read-only command allowlist by checking only the first whitespace-delimited token: ```ts const safeCommands = ['ls', 'cat', 'head', 'tail', 'wc', 'grep', 'find', 'echo', 'date', 'pwd', 'which']; const firstWord = command.split(/\s+/)[0]; if (!safeCommands.includes(firstWord)) { return { success: false, error: `Command not allowed: ${firstWord}` }; } ``` It then passes the entire original string to Node `child_process.exec()`: ```ts const { stdout, stderr } = await execAsync(command, { timeout: 5000 }); ``` Because `exec()` runs the command through a shell, a command string that starts with an allowed command can append a second non-al
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5jv7-2mjm-h6qj
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-5jv7-2mjm-h6qj" type="text/html" />
-    </item>
-    <item>
-      <title>quay: quay: Second-order SSRF and credential disclosure via WWW-Authenticate realm follow</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85472#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85472#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.6
-
-Summary: A flaw was found in Quay. The proxy-cache client and repository mirror worker do not properly validate the WWW-Authenticate realm Uniform Resource Locator (URL) provided by an upstream registry. A remote attacker, by controlling or compromising an upstream registry, could redirect token requests to arbitrary internal network endpoints. This could lead to Server-Side Request Forgery (SSRF), allowing the attacker to bypass network restrictions and disclose user-stored registry credentials.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85472
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85472" type="text/html" />
-    </item>
-    <item>
-      <title>quay-builder-qemu: quay-builder-qemu: start.sh enables set -x and echoes USERDATA, leaking Ignition secrets to container logs</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85470#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85470#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.1
-
-Summary: A flaw was found in quay/quay-builder-qemu. The entrypoint script incorrectly enables shell xtrace (`set -x`), which causes sensitive user data, including SSH keys and registry pull secrets, to be written to container logs. A local attacker with `pods/log` or node filesystem access could obtain this information. This vulnerability leads to unauthorized information disclosure.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85470
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Data exposure</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85470" type="text/html" />
-    </item>
-    <item>
-      <title>quay-operator: quay-operator: Cluster-wide wildcard verbs on Secrets, Pods, ServiceAccounts, Roles/RoleBindings via OLM AllNamespaces install</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-85462#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-85462#findings</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.7
-
-Summary: A flaw was found in quay-operator. When the operator is installed in AllNamespaces mode, its permissions are elevated to a ClusterRole, granting excessive cluster-wide wildcard verbs on various resources such as secrets and pods. An attacker who has compromised the operator pod could exploit this to gain read and write access to all cluster secrets and schedule arbitrary workloads in any namespace. This effectively grants cluster-admin equivalent privileges for confidentiality and most integrity purposes.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://access.redhat.com/security/cve/CVE-2026-85462
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://access.redhat.com/security/cve/CVE-2026-85462" type="text/html" />
     </item>
   </channel>
 </rss>

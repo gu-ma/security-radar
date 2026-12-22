@@ -5,194 +5,203 @@
         "Red Hat Quay"
       ],
       "aliases": [
-        "CVE-2026-155794"
+        "CVE-2026-85465"
       ],
       "attention_score": 105,
       "categories": [
         "containers"
       ],
-      "cvss": 7.5,
+      "cvss": 7.4,
       "cvss_version": "",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T21:04:07Z",
-      "id": "CVE-2026-155794",
-      "last_seen": "2026-12-21T21:04:07Z",
+      "first_seen": "2026-12-22T06:44:42Z",
+      "id": "CVE-2026-85465",
+      "last_seen": "2026-12-22T06:44:42Z",
       "matched_topics": [
         "Quay"
       ],
-      "modified": "2026-12-18T19:17:13Z",
+      "modified": "2026-12-21T11:39:33Z",
       "priority": "review",
-      "published": "2026-12-18T19:17:13Z",
-      "security_topics": [
-        "Denial of service"
-      ],
+      "published": "2026-12-21T11:39:33Z",
+      "security_topics": [],
       "severity": "high",
       "sources": [
         {
           "name": "Red Hat Security Data API",
-          "url": "https://access.redhat.com/security/cve/CVE-2026-155794"
+          "url": "https://access.redhat.com/security/cve/CVE-2026-85465"
         }
       ],
       "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "svglib before 2.6.0 contains an uncontrolled resource consumption vulnerability in svg2rlg() because the use clone budget in _UseExpansionCounter.allow_clone ignores element size. Attackers can supply a small SVG where many use elements reference one element with a huge d or points attribute, exhausting CPU and memory of the converting process.",
-      "title": "svglib: svglib: Denial of Service via excessive SVG element expansion",
-      "why_it_matters": "svglib before 2.6.0 contains an uncontrolled resource consumption vulnerability in svg2rlg() because the use clone budget in _UseExpansionCounter.allow_clone ignores element size. Attackers can supply a small SVG where many use elements reference one element with a huge d or points attribute, exhausting CPU and memory of the converting process."
+      "summary": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance.",
+      "title": "quay-bridge-operator: quay-bridge-operator: TLS certificate verification unconditionally disabled for Quay API client carrying superuser token",
+      "why_it_matters": "A flaw was found in quay-bridge-operator. The operator unconditionally disables Transport Layer Security (TLS) certificate verification for its Quay API client, even when configured to enforce secure connections. This vulnerability allows a remote attacker, capable of intercepting network traffic, to capture the Quay superuser token. With this token, the attacker can gain unauthorized access to create, read, or delete any organization, repository, or robot account within the target Quay instance."
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-156301",
-        "GHSA-56x4-hjg6-p7hf"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-21T21:04:07Z",
-      "id": "CVE-2026-156301",
-      "last_seen": "2026-12-21T21:04:07Z",
-      "matched_topics": [
-        "Docker"
-      ],
-      "modified": "2026-12-21T12:31:07Z",
-      "priority": "review",
-      "published": "2026-12-21T12:31:05Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-56x4-hjg6-p7hf"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
-      "title": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose...",
-      "why_it_matters": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-156317",
-        "GHSA-w3fg-6gf8-p2gg"
+        "CVE-2026-70625",
+        "GHSA-3pqf-3m4r-2mp8"
       ],
       "attention_score": 75,
       "categories": [
         "containers"
       ],
-      "cvss": 9.8,
+      "cvss": 8.1,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T21:04:07Z",
-      "id": "CVE-2026-156317",
-      "last_seen": "2026-12-21T21:04:07Z",
+      "first_seen": "2026-12-22T06:44:42Z",
+      "id": "CVE-2026-70625",
+      "last_seen": "2026-12-22T06:44:42Z",
       "matched_topics": [
         "Docker"
       ],
-      "modified": "2026-12-21T12:31:12Z",
+      "modified": "2026-12-21T21:34:14Z",
       "priority": "review",
-      "published": "2026-12-21T12:31:10Z",
+      "published": "2026-12-21T21:34:06Z",
       "security_topics": [],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-w3fg-6gf8-p2gg"
+          "url": "https://github.com/advisories/GHSA-3pqf-3m4r-2mp8"
         }
       ],
       "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0.",
-      "title": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot...",
-      "why_it_matters": "Floci 1.5.8 before 2.7.0 contains an external control of file path vulnerability in Lambda hot-reload that allows unauthenticated attackers to access the Docker host filesystem. Attackers can call CreateFunction or UpdateFunctionCode with Code.S3Bucket set to hot-reload and an absolute host path in Code.S3Key to bind-mount it at /var/task, reading host files and writing them before 2.2.0."
+      "summary": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuration that allows unauthenticated remote attackers to forge valid authentication tokens. When neither BACKEND_JWT_SECRET nor SECRET_KEY is set, the backend signs and verifies JWTs with a built-in secret that is published in the project's public source code, and the instance starts with only a log warning. The vendor's standalone Docker example ships with SECRET_KEY commented out. An attacker who knows a valid user ID or base ID can sign a token with the public secret to impersonate that user, including an instance administrator, or to obtain owner permissions on that base, allowing them to read, modify, and delete its data.",
+      "title": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...",
+      "why_it_matters": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuration that allows unauthenticated remote attackers to forge valid authentication tokens. When neither BACKEND_JWT_SECRET nor SECRET_KEY is set, the backend signs and verifies JWTs with a built-in secret that is published in the project's public source code, and the instance starts with only a log warning. The vendor's standalone Docker example ships with SECRET_KEY commented out. An attacker who knows a valid user ID or base ID can sign a token with the public secret to impersonate that user, including an instance administrator, or to obtain owner permissions on that base, allowing them to read, modify, and delete its data."
     },
     {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-156316",
-        "GHSA-6hh8-wcqw-qhvm"
+      "affected": [
+        "github.com/docker/docker",
+        "github.com/moby/moby/v2"
       ],
-      "attention_score": 75,
+      "aliases": [
+        "CVE-2026-92543",
+        "GHSA-7cfq-22r6-qp73"
+      ],
+      "attention_score": 55,
       "categories": [
         "containers"
       ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
+      "cvss": null,
+      "cvss_version": "",
+      "ecosystems": [
+        "go"
+      ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T21:04:07Z",
-      "id": "CVE-2026-156316",
-      "last_seen": "2026-12-21T21:04:07Z",
+      "first_seen": "2026-12-22T06:44:42Z",
+      "id": "CVE-2026-92543",
+      "last_seen": "2026-12-22T06:44:42Z",
       "matched_topics": [
         "Docker"
       ],
-      "modified": "2026-12-21T12:31:12Z",
+      "modified": "2026-12-21T22:36:29Z",
       "priority": "review",
-      "published": "2026-12-21T12:31:10Z",
+      "published": "2026-12-21T22:36:26Z",
       "security_topics": [],
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6hh8-wcqw-qhvm"
+          "url": "https://github.com/advisories/GHSA-7cfq-22r6-qp73"
         }
       ],
       "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root.",
-      "title": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild...",
-      "why_it_matters": "Floci 1.5.10 before 2.7.0 contains an improper privilege management vulnerability in CodeBuild emulation that allows unauthenticated attackers to take over the Docker host. Attackers can set privilegedMode in CreateProject or privilegedModeOverride in StartBuild to run privileged build containers, mount host block devices, and execute commands as root."
+      "summary": "Docker Engine classifies a registry hostname as insecure using a DNS check that matches if any resolved address is insecure. `loadInsecureRegistries()` injects `127.0.0.0/8` and `::1/128` as insecure CIDRs by default. `isCIDRMatch` resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection. ### Impact Disclosure of registry credentials sent via `X-Registry-Auth` to an attacker-controlled host with an invalid certificate, or substitution of a trusted image tag with attacker-controlled manifest and layers in image store. ### Patches The issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8.",
+      "title": "Docker Engine insecure-registry fallback via malicious DNS responses",
+      "why_it_matters": "Docker Engine classifies a registry hostname as insecure using a DNS check that matches if any resolved address is insecure. `loadInsecureRegistries()` injects `127.0.0.0/8` and `::1/128` as insecure CIDRs by default. `isCIDRMatch` resolves all of the hostname's addresses and returns true if a single address is in the insecure CIDR list. Because the transport re-dials the hostname rather than the CIDR-matching address, a DNS answer set of one loopback IP plus a non-loopback attacker IP disables certificate verification and enables HTTP fallback for the registry connection. ### Impact Disclosure of registry credentials sent via `X-Registry-Auth` to an attacker-controlled host with an invalid certificate, or substitution of a trusted image tag with attacker-controlled manifest and layers in image store. ### Patches The issue is fixed in Docker Engine v29.8.2. Users should upgrade to v29.8."
+    },
+    {
+      "affected": [
+        "probe-image-size"
+      ],
+      "aliases": [
+        "CVE-2026-134164",
+        "GHSA-gvwc-5hr5-44p8"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-22T06:44:42Z",
+      "id": "CVE-2026-134164",
+      "last_seen": "2026-12-22T06:44:42Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-21T22:54:36Z",
+      "priority": "review",
+      "published": "2026-12-21T22:54:31Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-gvwc-5hr5-44p8"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "Found with AploSec and confirmed by execution. ## Summary A 9.6 KB JPEG whose EXIF IFD points back at itself through many sub-IFD tags makes `probe.sync` block the event loop for about 23 seconds. The cost grows about 15x each time the entry count doubles. The same code runs for `probe(stream)` and `probe(url)`. ## Affected versions - probe-image-size 7.4.0 (npm latest, published 2026-08-15). Default-branch HEAD 64565c3c (\"7.4.0 released\") is identical to the release, and it is still the latest commit and version as of 2026-10-22. - Also present, unchanged, in 7.3.0 (same timings). This is not the SVG advisory GHSA-gjj5-9665-rwrc; it is a different file and predates that fix. ## Details `lib/exif_utils.js:212`. While looking for the orientation tag, entries with tag 0x8769 (ExifIFD pointer) and 0xA005 (InteropIFD pointer) are queued and followed without remembering which IFD offsets were",
+      "title": "probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)",
+      "why_it_matters": "Found with AploSec and confirmed by execution. ## Summary A 9.6 KB JPEG whose EXIF IFD points back at itself through many sub-IFD tags makes `probe.sync` block the event loop for about 23 seconds. The cost grows about 15x each time the entry count doubles. The same code runs for `probe(stream)` and `probe(url)`. ## Affected versions - probe-image-size 7.4.0 (npm latest, published 2026-08-15). Default-branch HEAD 64565c3c (\"7.4.0 released\") is identical to the release, and it is still the latest commit and version as of 2026-10-22. - Also present, unchanged, in 7.3.0 (same timings). This is not the SVG advisory GHSA-gjj5-9665-rwrc; it is a different file and predates that fix. ## Details `lib/exif_utils.js:212`. While looking for the orientation tag, entries with tag 0x8769 (ExifIFD pointer) and 0xA005 (InteropIFD pointer) are queued and followed without remembering which IFD offsets were"
     },
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-155815"
+        "CVE-2026-156935",
+        "GHSA-p6rw-cmqg-2qh7"
       ],
       "attention_score": 75,
       "categories": [
         "dependencies",
         "infrastructure"
       ],
-      "cvss": 9.3,
-      "cvss_version": "",
+      "cvss": 9.8,
+      "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-21T21:04:07Z",
-      "id": "CVE-2026-155815",
-      "last_seen": "2026-12-21T21:04:07Z",
+      "first_seen": "2026-12-22T06:44:42Z",
+      "id": "CVE-2026-156935",
+      "last_seen": "2026-12-22T06:44:42Z",
       "matched_topics": [
         "Python"
       ],
-      "modified": "2026-12-21T19:18:57.693",
+      "modified": "2026-12-22T00:33:27Z",
       "priority": "review",
-      "published": "2026-12-21T19:18:57.693",
-      "security_topics": [
-        "Remote code execution"
-      ],
+      "published": "2026-12-21T23:19:05.353",
+      "security_topics": [],
       "severity": "critical",
       "sources": [
         {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-p6rw-cmqg-2qh7"
+        },
+        {
           "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155815"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156935"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.",
-      "title": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bi",
-      "why_it_matters": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process."
+      "summary": "SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult() that allows unauthenticated attackers to execute code by sending crafted query packets. Attackers who can connect to the unauthenticated database server socket can place Python code in the last colon-separated query field to run code as the server user.",
+      "title": "SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult()...",
+      "why_it_matters": "SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult() that allows unauthenticated attackers to execute code by sending crafted query packets. Attackers who can connect to the unauthenticated database server socket can place Python code in the last colon-separated query field to run code as the server user."
     }
   ],
-  "generated_at": "2026-12-21T21:04:07Z",
+  "generated_at": "2026-12-22T06:44:42Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
