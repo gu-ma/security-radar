@@ -1,395 +1,166 @@
 {
   "alerts": [
     {
-      "affected": [
-        "keyguard-express"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-81874",
-        "GHSA-f3h5-h6ch-chp2"
+        "CVE-2026-146269",
+        "GHSA-3gw3-769r-76wv"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
-        "dependencies"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-81874",
-      "last_seen": "2026-12-23T06:01:03Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-22T19:37:04Z",
-      "priority": "review",
-      "published": "2026-12-22T19:37:00Z",
-      "security_topics": [
-        "Authentication & authorization"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it  -  it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource: POST /keys/:keyId/rotate DELETE /keys/:keyId GET /orgs/:orgId/route-limits PUT /orgs/:orgId/route-limits Any valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization.",
-      "title": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
-      "why_it_matters": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it  -  it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource: POST /keys/:keyId/rotate DELETE /keys/:keyId GET /orgs/:orgId/route-limits PUT /orgs/:orgId/route-limits Any valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization."
-    },
-    {
-      "affected": [
-        "chrome-devtools-axi"
-      ],
-      "aliases": [
-        "CVE-2026-102343",
-        "GHSA-x439-jhfh-v9x2"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "applications",
-        "dependencies",
         "infrastructure"
       ],
-      "cvss": 8.3,
+      "cvss": 9.8,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-102343",
-      "last_seen": "2026-12-23T06:01:03Z",
+      "first_seen": "2026-12-23T18:59:43Z",
+      "id": "CVE-2026-146269",
+      "last_seen": "2026-12-23T18:59:43Z",
       "matched_topics": [
-        "npm"
+        "Linux"
       ],
-      "modified": "2026-12-22T19:44:53Z",
+      "modified": "2026-12-23T06:32:21Z",
       "priority": "review",
-      "published": "2026-12-22T19:44:50Z",
+      "published": "2026-12-22T15:32:53Z",
       "security_topics": [],
-      "severity": "high",
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-x439-jhfh-v9x2"
+          "url": "https://github.com/advisories/GHSA-3gw3-769r-76wv"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `chrome-devtools-axi` runs a long-lived local \"bridge\" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentication of any kind** (no token, cookie, or secret) on any route  -  including `POST /call`, which executes arbitrary CDP tools such as `evaluate_script`, `navigate_page`, `take_screenshot`, `click`, and `fill`. Because the bridge is a persistent, unauthenticated, loopback HTTP service with a known port, it is a textbook DNS-rebinding target. Any web page the victim merely visits while a bridge is running can rebind its own attacker-controlled domain to `127.0.0.1` and then speak to the bridge f",
-      "title": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
-      "why_it_matters": "### Summary `chrome-devtools-axi` runs a long-lived local \"bridge\" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentication of any kind** (no token, cookie, or secret) on any route  -  including `POST /call`, which executes arbitrary CDP tools such as `evaluate_script`, `navigate_page`, `take_screenshot`, `click`, and `fill`. Because the bridge is a persistent, unauthenticated, loopback HTTP service with a known port, it is a textbook DNS-rebinding target. Any web page the victim merely visits while a bridge is running can rebind its own attacker-controlled domain to `127.0.0.1` and then speak to the bridge f"
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: smb: client: don't use server->smbd_conn without a reference or lock smbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show() used server->smbd_conn without any locking, while cifs_abort_connection() can destroy it via smbd_destroy() at any time, which frees the smbd_connection and releases the smbdirect socket. smbd_register_mr() now uses the new smbd_get_socket() and smbd_put_socket(), which take and drop a reference on the socket of server->smbd_conn under server->srv_lock via smbdirect_socket_get() and smbdirect_socket_put(). Once the connection is destroyed, the socket is no longer connected, so smbdirect_connection_register_mr_io() fails gracefully. A registered mr has its own reference counting. smbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it holds server->srv_lock instead, which pr",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't use...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: smb: client: don't use server->smbd_conn without a reference or lock smbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show() used server->smbd_conn without any locking, while cifs_abort_connection() can destroy it via smbd_destroy() at any time, which frees the smbd_connection and releases the smbdirect socket. smbd_register_mr() now uses the new smbd_get_socket() and smbd_put_socket(), which take and drop a reference on the socket of server->smbd_conn under server->srv_lock via smbdirect_socket_get() and smbdirect_socket_put(). Once the connection is destroyed, the socket is no longer connected, so smbdirect_connection_register_mr_io() fails gracefully. A registered mr has its own reference counting. smbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it holds server->srv_lock instead, which pr"
     },
     {
-      "affected": [
-        "Snowflake.Data",
-        "github.com/snowflakedb/gosnowflake",
-        "github.com/snowflakedb/gosnowflake/v2",
-        "net.snowflake:snowflake-jdbc",
-        "net.snowflake:snowflake-jdbc-fips",
-        "net.snowflake:snowflake-jdbc-thin",
-        "snowflake-connector-python",
-        "snowflake-sdk"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-86600",
-        "GHSA-q57w-g8rw-8595"
+        "CVE-2026-14284",
+        "GHSA-fj6w-wwgj-m732"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
         "dependencies",
-        "cloud-identity"
+        "ai-ml"
       ],
-      "cvss": 8.2,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "go",
-        "maven",
-        "npm",
-        "nuget",
-        "pip"
-      ],
+      "cvss": 9.8,
+      "cvss_version": "3.0",
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-86600",
-      "last_seen": "2026-12-23T06:01:03Z",
+      "first_seen": "2026-12-23T18:59:43Z",
+      "id": "CVE-2026-14284",
+      "last_seen": "2026-12-23T18:59:43Z",
       "matched_topics": [
-        "npm",
         "Python"
       ],
-      "modified": "2026-12-22T19:45:58Z",
+      "modified": "2026-12-23T15:31:30Z",
       "priority": "review",
-      "published": "2026-12-22T19:45:53Z",
-      "security_topics": [],
-      "severity": "high",
+      "published": "2026-12-23T15:31:21Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-q57w-g8rw-8595"
+          "url": "https://github.com/advisories/GHSA-fj6w-wwgj-m732"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitat",
-      "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
-      "why_it_matters": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitat"
+      "summary": "A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the 'module' key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True).",
+      "title": "A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code...",
+      "why_it_matters": "A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the 'module' key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True)."
     },
     {
-      "affected": [
-        "domutils"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-145164",
-        "GHSA-67qx-9g9r-35qr"
+        "CVE-2026-158897",
+        "GHSA-p9q3-q7rc-wpf3"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
         "dependencies"
       ],
-      "cvss": 7.5,
+      "cvss": 9.8,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-145164",
-      "last_seen": "2026-12-23T06:01:03Z",
+      "first_seen": "2026-12-23T18:59:43Z",
+      "id": "CVE-2026-158897",
+      "last_seen": "2026-12-23T18:59:43Z",
       "matched_topics": [
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-22T19:48:54Z",
-      "priority": "review",
-      "published": "2026-12-22T19:48:52Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Impact Applications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent. ### Affected versions `>= 2.8.0, <= 4.0.2`. `getFeed()` was added in 2.8.0. ### Patches Fixed in 4.1.0, which treats an item nested in another item as part of that item. ### Workarounds Rej",
-      "title": "domutils: Nested feed items multiply media objects in getFeed()",
-      "why_it_matters": "### Impact Applications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent. ### Affected versions `>= 2.8.0, <= 4.0.2`. `getFeed()` was added in 2.8.0. ### Patches Fixed in 4.1.0, which treats an item nested in another item as part of that item. ### Workarounds Rej"
-    },
-    {
-      "affected": [
-        "openclaw"
-      ],
-      "aliases": [
-        "CVE-2026-100570",
-        "GHSA-5mrc-77hj-xjxv"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-100570",
-      "last_seen": "2026-12-23T06:01:03Z",
-      "matched_topics": [
-        "npm",
         "Python"
       ],
-      "modified": "2026-12-22T22:43:50Z",
+      "modified": "2026-12-23T15:31:57.433",
       "priority": "review",
-      "published": "2026-12-22T22:43:47Z",
-      "security_topics": [],
-      "severity": "high",
+      "published": "2026-12-23T15:18:57.410",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv"
+          "url": "https://github.com/advisories/GHSA-p9q3-q7rc-wpf3"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158897"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow. ### Impact A crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes. ### Patched Versions The first stable patched version is `2026.8.1`. ### Mitigations Upgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CL",
-      "title": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
-      "why_it_matters": "### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow. ### Impact A crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes. ### Patched Versions The first stable patched version is `2026.8.1`. ### Mitigations Upgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CL"
+      "summary": "tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec_module on the host.",
+      "title": "tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows...",
+      "why_it_matters": "tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec_module on the host."
     },
     {
-      "affected": [
-        "openclaw"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-100579",
-        "GHSA-4wvr-f35r-f8w4"
+        "CVE-2026-158912",
+        "GHSA-4m7g-4gh8-x86j"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
         "dependencies"
       ],
-      "cvss": 7.6,
+      "cvss": 10.0,
       "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
+      "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-100579",
-      "last_seen": "2026-12-23T06:01:03Z",
+      "first_seen": "2026-12-23T18:59:43Z",
+      "id": "CVE-2026-158912",
+      "last_seen": "2026-12-23T18:59:43Z",
       "matched_topics": [
         "npm"
       ],
-      "modified": "2026-12-22T22:44:47Z",
+      "modified": "2026-12-23T18:31:29Z",
       "priority": "review",
-      "published": "2026-12-22T22:44:44Z",
-      "security_topics": [],
-      "severity": "high",
+      "published": "2026-12-23T18:31:23Z",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4"
+          "url": "https://github.com/advisories/GHSA-4m7g-4gh8-x86j"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks. This advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted operators under OpenClaw's security model. ### Impact A write-scoped caller could invoke a channel action under spoofed requester identity and reach operations that the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, action, and target account permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, restrict `message.action` access to admini",
-      "title": "OpenClaw : message.action could trust spoofed requester provenance",
-      "why_it_matters": "### Summary `message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks. This advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted operators under OpenClaw's security model. ### Impact A write-scoped caller could invoke a channel action under spoofed requester identity and reach operations that the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, action, and target account permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, restrict `message.action` access to admini"
-    },
-    {
-      "affected": [
-        "openclaw"
-      ],
-      "aliases": [
-        "CVE-2026-100580",
-        "GHSA-8xxh-v4vc-qvm4"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 8.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-100580",
-      "last_seen": "2026-12-23T06:01:03Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-22T22:45:19Z",
-      "priority": "review",
-      "published": "2026-12-22T22:45:16Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Cron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job. This advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls. ### Impact An actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for com",
-      "title": "OpenClaw : Cron tool could accept mixed-case command payloads",
-      "why_it_matters": "### Summary Cron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job. This advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls. ### Impact An actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for com"
-    },
-    {
-      "affected": [
-        "openclaw"
-      ],
-      "aliases": [
-        "CVE-2026-100597",
-        "GHSA-crg9-c62w-j2p5"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-100597",
-      "last_seen": "2026-12-23T06:01:03Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-22T22:46:26Z",
-      "priority": "review",
-      "published": "2026-12-22T22:46:23Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary OpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check. This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox. ### Impact An attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lo",
-      "title": "OpenClaw : OpenShell filesystem mutations could race path validation",
-      "why_it_matters": "### Summary OpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check. This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox. ### Impact An attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lo"
-    },
-    {
-      "affected": [
-        "openclaw"
-      ],
-      "aliases": [
-        "CVE-2026-59261",
-        "GHSA-4pqj-3c56-5fqq"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.1,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-23T06:01:03Z",
-      "id": "CVE-2026-59261",
-      "last_seen": "2026-12-23T06:01:03Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-22T22:46:57Z",
-      "priority": "review",
-      "published": "2026-12-22T22:46:54Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-4pqj-3c56-5fqq"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. ### Impact When the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path. ### Patched Versions The first stable patched version is `2026.5.28`. ### Mitigations Upgrade to ",
-      "title": "OpenClaw : Workspace dotenv files could override provider credentials",
-      "why_it_matters": "### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. ### Impact When the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path. ### Patched Versions The first stable patched version is `2026.5.28`. ### Mitigations Upgrade to "
+      "summary": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+      "title": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified...",
+      "why_it_matters": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system."
     }
   ],
-  "generated_at": "2026-12-23T06:01:03Z",
+  "generated_at": "2026-12-23T18:59:43Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
