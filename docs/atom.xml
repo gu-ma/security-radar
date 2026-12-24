@@ -8,7 +8,62 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-23T18:31:49Z</atom:updated>
+  <atom:updated>2026-12-23T22:26:52Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings</atom:id>
+    <atom:title>Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-12-08T18:20:56Z</atom:published>
+    <atom:updated>2026-12-23T22:26:52Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128008" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128008
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings</atom:id>
+    <atom:title>Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-12-08T18:20:56Z</atom:published>
+    <atom:updated>2026-12-23T22:23:50Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128142" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128142
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings</atom:id>
+    <atom:title>openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings</atom:title>
+    <atom:published>2026-10-10T15:30:23Z</atom:published>
+    <atom:updated>2026-12-23T19:21:13Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-3pr5-x7xf-mg4g" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: openapi-typescript-codegen through 0.31.0 contains a code injection vulnerability that allows attackers controlling an OpenAPI document to inject JavaScript by supplying unescaped values interpolated into single-quoted string literals. Attackers can embed a single quote in path keys, parameter names, servers[0].url, or info.version to execute arbitrary JavaScript when generated clients are imported or service methods called.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3pr5-x7xf-mg4g
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings</atom:id>
     <atom:title>Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...</atom:title>
@@ -889,62 +944,5 @@ Original advisory: https://github.com/advisories/GHSA-p6rw-cmqg-2qh7
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2021-48010#findings</atom:id>
-    <atom:title>find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib...</atom:title>
-    <atom:published>2026-12-22T11:18:28Z</atom:published>
-    <atom:updated>2026-12-22T15:52:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2021-48010#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-x2h7-77p2-c9pr" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib/find_process.js that allows attackers to execute shell commands through an unvalidated pid value. Attackers controlling the pid passed to find('pid', value) can inject shell metacharacters like semicolons, backticks or $() into the ps command to run commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x2h7-77p2-c9pr
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2020-37292#findings</atom:id>
-    <atom:title>git-tags-remote before 1.0.4 contains an OS command injection vulnerability in the lsRemoteTags()...</atom:title>
-    <atom:published>2026-12-22T11:18:27Z</atom:published>
-    <atom:updated>2026-12-22T15:52:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2020-37292#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qxq8-m48h-fm8p" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: git-tags-remote before 1.0.4 contains an OS command injection vulnerability in the lsRemoteTags() helper that allows attackers to execute commands by supplying a crafted repository argument to get() or latest(). Attackers can include shell metacharacters such as semicolons, backticks, or $() in the repository string passed to child_process.exec() to run operating system commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qxq8-m48h-fm8p
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-25789#findings</atom:id>
-    <atom:title>node-wifi before 2.0.12 contains an OS command injection vulnerability that allows attackers to...</atom:title>
-    <atom:published>2026-12-22T11:18:25Z</atom:published>
-    <atom:updated>2026-12-22T15:52:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2019-25789#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-jw6v-2355-6r8q" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: node-wifi before 2.0.12 contains an OS command injection vulnerability that allows attackers to execute operating system commands by supplying crafted ssid or password values to connect() or deleteConnection(). Attackers can close the quoted argument in nmcli, networksetup or netsh command strings run via child_process.exec() and append shell metacharacters to execute commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jw6v-2355-6r8q
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
   </atom:entry>
 </atom:feed>

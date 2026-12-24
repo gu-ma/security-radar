@@ -7,7 +7,59 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 23 Dec 2026 18:31:49 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:26:52 GMT</lastBuildDate>
+    <item>
+      <title>Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:20:56 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128008
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128008" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:20:56 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128142
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128142" type="text/html" />
+    </item>
+    <item>
+      <title>openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings</guid>
+      <pubDate>Sat, 10 Oct 2026 15:30:23 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: openapi-typescript-codegen through 0.31.0 contains a code injection vulnerability that allows attackers controlling an OpenAPI document to inject JavaScript by supplying unescaped values interpolated into single-quoted string literals. Attackers can embed a single quote in path keys, parameter names, servers[0].url, or info.version to execute arbitrary JavaScript when generated clients are imported or service methods called.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3pr5-x7xf-mg4g
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3pr5-x7xf-mg4g" type="text/html" />
+    </item>
     <item>
       <title>Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings</link>
@@ -841,60 +893,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-p6rw-cmqg-2qh7" type="text/html" />
-    </item>
-    <item>
-      <title>find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2021-48010#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2021-48010#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 11:18:28 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: find-process 1.0.1 before 1.4.5 contains an OS command injection vulnerability in lib/find_process.js that allows attackers to execute shell commands through an unvalidated pid value. Attackers controlling the pid passed to find('pid', value) can inject shell metacharacters like semicolons, backticks or $() into the ps command to run commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x2h7-77p2-c9pr
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x2h7-77p2-c9pr" type="text/html" />
-    </item>
-    <item>
-      <title>git-tags-remote before 1.0.4 contains an OS command injection vulnerability in the lsRemoteTags()...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2020-37292#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2020-37292#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 11:18:27 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: git-tags-remote before 1.0.4 contains an OS command injection vulnerability in the lsRemoteTags() helper that allows attackers to execute commands by supplying a crafted repository argument to get() or latest(). Attackers can include shell metacharacters such as semicolons, backticks, or $() in the repository string passed to child_process.exec() to run operating system commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qxq8-m48h-fm8p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-qxq8-m48h-fm8p" type="text/html" />
-    </item>
-    <item>
-      <title>node-wifi before 2.0.12 contains an OS command injection vulnerability that allows attackers to...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2019-25789#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2019-25789#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 11:18:25 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: node-wifi before 2.0.12 contains an OS command injection vulnerability that allows attackers to execute operating system commands by supplying crafted ssid or password values to connect() or deleteConnection(). Attackers can close the quoted argument in nmcli, networksetup or netsh command strings run via child_process.exec() and append shell metacharacters to execute commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jw6v-2355-6r8q
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-jw6v-2355-6r8q" type="text/html" />
     </item>
   </channel>
 </rss>
