@@ -7,7 +7,25 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 23 Dec 2026 22:26:52 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 15:31:32 GMT</lastBuildDate>
+    <item>
+      <title>node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2020-37295#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2020-37295#findings</guid>
+      <pubDate>Thu, 24 Dec 2026 14:19:32 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-87wm-3p36-4xcw
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-87wm-3p36-4xcw" type="text/html" />
+    </item>
     <item>
       <title>Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings</link>
@@ -875,24 +893,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Servers &amp; infrastructure</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-vg9h-jx4v-cwx2" type="text/html" />
-    </item>
-    <item>
-      <title>SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult()...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-156935#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-156935#findings</guid>
-      <pubDate>Mon, 21 Dec 2026 23:19:05 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: SModelS before 3.3.0 contains an eval injection vulnerability in DatabaseServer.lookUpResult() that allows unauthenticated attackers to execute code by sending crafted query packets. Attackers who can connect to the unauthenticated database server socket can place Python code in the last colon-separated query field to run code as the server user.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-p6rw-cmqg-2qh7
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-p6rw-cmqg-2qh7" type="text/html" />
     </item>
   </channel>
 </rss>

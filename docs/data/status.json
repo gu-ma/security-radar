@@ -1,13 +1,13 @@
 {
-  "duration_seconds": 9.12,
+  "duration_seconds": 9.55,
   "failed": false,
-  "finished_at": "2026-12-24T06:05:28Z",
-  "last_run": "2026-12-24T06:05:18Z",
-  "last_successful_run": "2026-12-24T06:05:18Z",
+  "finished_at": "2026-12-24T18:45:08Z",
+  "last_run": "2026-12-24T18:44:59Z",
+  "last_successful_run": "2026-12-24T18:44:59Z",
   "message": "Source outages are displayed and do not erase older records.",
-  "new_relevant_alerts": 0,
+  "new_relevant_alerts": 1,
   "partial": false,
-  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/51523295213",
+  "run_url": "https://github.com/gu-ma/security-radar/actions/runs/51646372392",
   "source_errors": [],
   "sources": {
     "cisa_kev": {
@@ -16,28 +16,28 @@
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-24T06:05:18Z",
-      "last_success": "2026-12-24T06:05:18Z",
+      "last_attempt": "2026-12-24T18:44:59Z",
+      "last_success": "2026-12-24T18:44:59Z",
       "state": "ok"
     },
     "github_advisories": {
       "consecutive_failures": 0,
-      "count": 228,
+      "count": 242,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-24T06:05:18Z",
-      "last_success": "2026-12-24T06:05:18Z",
+      "last_attempt": "2026-12-24T18:44:59Z",
+      "last_success": "2026-12-24T18:44:59Z",
       "state": "ok"
     },
     "nist_nvd": {
       "consecutive_failures": 0,
-      "count": 112,
+      "count": 98,
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-24T06:05:18Z",
-      "last_success": "2026-12-24T06:05:18Z",
+      "last_attempt": "2026-12-24T18:44:59Z",
+      "last_success": "2026-12-24T18:44:59Z",
       "state": "ok"
     },
     "redhat_quay": {
@@ -46,8 +46,8 @@
       "error": "",
       "error_type": "",
       "first_failure": "",
-      "last_attempt": "2026-12-24T06:05:18Z",
-      "last_success": "2026-12-24T06:05:18Z",
+      "last_attempt": "2026-12-24T18:44:59Z",
+      "last_success": "2026-12-24T18:44:59Z",
       "state": "ok"
     }
   },
