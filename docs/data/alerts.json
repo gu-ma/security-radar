@@ -1,50 +1,6 @@
 {
-  "alerts": [
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2020-37295",
-        "GHSA-87wm-3p36-4xcw"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 9.8,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-24T18:44:59Z",
-      "id": "CVE-2020-37295",
-      "last_seen": "2026-12-24T18:44:59Z",
-      "matched_topics": [
-        "Node.js"
-      ],
-      "modified": "2026-12-24T15:31:32Z",
-      "priority": "review",
-      "published": "2026-12-24T14:19:32.363",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-87wm-3p36-4xcw"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-37295"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges.",
-      "title": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function...",
-      "why_it_matters": "node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges."
-    }
-  ],
-  "generated_at": "2026-12-24T18:44:59Z",
+  "alerts": [],
+  "generated_at": "2026-12-25T06:00:11Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
