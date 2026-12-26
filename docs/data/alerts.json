@@ -3,80 +3,89 @@
     {
       "affected": [],
       "aliases": [
-        "CVE-2026-150061",
-        "GHSA-7qc9-c93x-vp93"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "infrastructure"
-      ],
-      "cvss": 9.1,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-26T05:53:47Z",
-      "id": "CVE-2026-150061",
-      "last_seen": "2026-12-26T05:53:47Z",
-      "matched_topics": [
-        "Linux"
-      ],
-      "modified": "2026-12-26T00:31:14Z",
-      "priority": "review",
-      "published": "2026-12-26T00:31:08Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-7qc9-c93x-vp93"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "Haivision (Aviwest) Streamhub before 4.4.9 allows remote command execution. Poor neutralization/sanitization of an input value allows an authenticated user to remotely execute a Linux command under specific circumstances when updating the Samba/FTP password. This allows for the remote execution of any command on the system with administrator privileges.",
-      "title": "Haivision (Aviwest) Streamhub before 4.4.9 allows remote command execution. Poor neutralization...",
-      "why_it_matters": "Haivision (Aviwest) Streamhub before 4.4.9 allows remote command execution. Poor neutralization/sanitization of an input value allows an authenticated user to remotely execute a Linux command under specific circumstances when updating the Samba/FTP password. This allows for the remote execution of any command on the system with administrator privileges."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-160131"
+        "CVE-2026-160205",
+        "GHSA-jgfw-wrhx-6v5m"
       ],
       "attention_score": 75,
       "categories": [
         "dependencies"
       ],
-      "cvss": 9.3,
-      "cvss_version": "",
+      "cvss": 9.8,
+      "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-26T05:53:47Z",
-      "id": "CVE-2026-160131",
-      "last_seen": "2026-12-26T05:53:47Z",
+      "first_seen": "2026-12-26T17:40:33Z",
+      "id": "CVE-2026-160205",
+      "last_seen": "2026-12-26T17:40:33Z",
       "matched_topics": [
-        "Node.js"
+        "Python"
       ],
-      "modified": "2026-12-26T04:18:14.210",
+      "modified": "2026-12-26T15:31:36Z",
       "priority": "review",
-      "published": "2026-12-26T04:18:14.210",
+      "published": "2026-12-26T13:18:02.250",
       "security_topics": [
         "Remote code execution"
       ],
       "severity": "critical",
       "sources": [
         {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-jgfw-wrhx-6v5m"
+        },
+        {
           "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160131"
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160205"
         }
       ],
       "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute commands via unquoted outputDir and weakly validated extOutput arguments. Attackers who influence the output directory or format can inject shell metacharacters such as semicolons into the soffice command run by execSync(), executing commands as the Node.js process.",
-      "title": "@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute comm",
-      "why_it_matters": "@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute commands via unquoted outputDir and weakly validated extOutput arguments. Attackers who influence the output directory or format can inject shell metacharacters such as semicolons into the soffice command run by execSync(), executing commands as the Node.js process."
+      "summary": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user.",
+      "title": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch...",
+      "why_it_matters": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-160222",
+        "GHSA-pjx3-wwpg-vwg8"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-26T17:40:33Z",
+      "id": "CVE-2026-160222",
+      "last_seen": "2026-12-26T17:40:33Z",
+      "matched_topics": [
+        "Python"
+      ],
+      "modified": "2026-12-26T15:31:42Z",
+      "priority": "review",
+      "published": "2026-12-26T14:19:10.240",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-pjx3-wwpg-vwg8"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160222"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user.",
+      "title": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows...",
+      "why_it_matters": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user."
     }
   ],
-  "generated_at": "2026-12-26T05:53:47Z",
+  "generated_at": "2026-12-26T17:40:33Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }

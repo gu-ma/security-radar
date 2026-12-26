@@ -8,15 +8,52 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-26T04:18:14Z</atom:updated>
+  <atom:updated>2026-12-26T15:31:42Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160222#findings</atom:id>
+    <atom:title>Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows...</atom:title>
+    <atom:published>2026-12-26T14:19:10Z</atom:published>
+    <atom:updated>2026-12-26T15:31:42Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160222#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-pjx3-wwpg-vwg8" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-pjx3-wwpg-vwg8
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160205#findings</atom:id>
+    <atom:title>dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch...</atom:title>
+    <atom:published>2026-12-26T13:18:02Z</atom:published>
+    <atom:updated>2026-12-26T15:31:36Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160205#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-jgfw-wrhx-6v5m" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-jgfw-wrhx-6v5m
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160131#findings</atom:id>
     <atom:title>@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute comm</atom:title>
     <atom:published>2026-12-26T04:18:14Z</atom:published>
-    <atom:updated>2026-12-26T04:18:14Z</atom:updated>
+    <atom:updated>2026-12-26T06:30:34Z</atom:updated>
     <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160131#findings" type="text/html" />
     <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160131" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
 
 Summary: @smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute commands via unquoted outputDir and weakly validated extOutput arguments. Attackers who influence the output directory or format can inject shell metacharacters such as semicolons into the soffice command run by execSync(), executing commands as the Node.js process.
 
@@ -905,44 +942,5 @@ Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
     <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-40217#findings</atom:id>
-    <atom:title>BerriAI LiteLLM Unprotected Alternate Channel Vulnerability</atom:title>
-    <atom:published>2026-05-11T16:17:23Z</atom:published>
-    <atom:updated>2026-12-22T16:48:35Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-40217#findings" type="text/html" />
-    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Impact The `POST /guardrails/test_custom_code` endpoint runs user-supplied Python inside a hand-rolled sandbox. The sandbox can be escaped using bytecode-level techniques, allowing arbitrary code execution in the proxy process  -  which runs as root in the default Docker image. **Reaching the endpoint requires a proxy-admin credential** in default configurations. ### Patches Fixed in **`1.83.11`**. The hand-rolled sandbox has been replaced with `RestrictedPython`. Upgrade to `1.83.11` or later. ### Workarounds If upgrading is not immediately possible, block `POST /guardrails/test_custom_code` at your reverse proxy or API gateway. ### References - Patched release: [`v1.83.10-stable`](https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable)
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-33017#findings</atom:id>
-    <atom:title>Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint</atom:title>
-    <atom:published>2026-03-17T20:05:05Z</atom:published>
-    <atom:updated>2026-12-22T16:27:39Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-33017#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-vwmf-pq79-vjvx" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ## Summary The `POST /api/v1/build_public_tmp/{flow_id}/flow` endpoint allows building public flows without requiring authentication. When the optional `data` parameter is supplied, the endpoint uses **attacker-controlled flow data** (containing arbitrary Python code in node definitions) instead of the stored flow data from the database. This code is passed to `exec()` with zero sandboxing, resulting in unauthenticated remote code execution. This is distinct from CVE-2025-3248, which fixed `/api/v1/validate/code` by adding authentication. The `build_public_tmp` endpoint is **designed** to be unauthenticated (for public flows) but incorrectly accepts attacker-supplied flow data containing arbitrary executable code. ## Affected Code ### Vulnerable Endpoint (No Authentication) **File:** `src/backend/base/langflow/api/v1/chat.py`, lines 580-657 ```python @router.post("/build_public_tmp/{flow
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-vwmf-pq79-vjvx
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
   </atom:entry>
 </atom:feed>

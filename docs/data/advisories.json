@@ -734,7 +734,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-18T05:24:12Z",
     "id": "CVE-2026-133146",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T05:18:57.703",
     "priority": "information",
@@ -780,7 +780,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-02T10:55:24Z",
     "id": "CVE-2026-125615",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:31:33Z",
     "priority": "information",
@@ -824,7 +824,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156441",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:30:37Z",
     "priority": "information",
@@ -3626,7 +3626,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-16T21:04:25Z",
     "id": "CVE-2025-4123",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T16:02:17Z",
     "priority": "information",
@@ -4270,7 +4270,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-156442",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T00:00:00Z",
     "priority": "information",
@@ -4307,7 +4307,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-144980",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T00:00:00Z",
     "priority": "information",
@@ -6066,24 +6066,109 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-160131"
+      "CVE-2026-160222",
+      "GHSA-pjx3-wwpg-vwg8"
     ],
     "attention_score": 75,
     "categories": [
       "dependencies"
     ],
-    "cvss": 9.3,
-    "cvss_version": "",
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160222",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [
+      "Python"
+    ],
+    "modified": "2026-12-26T15:31:42Z",
+    "priority": "review",
+    "published": "2026-12-26T14:19:10.240",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-pjx3-wwpg-vwg8"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160222"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user.",
+    "title": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows...",
+    "why_it_matters": "Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160205",
+      "GHSA-jgfw-wrhx-6v5m"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160205",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [
+      "Python"
+    ],
+    "modified": "2026-12-26T15:31:36Z",
+    "priority": "review",
+    "published": "2026-12-26T13:18:02.250",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-jgfw-wrhx-6v5m"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160205"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user.",
+    "title": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch...",
+    "why_it_matters": "dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160131",
+      "GHSA-p7wx-h65w-g83r"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
     "ecosystems": [],
     "exploited": false,
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160131",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Node.js"
     ],
-    "modified": "2026-12-26T04:18:14.210",
+    "modified": "2026-12-26T06:30:34Z",
     "priority": "review",
     "published": "2026-12-26T04:18:14.210",
     "security_topics": [
@@ -6094,6 +6179,10 @@
       {
         "name": "NIST NVD",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160131"
+      },
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-p7wx-h65w-g83r"
       }
     ],
     "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
@@ -6118,7 +6207,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150061",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Linux"
     ],
@@ -6155,7 +6244,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2020-37295",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Node.js"
     ],
@@ -6210,7 +6299,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-128008",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -6259,7 +6348,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-128142",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -6300,7 +6389,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-108551",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "npm"
     ],
@@ -21272,7 +21361,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2023-28434",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Linux"
     ],
@@ -21315,7 +21404,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2026-32274",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Python"
     ],
@@ -21356,7 +21445,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-124078",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [
       "Node.js",
       "npm"
@@ -34015,6 +34104,575 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-160093",
+      "GHSA-68jq-8qcw-qq2r"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T05:53:47Z",
+    "id": "CVE-2026-160093",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:35Z",
+    "priority": "information",
+    "published": "2026-12-26T02:18:55.650",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-68jq-8qcw-qq2r"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160093"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim's session token.",
+    "title": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class...",
+    "why_it_matters": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim's session token."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156555",
+      "GHSA-8vqx-jjvv-x4w4"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-21T21:04:07Z",
+    "id": "CVE-2026-156555",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:35Z",
+    "priority": "information",
+    "published": "2026-12-21T18:33:23Z",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8vqx-jjvv-x4w4"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key validation in process-wide DashboardConfig.APIAccessed state, enabling authentication bypass. Unauthenticated attackers can send invalid login requests to POST /api/authenticate while a valid API key request runs concurrently, obtaining an administrator session.",
+    "title": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key...",
+    "why_it_matters": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key validation in process-wide DashboardConfig.APIAccessed state, enabling authentication bypass. Unauthenticated attackers can send invalid login requests to POST /api/authenticate while a valid API key request runs concurrently, obtaining an administrator session."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-159640",
+      "GHSA-8xp2-6jc7-f5f8"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.9,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-25T06:00:11Z",
+    "id": "CVE-2026-159640",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:34Z",
+    "priority": "information",
+    "published": "2026-12-25T03:18:14.733",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8xp2-6jc7-f5f8"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159640"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment.",
+    "title": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in...",
+    "why_it_matters": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156302",
+      "GHSA-9px4-mqff-wgx4"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.7,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-21T21:04:07Z",
+    "id": "CVE-2026-156302",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:34Z",
+    "priority": "information",
+    "published": "2026-12-21T12:31:05Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-9px4-mqff-wgx4"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because _validate_file in attachment_service.py checks only extension and size, trusting uploader-supplied Content-Type. Authenticated members with write access can upload HTML named invoice.pdf with type text/html, stealing other members' localStorage session tokens when opened.",
+    "title": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because...",
+    "why_it_matters": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because _validate_file in attachment_service.py checks only extension and size, trusting uploader-supplied Content-Type. Authenticated members with write access can upload HTML named invoice.pdf with type text/html, stealing other members' localStorage session tokens when opened."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-149967",
+      "GHSA-fcw8-hfv4-5fgx"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.6,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-11T05:53:36Z",
+    "id": "CVE-2026-149967",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:34Z",
+    "priority": "information",
+    "published": "2026-12-11T00:17:17.340",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-fcw8-hfv4-5fgx"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149967"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via PUT /v1/resource/:resourceId/target, routing traffic through its tunnel to reach private hosts.",
+    "title": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and...",
+    "why_it_matters": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via PUT /v1/resource/:resourceId/target, routing traffic through its tunnel to reach private hosts."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-149959",
+      "GHSA-x984-fp3f-4rv2"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-11T05:53:36Z",
+    "id": "CVE-2026-149959",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:32:34Z",
+    "priority": "information",
+    "published": "2026-12-11T00:33:16Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-x984-fp3f-4rv2"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared upgrader in pkg/wsutil/wsutil.go accepts every request origin. Attackers controlling a same-site page can lure signed-in users to open log and terminal WebSockets, reading pod logs and driving pod, node or kubectl shells.",
+    "title": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared...",
+    "why_it_matters": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared upgrader in pkg/wsutil/wsutil.go accepts every request origin. Attackers controlling a same-site page can lure signed-in users to open log and terminal WebSockets, reading pod logs and driving pod, node or kubectl shells."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160235",
+      "GHSA-qjfx-rf3x-g6pf"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160235",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:31:48Z",
+    "priority": "information",
+    "published": "2026-12-26T14:19:12.953",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qjfx-rf3x-g6pf"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160235"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Ycode 1.8.0 before 1.43.0 contains an authentication bypass vulnerability in verifyApiAuth() in proxy.ts that fails open when getSupabaseEnvConfig() returns null. Unauthenticated attackers can call protected /ycode/api/* routes on direct-connection configured instances to mint API keys, publish content, upload files, and take over the site builder.",
+    "title": "Ycode 1.8.0 before 1.43.0 contains an authentication bypass vulnerability in verifyApiAuth() in...",
+    "why_it_matters": "Ycode 1.8.0 before 1.43.0 contains an authentication bypass vulnerability in verifyApiAuth() in proxy.ts that fails open when getSupabaseEnvConfig() returns null. Unauthenticated attackers can call protected /ycode/api/* routes on direct-connection configured instances to mint API keys, publish content, upload files, and take over the site builder."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160227",
+      "GHSA-gx24-chx3-86w3"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160227",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:31:48Z",
+    "priority": "information",
+    "published": "2026-12-26T14:19:11.210",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-gx24-chx3-86w3"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160227"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "PGYER CodeFever before commit 21078db contains an improper restriction of excessive authentication attempts vulnerability in the resetPassword() action of application/controllers/user.php. Unauthenticated attackers knowing an account email can brute-force weak TOTP reset codes, which are multiples of 4 across 21 time steps, to reset passwords and take over accounts.",
+    "title": "PGYER CodeFever before commit 21078db contains an improper restriction of excessive...",
+    "why_it_matters": "PGYER CodeFever before commit 21078db contains an improper restriction of excessive authentication attempts vulnerability in the resetPassword() action of application/controllers/user.php. Unauthenticated attackers knowing an account email can brute-force weak TOTP reset codes, which are multiples of 4 across 21 time steps, to reset passwords and take over accounts."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160212",
+      "GHSA-5qv8-vxc5-3729"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 7.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160212",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:31:41Z",
+    "priority": "information",
+    "published": "2026-12-26T15:31:33Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-5qv8-vxc5-3729"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "MySqlConnector 2.4.0 before 3.1.0 contains an improper certificate validation vulnerability in ServerSession that accepts any TLS certificate before authentication with SslMode=VerifyCA or VerifyFull. Network-positioned attackers can present any certificate, relay the server scramble and replay the client response to obtain authenticated database sessions as the application's account.",
+    "title": "MySqlConnector 2.4.0 before 3.1.0 contains an improper certificate validation vulnerability in...",
+    "why_it_matters": "MySqlConnector 2.4.0 before 3.1.0 contains an improper certificate validation vulnerability in ServerSession that accepts any TLS certificate before authentication with SslMode=VerifyCA or VerifyFull. Network-positioned attackers can present any certificate, relay the server scramble and replay the client response to obtain authenticated database sessions as the application's account."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2023-54430",
+      "GHSA-cgp9-jfc9-x8jf"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 7.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2023-54430",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:31:37Z",
+    "priority": "information",
+    "published": "2026-12-26T15:31:31Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-cgp9-jfc9-x8jf"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "eventsource 1.0.0 before 3.0.0 contains an improper certificate validation vulnerability in the EventSource constructor that disables TLS verification when eventSourceInitDict omits rejectUnauthorized. Network-positioned attackers can impersonate the event stream server with any certificate to read credentials in request headers and inject forged events.",
+    "title": "eventsource 1.0.0 before 3.0.0 contains an improper certificate validation vulnerability in the...",
+    "why_it_matters": "eventsource 1.0.0 before 3.0.0 contains an improper certificate validation vulnerability in the EventSource constructor that disables TLS verification when eventSourceInitDict omits rejectUnauthorized. Network-positioned attackers can impersonate the event stream server with any certificate to read credentials in request headers and inject forged events."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156577",
+      "GHSA-5hjv-49rg-mghp"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-21T21:04:07Z",
+    "id": "CVE-2026-156577",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T15:31:30Z",
+    "priority": "information",
+    "published": "2026-12-21T18:33:28Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-5hjv-49rg-mghp"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission decorator that lets unauthenticated attackers reach write and admin API routes. When AUTH_REQUIRED and ALLOW_READONLY are enabled, attackers can call routes like DELETE /key/<key> and PUT /perm/<perm_id>, list users, and reset administrator passwords to take over the instance.",
+    "title": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission...",
+    "why_it_matters": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission decorator that lets unauthenticated attackers reach write and admin API routes. When AUTH_REQUIRED and ALLOW_READONLY are enabled, attackers can call routes like DELETE /key/<key> and PUT /perm/<perm_id>, list users, and reset administrator passwords to take over the instance."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160190",
+      "GHSA-6h3j-xgvg-4745"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160190",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T12:31:10Z",
+    "priority": "information",
+    "published": "2026-12-26T12:18:31.133",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-6h3j-xgvg-4745"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160190"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+    "title": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows...",
+    "why_it_matters": "Missing authentication for critical function vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160191",
+      "GHSA-qp2v-pfvh-r5j4"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160191",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T12:31:10Z",
+    "priority": "information",
+    "published": "2026-12-26T12:18:31.300",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qp2v-pfvh-r5j4"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160191"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+    "title": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows...",
+    "why_it_matters": "Use of hard-coded cryptographic key vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160189",
+      "GHSA-799x-cj8q-4798"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-160189",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T12:31:10Z",
+    "priority": "information",
+    "published": "2026-12-26T12:18:30.337",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-799x-cj8q-4798"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160189"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02.",
+    "title": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW...",
+    "why_it_matters": "Improper verification of cryptographic signature vulnerability in PruvaSoft Apinizer API GW allows Authentication Bypass. This issue affects Apinizer API GW: before 2027.01.02."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-105084",
+      "GHSA-vw97-h6xw-p8hg"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-26T17:40:33Z",
+    "id": "CVE-2026-105084",
+    "last_seen": "2026-12-26T17:40:33Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T06:30:34Z",
+    "priority": "information",
+    "published": "2026-12-26T06:30:28Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-vw97-h6xw-p8hg"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "translate5 before 7.40.6 enables an obsolete worker API endpoint for background processing.",
+    "title": "translate5 before 7.40.6 enables an obsolete worker API endpoint for background processing.",
+    "why_it_matters": "translate5 before 7.40.6 enables an obsolete worker API endpoint for background processing."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-145737",
       "GHSA-8jw2-6mg6-5m59"
     ],
@@ -34029,7 +34687,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-08T23:33:57Z",
     "id": "CVE-2026-145737",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:32:17Z",
     "priority": "information",
@@ -34067,7 +34725,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-146900",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:31Z",
     "priority": "information",
@@ -34104,7 +34762,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160087",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34127,45 +34785,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-160093",
-      "GHSA-68jq-8qcw-qq2r"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-26T05:53:47Z",
-    "id": "CVE-2026-160093",
-    "last_seen": "2026-12-26T05:53:47Z",
-    "matched_topics": [],
-    "modified": "2026-12-26T03:31:21Z",
-    "priority": "information",
-    "published": "2026-12-26T02:18:55.650",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-68jq-8qcw-qq2r"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160093"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim's session token.",
-    "title": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class...",
-    "why_it_matters": "OpenSign before 3.3.1 contains a missing authorization vulnerability in the Parse class defaultdata_Otp that allows unauthenticated attackers to forge email login codes for any account. Attackers holding the public Parse application ID can write a chosen code via the Parse REST API, then call AuthLoginAsMail to obtain the victim's session token."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-160090",
       "GHSA-cpqx-rp6g-2mg7"
     ],
@@ -34180,7 +34799,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160090",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34219,7 +34838,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160086",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34260,7 +34879,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160088",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34295,7 +34914,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160082",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34330,7 +34949,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-103052",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:16Z",
     "priority": "information",
@@ -34367,7 +34986,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-112890",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -34404,7 +35023,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-108172",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -34439,7 +35058,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-110355",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -34474,7 +35093,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150062",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -34511,7 +35130,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T18:43:31Z",
     "id": "CVE-2026-159700",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-25T12:31:11Z",
     "priority": "information",
@@ -34546,7 +35165,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T18:43:31Z",
     "id": "CVE-2026-143802",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-25T09:30:27Z",
     "priority": "information",
@@ -34583,7 +35202,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T18:43:31Z",
     "id": "CVE-2026-113346",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-25T06:31:28Z",
     "priority": "information",
@@ -34600,47 +35219,6 @@
     "summary": "Missing Critical Step in Authentication in NEC Platforms,Ltd UNIVERGE SV9100 UC Suite V7.7.3 and earlier allows an unauthenticated third party to gain unauthorized access to information on the server and execute arbitrary programs.",
     "title": "Missing Critical Step in Authentication in NEC Platforms,Ltd UNIVERGE SV9100 UC Suite V7.7.3 and...",
     "why_it_matters": "Missing Critical Step in Authentication in NEC Platforms,Ltd UNIVERGE SV9100 UC Suite V7.7.3 and earlier allows an unauthenticated third party to gain unauthorized access to information on the server and execute arbitrary programs."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-159640",
-      "GHSA-8xp2-6jc7-f5f8"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-25T06:00:11Z",
-    "id": "CVE-2026-159640",
-    "last_seen": "2026-12-26T05:53:47Z",
-    "matched_topics": [],
-    "modified": "2026-12-25T03:30:47Z",
-    "priority": "information",
-    "published": "2026-12-25T03:18:14.733",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8xp2-6jc7-f5f8"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159640"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment.",
-    "title": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in...",
-    "why_it_matters": "Dokploy 0.28.0 before 0.31.0 contains an OS command injection and path traversal vulnerability in generateApplyPatchesCommand() that allows authenticated users to inject shell commands via an unsanitized patch filePath. Attackers with service create permission can store a patch via patch.create or patch.saveFileAsPatch containing command substitution or ../ sequences to execute commands or modify files outside the code directory during deployment."
   },
   {
     "affected": [],
@@ -34770,7 +35348,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T06:00:11Z",
     "id": "CVE-2026-159562",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T21:30:59Z",
     "priority": "information",
@@ -34843,7 +35421,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-157897",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T16:19:03.107",
     "priority": "information",
@@ -34878,7 +35456,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-159443",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T15:31:37Z",
     "priority": "information",
@@ -35057,7 +35635,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-159417",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T15:31:37Z",
     "priority": "information",
@@ -35423,7 +36001,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159160",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:31:01Z",
     "priority": "information",
@@ -35464,7 +36042,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159174",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:31:01Z",
     "priority": "information",
@@ -35503,7 +36081,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159159",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:31:00Z",
     "priority": "information",
@@ -35544,7 +36122,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159152",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:30:56Z",
     "priority": "information",
@@ -35583,7 +36161,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159153",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:30:56Z",
     "priority": "information",
@@ -35622,7 +36200,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-159138",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-24T00:30:51Z",
     "priority": "information",
@@ -35743,7 +36321,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-111108",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:57:12Z",
     "priority": "information",
@@ -35784,7 +36362,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-111115",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:57:02Z",
     "priority": "information",
@@ -35823,7 +36401,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-110985",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:56:58Z",
     "priority": "information",
@@ -35863,7 +36441,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-59313",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:47:33Z",
     "priority": "information",
@@ -35937,7 +36515,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-155832",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:31:17Z",
     "priority": "information",
@@ -35978,7 +36556,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-155818",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T21:31:02Z",
     "priority": "information",
@@ -36063,7 +36641,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2022-20726",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T20:24:31.750",
     "priority": "information",
@@ -36104,7 +36682,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-77136",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T19:24:46Z",
     "priority": "information",
@@ -36146,7 +36724,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T06:05:18Z",
     "id": "CVE-2026-77651",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T19:17:41Z",
     "priority": "information",
@@ -36294,7 +36872,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2026-158987",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T18:31:49Z",
     "priority": "information",
@@ -36972,7 +37550,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2026-60004",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T16:09:34Z",
     "priority": "information",
@@ -37013,7 +37591,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2026-30877",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T15:56:56Z",
     "priority": "information",
@@ -37054,7 +37632,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T18:59:43Z",
     "id": "CVE-2026-30880",
-    "last_seen": "2026-12-26T05:53:47Z",
+    "last_seen": "2026-12-26T17:40:33Z",
     "matched_topics": [],
     "modified": "2026-12-23T15:53:20Z",
     "priority": "information",
@@ -44977,41 +45555,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-156577",
-      "GHSA-5hjv-49rg-mghp"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-21T21:04:07Z",
-    "id": "CVE-2026-156577",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T18:33:39Z",
-    "priority": "information",
-    "published": "2026-12-21T18:33:28Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-5hjv-49rg-mghp"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission decorator that lets unauthenticated attackers reach write and admin API routes. When AUTH_REQUIRED and ALLOW_READONLY are enabled, attackers can call routes like DELETE /key/<key> and PUT /perm/<perm_id>, list users, and reset administrator passwords to take over the instance.",
-    "title": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission...",
-    "why_it_matters": "Alerta 8.6.0 before 9.1.1 contains a missing authorization vulnerability in the permission decorator that lets unauthenticated attackers reach write and admin API routes. When AUTH_REQUIRED and ALLOW_READONLY are enabled, attackers can call routes like DELETE /key/<key> and PUT /perm/<perm_id>, list users, and reset administrator passwords to take over the instance."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-156569",
       "GHSA-jm36-574g-7jfh"
     ],
@@ -45154,43 +45697,6 @@
     "summary": "Guard Core before 3.13.0 contains an authentication bypass vulnerability in the require_auth and api_key_auth decorators because validate_auth_header accepts any Bearer or Basic prefixed value without validating credentials. Unauthenticated remote attackers can send arbitrary Bearer, Basic, or API-key header values to access protected endpoints in FastAPI Guard and other adapter applications.",
     "title": "Guard Core before 3.13.0 contains an authentication bypass vulnerability in the require_auth and...",
     "why_it_matters": "Guard Core before 3.13.0 contains an authentication bypass vulnerability in the require_auth and api_key_auth decorators because validate_auth_header accepts any Bearer or Basic prefixed value without validating credentials. Unauthenticated remote attackers can send arbitrary Bearer, Basic, or API-key header values to access protected endpoints in FastAPI Guard and other adapter applications."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-156555",
-      "GHSA-8vqx-jjvv-x4w4"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-21T21:04:07Z",
-    "id": "CVE-2026-156555",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T18:33:25Z",
-    "priority": "information",
-    "published": "2026-12-21T18:33:23Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8vqx-jjvv-x4w4"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key validation in process-wide DashboardConfig.APIAccessed state, enabling authentication bypass. Unauthenticated attackers can send invalid login requests to POST /api/authenticate while a valid API key request runs concurrently, obtaining an administrator session.",
-    "title": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key...",
-    "why_it_matters": "WGDashboard before 4.3.5 contains a race condition in the auth_req hook that stores API key validation in process-wide DashboardConfig.APIAccessed state, enabling authentication bypass. Unauthenticated attackers can send invalid login requests to POST /api/authenticate while a valid API key request runs concurrently, obtaining an administrator session."
   },
   {
     "affected": [],
@@ -45796,41 +46302,6 @@
     "summary": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
     "title": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote...",
     "why_it_matters": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-156302",
-      "GHSA-9px4-mqff-wgx4"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.7,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-21T21:04:07Z",
-    "id": "CVE-2026-156302",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T12:31:07Z",
-    "priority": "information",
-    "published": "2026-12-21T12:31:05Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-9px4-mqff-wgx4"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because _validate_file in attachment_service.py checks only extension and size, trusting uploader-supplied Content-Type. Authenticated members with write access can upload HTML named invoice.pdf with type text/html, stealing other members' localStorage session tokens when opened.",
-    "title": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because...",
-    "why_it_matters": "Securo 0.15.0 before 0.19.0 contains a stored cross-site scripting vulnerability because _validate_file in attachment_service.py checks only extension and size, trusting uploader-supplied Content-Type. Authenticated members with write access can upload HTML named invoice.pdf with type text/html, stealing other members' localStorage session tokens when opened."
   },
   {
     "affected": [],
@@ -66564,80 +67035,6 @@
     "summary": "## Summary The Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to be enforced by deploying one Model Registry per profile namespace and by the Istio AuthorizationPolicy shipped in options/istio. That policy contains a rule that allows any request carrying a non-empty Authorization header as long as it does not also carry a kubeflow-userid header, with no constraint on the caller principal or source namespace, and the project ships no RequestAuthentication to validate the token. Because Istio ALLOW policies are additive, this rule widens access past the per-namespace owner-only baseline: any pod in any namespace can present its own ServiceAccount token, omit the kubeflow-userid header, and reach another tenant's ",
     "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy",
     "why_it_matters": "## Summary The Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to be enforced by deploying one Model Registry per profile namespace and by the Istio AuthorizationPolicy shipped in options/istio. That policy contains a rule that allows any request carrying a non-empty Authorization header as long as it does not also carry a kubeflow-userid header, with no constraint on the caller principal or source namespace, and the project ships no RequestAuthentication to validate the token. Because Istio ALLOW policies are additive, this rule widens access past the per-namespace owner-only baseline: any pod in any namespace can present its own ServiceAccount token, omit the kubeflow-userid header, and reach another tenant's "
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-149967",
-      "GHSA-fcw8-hfv4-5fgx"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.6,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-11T05:53:36Z",
-    "id": "CVE-2026-149967",
-    "last_seen": "2026-12-12T05:53:39Z",
-    "matched_topics": [],
-    "modified": "2026-12-11T00:33:22Z",
-    "priority": "information",
-    "published": "2026-12-11T00:17:17.340",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-fcw8-hfv4-5fgx"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149967"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via PUT /v1/resource/:resourceId/target, routing traffic through its tunnel to reach private hosts.",
-    "title": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and...",
-    "why_it_matters": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via PUT /v1/resource/:resourceId/target, routing traffic through its tunnel to reach private hosts."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-149959",
-      "GHSA-x984-fp3f-4rv2"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-11T05:53:36Z",
-    "id": "CVE-2026-149959",
-    "last_seen": "2026-12-12T05:53:39Z",
-    "matched_topics": [],
-    "modified": "2026-12-11T00:33:19Z",
-    "priority": "information",
-    "published": "2026-12-11T00:33:16Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-x984-fp3f-4rv2"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared upgrader in pkg/wsutil/wsutil.go accepts every request origin. Attackers controlling a same-site page can lure signed-in users to open log and terminal WebSockets, reading pod logs and driving pod, node or kubectl shells.",
-    "title": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared...",
-    "why_it_matters": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared upgrader in pkg/wsutil/wsutil.go accepts every request origin. Attackers controlling a same-site page can lure signed-in users to open log and terminal WebSockets, reading pod logs and driving pod, node or kubectl shells."
   },
   {
     "affected": [],
@@ -96202,362 +96599,5 @@
     "summary": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion (component: Installation and Configuration). The supported version that is affected is 11.2.26.0.000. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Hyperion Infrastructure Technology. Successful attacks require human interaction from a person other than the attacker and while the vulnerability is in Oracle Hyperion Infrastructure Technology, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all Oracle Hyperion Infrastructure Technology accessible data as well as unauthorized access to critical data or complete access to all Oracle Hyperion Infrastructure Technology accessible data. CVS",
     "title": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion ...",
     "why_it_matters": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion (component: Installation and Configuration). The supported version that is affected is 11.2.26.0.000. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Hyperion Infrastructure Technology. Successful attacks require human interaction from a person other than the attacker and while the vulnerability is in Oracle Hyperion Infrastructure Technology, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all Oracle Hyperion Infrastructure Technology accessible data as well as unauthorized access to critical data or complete access to all Oracle Hyperion Infrastructure Technology accessible data. CVS"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-132660",
-      "GHSA-3p3c-5pxp-xrr7"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-132660",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:43Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-3p3c-5pxp-xrr7"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In Postgres Enterprise Manager (PEM), several SECURITY DEFINER functions in the pem schema of the PEM backend database are owned by a superuser but do not set a safe search_path. Any PEM user who can connect to the PEM backend database can create objects that these functions use in place of the intended ones, and so run arbitrary SQL with superuser privileges. Temporary objects can be used for this on every supported PostgreSQL version, and objects in the public schema on PostgreSQL 14 backends and backends upgraded from PostgreSQL 14. From PEM 10.6.1, these functions run with a fixed search_path.",
-    "title": "In Postgres Enterprise Manager (PEM), several SECURITY DEFINER functions in the pem schema of the...",
-    "why_it_matters": "In Postgres Enterprise Manager (PEM), several SECURITY DEFINER functions in the pem schema of the PEM backend database are owned by a superuser but do not set a safe search_path. Any PEM user who can connect to the PEM backend database can create objects that these functions use in place of the intended ones, and so run arbitrary SQL with superuser privileges. Temporary objects can be used for this on every supported PostgreSQL version, and objects in the public schema on PostgreSQL 14 backends and backends upgraded from PostgreSQL 14. From PEM 10.6.1, these functions run with a fixed search_path."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-132658",
-      "GHSA-mff5-m274-g5ww"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-132658",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:43Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-mff5-m274-g5ww"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In Postgres Enterprise Manager (PEM), the pem_agent role, which every PEM agent login inherits, is a member of the PostgreSQL pg_read_server_files and pg_write_server_files roles on the PEM backend database. An attacker who controls any monitored host, and so its PEM agent certificate, can read and write files on the PEM server host as the postgres operating system user. This includes the PEM certificate authority key, which lets the attacker issue certificates for other agents and act as them. From PEM 10.6.1, PEM agents no longer hold these roles.",
-    "title": "In Postgres Enterprise Manager (PEM), the pem_agent role, which every PEM agent login inherits,...",
-    "why_it_matters": "In Postgres Enterprise Manager (PEM), the pem_agent role, which every PEM agent login inherits, is a member of the PostgreSQL pg_read_server_files and pg_write_server_files roles on the PEM backend database. An attacker who controls any monitored host, and so its PEM agent certificate, can read and write files on the PEM server host as the postgres operating system user. This includes the PEM certificate authority key, which lets the attacker issue certificates for other agents and act as them. From PEM 10.6.1, PEM agents no longer hold these roles."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-126054",
-      "GHSA-p238-gf86-q346"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "cloud-identity"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-126054",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:43Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-p238-gf86-q346"
-      }
-    ],
-    "suggested_next_step": "Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.",
-    "summary": "A Path Traversal vulnerability in workspace directory handling and Git integration in Google Cloud Dataform, BigQuery Studio and Colab Enterprise on Google Cloud Platform allows an authenticated remote attacker to read private files and create arbitrary files across tenant repositories using crafted workspace operations and Git integration requests. This vulnerability was patched on 10 October 2026, and no customer action is needed.",
-    "title": "A Path Traversal vulnerability in workspace directory handling and Git integration in Google...",
-    "why_it_matters": "A Path Traversal vulnerability in workspace directory handling and Git integration in Google Cloud Dataform, BigQuery Studio and Colab Enterprise on Google Cloud Platform allows an authenticated remote attacker to read private files and create arbitrary files across tenant repositories using crafted workspace operations and Git integration requests. This vulnerability was patched on 10 October 2026, and no customer action is needed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-129039",
-      "GHSA-8cjg-7g26-95rq"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-129039",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:42Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:36Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8cjg-7g26-95rq"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters-lite allows Object Injection.This issue affects Newsletters: from n/a through 4.18.2.",
-    "title": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters...",
-    "why_it_matters": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters-lite allows Object Injection.This issue affects Newsletters: from n/a through 4.18.2."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-14914",
-      "GHSA-5mxr-v3vp-x44j"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 10.0,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-14914",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:42Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-5mxr-v3vp-x44j"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Unrestricted upload of file with dangerous type vulnerability in Tegsoft Yönetim ve Bilişim Hizmetleri Tic. Ltd. Şti. Tegsoft Contact Center allows Upload a Web Shell to a Web Server. This issue affects Tegsoft Contact Center: before latest-202611161510.",
-    "title": "Unrestricted upload of file with dangerous type vulnerability in Tegsoft Yönetim ve Bilişim...",
-    "why_it_matters": "Unrestricted upload of file with dangerous type vulnerability in Tegsoft Yönetim ve Bilişim Hizmetleri Tic. Ltd. Şti. Tegsoft Contact Center allows Upload a Web Shell to a Web Server. This issue affects Tegsoft Contact Center: before latest-202611161510."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-80188",
-      "GHSA-m788-hg9w-f8fq"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "applications"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-80188",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:42Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-m788-hg9w-f8fq"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "The BuddyBoss Addons plugin for WordPress is vulnerable to Authentication Bypass leading to Account Takeover in versions up to, and including, 1.2.1. This is due to the Social Login REST endpoint trusting unverified Apple and Facebook identity-token claims and linking an attacker-controlled provider identifier to an existing WordPress user selected by the token’s email claim. This makes it possible for unauthenticated attackers who know a user’s email address to associate their provider identity with that account, including administrator accounts, and subsequently authenticate as the victim. Successful exploitation requires the BuddyBoss Platform plugin to be installed and active, with the Social Login module and selected provider enabled and configured. On sites with the separate BuddyBoss App JWT component, the vulnerable REST request can return an application token immediately.",
-    "title": "The BuddyBoss Addons plugin for WordPress is vulnerable to Authentication Bypass leading to...",
-    "why_it_matters": "The BuddyBoss Addons plugin for WordPress is vulnerable to Authentication Bypass leading to Account Takeover in versions up to, and including, 1.2.1. This is due to the Social Login REST endpoint trusting unverified Apple and Facebook identity-token claims and linking an attacker-controlled provider identifier to an existing WordPress user selected by the token’s email claim. This makes it possible for unauthenticated attackers who know a user’s email address to associate their provider identity with that account, including administrator accounts, and subsequently authenticate as the victim. Successful exploitation requires the BuddyBoss Platform plugin to be installed and active, with the Social Login module and selected provider enabled and configured. On sites with the separate BuddyBoss App JWT component, the vulnerable REST request can return an application token immediately."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-129043",
-      "GHSA-c56h-hc69-68v4"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-129043",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:42Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:36Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-c56h-hc69-68v4"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Tribulant Software Newsletters newsletters-lite allows SQL Injection.This issue affects Newsletters: from n/a through 4.18.2.",
-    "title": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')...",
-    "why_it_matters": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Tribulant Software Newsletters newsletters-lite allows SQL Injection.This issue affects Newsletters: from n/a through 4.18.2."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-129073",
-      "GHSA-cfvw-x827-j287"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-129073",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:42Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:35Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-cfvw-x827-j287"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Authentication Bypass Using an Alternate Path or Channel vulnerability in miniOrange miniorange otp verification miniorange-otp-verification allows Authentication Abuse.This issue affects miniorange otp verification: from n/a through 5.6.1.",
-    "title": "Authentication Bypass Using an Alternate Path or Channel vulnerability in miniOrange miniorange...",
-    "why_it_matters": "Authentication Bypass Using an Alternate Path or Channel vulnerability in miniOrange miniorange otp verification miniorange-otp-verification allows Authentication Abuse.This issue affects miniorange otp verification: from n/a through 5.6.1."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-132659",
-      "GHSA-j42g-7277-7599"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-132659",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:38Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-j42g-7277-7599"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In Postgres Enterprise Manager (PEM), the row-level security policies on pem.job and pem.jobstep that apply to PEM agents do not limit an agent to its own jobs. An attacker who controls one monitored host, and so its PEM agent certificate, can create, change or delete jobs for every other agent, including the agent on the PEM server. Agents run SQL job steps with the database credentials of the server they monitor, and shell job steps where batch jobs are enabled, so compromising one monitored host can give superuser SQL access to every monitored database and to the PEM backend. From PEM 10.6.1, PEM agents can no longer create jobs or change job definitions or job steps.",
-    "title": "In Postgres Enterprise Manager (PEM), the row-level security policies on pem.job and pem.jobstep...",
-    "why_it_matters": "In Postgres Enterprise Manager (PEM), the row-level security policies on pem.job and pem.jobstep that apply to PEM agents do not limit an agent to its own jobs. An attacker who controls one monitored host, and so its PEM agent certificate, can create, change or delete jobs for every other agent, including the agent on the PEM server. Agents run SQL job steps with the database credentials of the server they monitor, and shell job steps where batch jobs are enabled, so compromising one monitored host can give superuser SQL access to every monitored database and to the PEM backend. From PEM 10.6.1, PEM agents can no longer create jobs or change job definitions or job steps."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-127027",
-      "GHSA-r4xm-prg5-2jvj"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "containers",
-      "infrastructure"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-127027",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T15:31:38Z",
-    "priority": "information",
-    "published": "2026-11-20T15:31:37Z",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-r4xm-prg5-2jvj"
-      }
-    ],
-    "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-    "summary": "Poste.io is vulnerable to remote code execution in DMARC report processing. Email sent to dmarc-reports@<domain> is saved without sender verification. Script that runs as root unpacks the attachments using unsafe shell commands, allowing command injection through crafted attachments (e.g. file names or archive contents). A remote unauthenticated attacker who can send an email to the server's port 25 can execute arbitrary commands as root within the Poste.io container. This issue was fixed in version 2.5.22.",
-    "title": "Poste.io is vulnerable to remote code execution in DMARC report processing. Email sent to dmarc...",
-    "why_it_matters": "Poste.io is vulnerable to remote code execution in DMARC report processing. Email sent to dmarc-reports@<domain> is saved without sender verification. Script that runs as root unpacks the attachments using unsafe shell commands, allowing command injection through crafted attachments (e.g. file names or archive contents). A remote unauthenticated attacker who can send an email to the server's port 25 can execute arbitrary commands as root within the Poste.io container. This issue was fixed in version 2.5.22."
   }
 ]
