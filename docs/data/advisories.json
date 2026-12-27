@@ -6081,7 +6081,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-142658",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -6118,7 +6118,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160222",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [
       "Python"
     ],
@@ -6159,7 +6159,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160205",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [
       "Python"
     ],
@@ -6202,7 +6202,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160131",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [
       "Node.js"
     ],
@@ -6245,7 +6245,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150061",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [
       "Linux"
     ],
@@ -34142,6 +34142,275 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-160579",
+      "GHSA-r8jw-5g4v-x3xr"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 7.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160579",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:46Z",
+    "priority": "information",
+    "published": "2026-12-27T15:30:40Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-r8jw-5g4v-x3xr"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "NASA CryptoLib through 1.5.2 contains a key/nonce reuse vulnerability in Crypto_increment() that silently resets an overflowing Security Association IV counter to zero and returns success. Attackers observing TC, TM or AOS links using short IV fields can exploit AES-GCM nonce reuse after about 2^32 frames to recover plaintext relationships and forge authenticated frames.",
+    "title": "NASA CryptoLib through 1.5.2 contains a key/nonce reuse vulnerability in Crypto_increment() that...",
+    "why_it_matters": "NASA CryptoLib through 1.5.2 contains a key/nonce reuse vulnerability in Crypto_increment() that silently resets an overflowing Security Association IV counter to zero and returns success. Attackers observing TC, TM or AOS links using short IV fields can exploit AES-GCM nonce reuse after about 2^32 frames to recover plaintext relationships and forge authenticated frames."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160567",
+      "GHSA-f6g8-jx5m-rw27"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160567",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:45Z",
+    "priority": "information",
+    "published": "2026-12-27T14:19:44.177",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-f6g8-jx5m-rw27"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160567"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "OpenCOOP opencode-plugin before 1.15.0 contains a missing authentication vulnerability in host mode that allows remote attackers to dispatch MCP tool calls on /mcp, /sse and /messages without authenticating. Attackers reaching the 0.0.0.0 listener or public tunnel can call read_file and write_file to read and overwrite workspace files, and abuse /ui/api to read configuration and generate team invites.",
+    "title": "OpenCOOP opencode-plugin before 1.15.0 contains a missing authentication vulnerability in host...",
+    "why_it_matters": "OpenCOOP opencode-plugin before 1.15.0 contains a missing authentication vulnerability in host mode that allows remote attackers to dispatch MCP tool calls on /mcp, /sse and /messages without authenticating. Attackers reaching the 0.0.0.0 listener or public tunnel can call read_file and write_file to read and overwrite workspace files, and abuse /ui/api to read configuration and generate team invites."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160555",
+      "GHSA-8fhp-69x5-fvfq"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160555",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:40Z",
+    "priority": "information",
+    "published": "2026-12-27T14:19:41.713",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-8fhp-69x5-fvfq"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160555"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport. Attackers can inject shell metacharacters into the username or password parameter, which start_service() concatenates into os.system() calls, executing commands as the brook-web process.",
+    "title": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that...",
+    "why_it_matters": "brook-web through 1.1 contains an OS command injection vulnerability in the AddPort resource that allows unauthenticated attackers to execute commands via /api/addport. Attackers can inject shell metacharacters into the username or password parameter, which start_service() concatenates into os.system() calls, executing commands as the brook-web process."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160551",
+      "GHSA-xx92-3f8x-4wxj"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160551",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:40Z",
+    "priority": "information",
+    "published": "2026-12-27T14:19:40.917",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-xx92-3f8x-4wxj"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160551"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function/function.php that allows unauthenticated attackers to bypass authentication because execution continues after redirecting. Attackers can send requests to function/api.php and function/postshare.php to read storage access and secret keys via getPolicyInfo, change the administrator password, rename files, delete storage policies, and create shares.",
+    "title": "SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function...",
+    "why_it_matters": "SadFile through 2.0 contains an execution after redirect vulnerability in islogin() in function/function.php that allows unauthenticated attackers to bypass authentication because execution continues after redirecting. Attackers can send requests to function/api.php and function/postshare.php to read storage access and secret keys via getPolicyInfo, change the administrator password, rename files, delete storage policies, and create shares."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160180",
+      "GHSA-vrw7-x4vj-g994"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160180",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:40Z",
+    "priority": "information",
+    "published": "2026-12-27T14:19:39.937",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-vrw7-x4vj-g994"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160180"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+    "title": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an...",
+    "why_it_matters": "A security vulnerability has been detected in Linksys E5600 1.1.0.26. The impacted element is an unknown function of the component mod_session. Such manipulation leads to improper authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160176",
+      "GHSA-mpmf-mqgp-4rr6"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T18:04:44Z",
+    "id": "CVE-2026-160176",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T15:30:40Z",
+    "priority": "information",
+    "published": "2026-12-27T13:18:01.753",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-mpmf-mqgp-4rr6"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160176"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_set_hostname of the component aoni_ipc. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used.",
+    "title": "A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function...",
+    "why_it_matters": "A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_set_hostname of the component aoni_ipc. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-157312",
+      "GHSA-3c7h-xfmm-jj3c"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.9,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T19:20:01Z",
+    "id": "CVE-2026-157312",
+    "last_seen": "2026-12-27T18:04:44Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T06:31:27Z",
+    "priority": "information",
+    "published": "2026-12-22T15:33:51Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-3c7h-xfmm-jj3c"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host.",
+    "title": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows...",
+    "why_it_matters": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-160417",
       "GHSA-rrpp-pr8w-wx5c"
     ],
@@ -34156,7 +34425,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-160417",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-27T00:31:23Z",
     "priority": "information",
@@ -34191,7 +34460,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-160415",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-27T00:31:16Z",
     "priority": "information",
@@ -34232,7 +34501,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-160414",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-27T00:31:16Z",
     "priority": "information",
@@ -34273,7 +34542,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-156691",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T18:31:05Z",
     "priority": "information",
@@ -34308,7 +34577,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-156692",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T18:31:05Z",
     "priority": "information",
@@ -34343,7 +34612,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160093",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:35Z",
     "priority": "information",
@@ -34382,7 +34651,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156555",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:35Z",
     "priority": "information",
@@ -34419,7 +34688,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T06:00:11Z",
     "id": "CVE-2026-159640",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34460,7 +34729,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156302",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34495,7 +34764,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-11T05:53:36Z",
     "id": "CVE-2026-149967",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34534,7 +34803,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-11T05:53:36Z",
     "id": "CVE-2026-149959",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34569,7 +34838,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160235",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:48Z",
     "priority": "information",
@@ -34610,7 +34879,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160227",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:48Z",
     "priority": "information",
@@ -34649,7 +34918,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160212",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:41Z",
     "priority": "information",
@@ -34684,7 +34953,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2023-54430",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:37Z",
     "priority": "information",
@@ -34719,7 +34988,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156577",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:30Z",
     "priority": "information",
@@ -34754,7 +35023,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160190",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34795,7 +35064,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160191",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34836,7 +35105,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160189",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34877,7 +35146,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-105084",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T06:30:34Z",
     "priority": "information",
@@ -34912,7 +35181,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-08T23:33:57Z",
     "id": "CVE-2026-145737",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:32:17Z",
     "priority": "information",
@@ -34950,7 +35219,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-146900",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:31Z",
     "priority": "information",
@@ -34987,7 +35256,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160087",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -35024,7 +35293,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160090",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -35063,7 +35332,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160086",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -35104,7 +35373,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160088",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -35139,7 +35408,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160082",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -35174,7 +35443,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-103052",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:16Z",
     "priority": "information",
@@ -35211,7 +35480,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-112890",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35248,7 +35517,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-108172",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35283,7 +35552,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-110355",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35318,7 +35587,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150062",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35573,7 +35842,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T06:00:11Z",
     "id": "CVE-2026-159562",
-    "last_seen": "2026-12-27T05:46:23Z",
+    "last_seen": "2026-12-27T18:04:44Z",
     "matched_topics": [],
     "modified": "2026-12-24T21:30:59Z",
     "priority": "information",
@@ -40502,41 +40771,6 @@
     "summary": "NVIDIA UFM Enterprise for InfiniBand platforms contains a vulnerability in the SHARP_AM component, where a user on the compute node could cause a stack-based buffer overflow by sending crafted messages. A successful exploit of this vulnerability might lead to code execution.",
     "title": "NVIDIA UFM Enterprise for InfiniBand platforms contains a vulnerability in the SHARP_AM component...",
     "why_it_matters": "NVIDIA UFM Enterprise for InfiniBand platforms contains a vulnerability in the SHARP_AM component, where a user on the compute node could cause a stack-based buffer overflow by sending crafted messages. A successful exploit of this vulnerability might lead to code execution."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-157312",
-      "GHSA-3c7h-xfmm-jj3c"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T19:20:01Z",
-    "id": "CVE-2026-157312",
-    "last_seen": "2026-12-23T18:59:43Z",
-    "matched_topics": [],
-    "modified": "2026-12-22T15:33:57Z",
-    "priority": "information",
-    "published": "2026-12-22T15:33:51Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-3c7h-xfmm-jj3c"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host.",
-    "title": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows...",
-    "why_it_matters": "Proxmox VE spiceterm before 3.4.3 contains an integer overflow in init_spiceterm() that allows users with VM.Console permission to overflow the heap by sending unclamped terminal dimensions. Attackers can send a crafted VD_AGENT_MONITORS_CONFIG message over a SPICE console to wrap the cell buffer size and execute commands as root on the host."
   },
   {
     "affected": [],
@@ -96386,226 +96620,5 @@
     "summary": "Admidio 5.0.0 before 5.0.18 contains a stored cross-site scripting vulnerability that allows role administrators to inject JavaScript by placing quote-breaking payloads in role names rendered unencoded in the data-message attribute in modules/profile/roles_functions.php. Attackers can execute scripts when a full administrator views an affected profile page, stealing the CSRF token to assign themselves the Administrator role.",
     "title": "Admidio 5.0.0 before 5.0.18 contains a stored cross-site scripting vulnerability that allows role...",
     "why_it_matters": "Admidio 5.0.0 before 5.0.18 contains a stored cross-site scripting vulnerability that allows role administrators to inject JavaScript by placing quote-breaking payloads in role names rendered unencoded in the data-message attribute in modules/profile/roles_functions.php. Attackers can execute scripts when a full administrator views an affected profile page, stealing the CSRF token to assign themselves the Administrator role."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-134258",
-      "GHSA-fx56-3524-m4p2"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.7,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T19:16:15Z",
-    "id": "CVE-2026-134258",
-    "last_seen": "2026-11-22T19:41:14Z",
-    "matched_topics": [],
-    "modified": "2026-11-21T18:30:28Z",
-    "priority": "information",
-    "published": "2026-11-21T18:30:22Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-fx56-3524-m4p2"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Admidio 5.0.0 before 5.0.18 contains a path traversal vulnerability in the Documents & Files renameFile() action that allows authenticated users with folder upload rights to move files outside adm_my_files by supplying ../ sequences in adm_new_name. Attackers can relocate an uploaded SVG containing script to the web root, where it is served inline and executes stored cross-site scripting against administrators for account takeover.",
-    "title": "Admidio 5.0.0 before 5.0.18 contains a path traversal vulnerability in the Documents & Files...",
-    "why_it_matters": "Admidio 5.0.0 before 5.0.18 contains a path traversal vulnerability in the Documents & Files renameFile() action that allows authenticated users with folder upload rights to move files outside adm_my_files by supplying ../ sequences in adm_new_name. Attackers can relocate an uploaded SVG containing script to the web root, where it is served inline and executes stored cross-site scripting against administrators for account takeover."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-134352",
-      "GHSA-8f63-3gq3-vj4r"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T19:16:15Z",
-    "id": "CVE-2026-134352",
-    "last_seen": "2026-11-22T19:41:14Z",
-    "matched_topics": [],
-    "modified": "2026-11-21T18:30:27Z",
-    "priority": "information",
-    "published": "2026-11-21T18:30:27Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8f63-3gq3-vj4r"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Rclone from 1.51.0 before 1.76.0 contains an authentication bypass vulnerability in serve sftp --auth-proxy because the generateCacheKey cache key omits the authentication method. Attackers knowing a victim's base64 public key can submit it as a password from the same client IP to reuse the cached entry and gain read-write VFS access.",
-    "title": "Rclone from 1.51.0 before 1.76.0 contains an authentication bypass vulnerability in serve sftp -...",
-    "why_it_matters": "Rclone from 1.51.0 before 1.76.0 contains an authentication bypass vulnerability in serve sftp --auth-proxy because the generateCacheKey cache key omits the authentication method. Attackers knowing a victim's base64 public key can submit it as a password from the same client IP to reuse the cached entry and gain read-write VFS access."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-120539",
-      "GHSA-j47j-q6m5-x2fg"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "applications",
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T07:08:44Z",
-    "id": "CVE-2026-120539",
-    "last_seen": "2026-11-23T07:39:52Z",
-    "matched_topics": [],
-    "modified": "2026-11-21T06:30:30Z",
-    "priority": "information",
-    "published": "2026-11-21T06:16:33.227",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-j47j-q6m5-x2fg"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120539"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "The Restrictions for BuddyPress plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.5.4 This is due to the plugin splicing the attacker-controlled request URI into a PHP expression inside a double-quoted string and evaluating it with eval(). Because PHP interpolates double-quoted strings, a payload of the form {${...}} in the URL path is executed during interpolation, so no quote breakout is required and WordPress' slashing does not mitigate it. This makes it possible for unauthenticated attackers to execute arbitrary code on the server with a single GET request. The affected conditions ship enabled by default and are evaluated before any logged-in check, so no plugin configuration is needed; the site must have BuddyPress and Paid Memberships Pro active alongside this plugin.",
-    "title": "The Restrictions for BuddyPress plugin for WordPress is vulnerable to Remote Code Execution in...",
-    "why_it_matters": "The Restrictions for BuddyPress plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.5.4 This is due to the plugin splicing the attacker-controlled request URI into a PHP expression inside a double-quoted string and evaluating it with eval(). Because PHP interpolates double-quoted strings, a payload of the form {${...}} in the URL path is executed during interpolation, so no quote breakout is required and WordPress' slashing does not mitigate it. This makes it possible for unauthenticated attackers to execute arbitrary code on the server with a single GET request. The affected conditions ship enabled by default and are evaluated before any logged-in check, so no plugin configuration is needed; the site must have BuddyPress and Paid Memberships Pro active alongside this plugin."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-95517",
-      "GHSA-mqvp-jwc5-xgv2"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T07:08:44Z",
-    "id": "CVE-2026-95517",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T21:32:51Z",
-    "priority": "information",
-    "published": "2026-11-20T00:31:35Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-mqvp-jwc5-xgv2"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Reliance on obfuscation or encryption of Security-Relevant inputs without integrity checking, Improper validation of integrity check value, Cleartext transmission of sensitive information vulnerability in the EncryptInterceptor of Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.13 through 9.0.123. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.38 through 8.5.100, from 7.0.100 through 7.0.109. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124 and switch to TLS-PSK to encrypt cluster communication, which fixes the issue. Note: Tomcat 11.0.28 was not released",
-    "title": "Reliance on obfuscation or encryption of Security-Relevant inputs without integrity checking,...",
-    "why_it_matters": "Reliance on obfuscation or encryption of Security-Relevant inputs without integrity checking, Improper validation of integrity check value, Cleartext transmission of sensitive information vulnerability in the EncryptInterceptor of Apache Tomcat. This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.13 through 9.0.123. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.38 through 8.5.100, from 7.0.100 through 7.0.109. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.29, 10.1.62 or 9.0.124 and switch to TLS-PSK to encrypt cluster communication, which fixes the issue. Note: Tomcat 11.0.28 was not released"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-129175",
-      "GHSA-8rqw-mpp3-5wvc"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T07:08:44Z",
-    "id": "CVE-2026-129175",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T21:32:00Z",
-    "priority": "information",
-    "published": "2026-11-20T21:31:51Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-8rqw-mpp3-5wvc"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "U.S Department of the Interior Unstable Slope Management Program allows an unauthenticated user to inject unauthorized SQL commands that allow the attacker to gain root access and complete control over the database. Fixed on or around 2026-10-19.",
-    "title": "U.S Department of the Interior Unstable Slope Management Program allows an unauthenticated user...",
-    "why_it_matters": "U.S Department of the Interior Unstable Slope Management Program allows an unauthenticated user to inject unauthorized SQL commands that allow the attacker to gain root access and complete control over the database. Fixed on or around 2026-10-19."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-121385",
-      "GHSA-c5jm-26vg-v4hm"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "applications"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T07:08:44Z",
-    "id": "CVE-2026-121385",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T21:31:45Z",
-    "priority": "information",
-    "published": "2026-11-20T06:32:01Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-c5jm-26vg-v4hm"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password or a reset token before changing a user's password, allowing unauthenticated attackers who know a user's username and email address to change the password of any account, including administrators, and take it over.",
-    "title": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password...",
-    "why_it_matters": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password or a reset token before changing a user's password, allowing unauthenticated attackers who know a user's username and email address to change the password of any account, including administrators, and take it over."
   }
 ]
