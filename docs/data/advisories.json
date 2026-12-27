@@ -6064,6 +6064,44 @@
     "why_it_matters": "SonicWall SonicOS SSLVPN contains a use of single-factor authentication vulnerability that may allow a user with valid credentials for an alternate authentication method to bypass SAML authentication controls. Successful exploitation may also bypass SAML-enforced multi-factor authentication (MFA)."
   },
   {
+    "affected": [
+      "microsoft powershell"
+    ],
+    "aliases": [
+      "CVE-2026-142658"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-142658",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-27T03:24:23.733",
+    "priority": "review",
+    "published": "2026-12-08T18:23:19.520",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142658"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.",
+    "title": "Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.",
+    "why_it_matters": "Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network."
+  },
+  {
     "affected": [],
     "aliases": [
       "CVE-2026-160222",
@@ -6080,7 +6118,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160222",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [
       "Python"
     ],
@@ -6121,7 +6159,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160205",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [
       "Python"
     ],
@@ -6164,7 +6202,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160131",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [
       "Node.js"
     ],
@@ -6207,7 +6245,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150061",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [
       "Linux"
     ],
@@ -6244,7 +6282,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2020-37295",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [
       "Node.js"
     ],
@@ -34104,6 +34142,193 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2026-160417",
+      "GHSA-rrpp-pr8w-wx5c"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 7.4,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-160417",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T00:31:23Z",
+    "priority": "information",
+    "published": "2026-12-27T00:31:12Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-rrpp-pr8w-wx5c"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 contains an improper signature verification vulnerability in XMLSecurityKey::verifySignature() that accepts empty or unset HMAC-SHA1 keys. Unauthenticated attackers can compute a valid HMAC with the publicly known empty key to have forged XML, such as authentication assertions, accepted as signed.",
+    "title": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 contains an improper signature verification...",
+    "why_it_matters": "xmlseclibs before 3.2.1 and 4.0.0 before 5.0.3 contains an improper signature verification vulnerability in XMLSecurityKey::verifySignature() that accepts empty or unset HMAC-SHA1 keys. Unauthenticated attackers can compute a valid HMAC with the publicly known empty key to have forged XML, such as authentication assertions, accepted as signed."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160415",
+      "GHSA-p4c9-76qc-9vp2"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-160415",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T00:31:16Z",
+    "priority": "information",
+    "published": "2026-12-26T22:18:40.837",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-p4c9-76qc-9vp2"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160415"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated attackers to invoke plugin methods through the Socket.IO callMethod event handler. Attackers reaching port 3000 can inject shell commands into methods like setTimezone() or setHostname(), executing them via execSync as the volumio user or as root.",
+    "title": "Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated...",
+    "why_it_matters": "Volumio before 4.264 contains an OS command injection vulnerability that allows unauthenticated attackers to invoke plugin methods through the Socket.IO callMethod event handler. Attackers reaching port 3000 can inject shell commands into methods like setTimezone() or setHostname(), executing them via execSync as the volumio user or as root."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160414",
+      "GHSA-64qc-g6h5-f5xr"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-160414",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [],
+    "modified": "2026-12-27T00:31:16Z",
+    "priority": "information",
+    "published": "2026-12-26T22:18:40.553",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-64qc-g6h5-f5xr"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160414"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in as contacts by using the contact's email address as both username and password. Attackers can authenticate through /app/login or the loginuser function to read, download, and modify signer documents and change the password to take over the account.",
+    "title": "OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows...",
+    "why_it_matters": "OpenSign through 3.3.3 contains an authentication bypass vulnerability that allows unauthenticated attackers to log in as contacts by using the contact's email address as both username and password. Attackers can authenticate through /app/login or the loginuser function to read, download, and modify signer documents and change the password to take over the account."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156691",
+      "GHSA-2xxw-q9h2-4jjp"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": null,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-156691",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T18:31:05Z",
+    "priority": "information",
+    "published": "2026-12-26T18:30:57Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-2xxw-q9h2-4jjp"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Joomla Extension - joomsky.com - Unauthenticated SQL injection in custom job field filters on PHP below 8.1 in JS Jobs extension 1.0.0-1.5.9 - Values of checkbox and multi-select custom job fields were inserted into the job list query with HTML escaping only, which does not escape single quotes on PHP versions below 8.1. On such sites with a published field of that type, unauthenticated users can execute arbitrary SQL statements. The issue is fixed in version 1.6.0.",
+    "title": "Joomla Extension - joomsky.com - Unauthenticated SQL injection in custom job field filters on PHP...",
+    "why_it_matters": "Joomla Extension - joomsky.com - Unauthenticated SQL injection in custom job field filters on PHP below 8.1 in JS Jobs extension 1.0.0-1.5.9 - Values of checkbox and multi-select custom job fields were inserted into the job list query with HTML escaping only, which does not escape single quotes on PHP versions below 8.1. On such sites with a published field of that type, unauthenticated users can execute arbitrary SQL statements. The issue is fixed in version 1.6.0."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156692",
+      "GHSA-cfj3-6r8r-6p32"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": null,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-27T05:46:23Z",
+    "id": "CVE-2026-156692",
+    "last_seen": "2026-12-27T05:46:23Z",
+    "matched_topics": [],
+    "modified": "2026-12-26T18:31:05Z",
+    "priority": "information",
+    "published": "2026-12-26T18:30:56Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-cfj3-6r8r-6p32"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Joomla Extension - stackideas.com - Unauthenticated SQL injection in comment loading in EasyDiscuss extension 1.0.0-5.0.20 - The list of excluded comment ids of the comment loading request was inserted into the database query without sanitization. Unauthenticated users can execute arbitrary SQL statements. The issue is fixed in version 5.0.21.",
+    "title": "Joomla Extension - stackideas.com - Unauthenticated SQL injection in comment loading in...",
+    "why_it_matters": "Joomla Extension - stackideas.com - Unauthenticated SQL injection in comment loading in EasyDiscuss extension 1.0.0-5.0.20 - The list of excluded comment ids of the comment loading request was inserted into the database query without sanitization. Unauthenticated users can execute arbitrary SQL statements. The issue is fixed in version 5.0.21."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2026-160093",
       "GHSA-68jq-8qcw-qq2r"
     ],
@@ -34118,7 +34343,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160093",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:35Z",
     "priority": "information",
@@ -34157,7 +34382,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156555",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:35Z",
     "priority": "information",
@@ -34194,7 +34419,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T06:00:11Z",
     "id": "CVE-2026-159640",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34235,7 +34460,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156302",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34270,7 +34495,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-11T05:53:36Z",
     "id": "CVE-2026-149967",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34309,7 +34534,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-11T05:53:36Z",
     "id": "CVE-2026-149959",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:32:34Z",
     "priority": "information",
@@ -34344,7 +34569,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160235",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:48Z",
     "priority": "information",
@@ -34385,7 +34610,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160227",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:48Z",
     "priority": "information",
@@ -34424,7 +34649,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160212",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:41Z",
     "priority": "information",
@@ -34459,7 +34684,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2023-54430",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:37Z",
     "priority": "information",
@@ -34494,7 +34719,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-21T21:04:07Z",
     "id": "CVE-2026-156577",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T15:31:30Z",
     "priority": "information",
@@ -34529,7 +34754,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160190",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34570,7 +34795,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160191",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34611,7 +34836,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160189",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -34652,7 +34877,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-105084",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T06:30:34Z",
     "priority": "information",
@@ -34687,7 +34912,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-08T23:33:57Z",
     "id": "CVE-2026-145737",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:32:17Z",
     "priority": "information",
@@ -34725,7 +34950,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-146900",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:31Z",
     "priority": "information",
@@ -34762,7 +34987,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160087",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34799,7 +35024,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160090",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34838,7 +35063,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160086",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34879,7 +35104,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160088",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34914,7 +35139,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-160082",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:21Z",
     "priority": "information",
@@ -34949,7 +35174,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-103052",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T03:31:16Z",
     "priority": "information",
@@ -34986,7 +35211,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-112890",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35023,7 +35248,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-108172",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35058,7 +35283,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-110355",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35093,7 +35318,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-150062",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-26T00:31:14Z",
     "priority": "information",
@@ -35348,7 +35573,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-25T06:00:11Z",
     "id": "CVE-2026-159562",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-24T21:30:59Z",
     "priority": "information",
@@ -35421,7 +35646,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-157897",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-24T16:19:03.107",
     "priority": "information",
@@ -35456,7 +35681,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-159443",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-24T15:31:37Z",
     "priority": "information",
@@ -35635,7 +35860,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-24T18:44:59Z",
     "id": "CVE-2026-159417",
-    "last_seen": "2026-12-26T17:40:33Z",
+    "last_seen": "2026-12-27T05:46:23Z",
     "matched_topics": [],
     "modified": "2026-12-24T15:31:37Z",
     "priority": "information",
@@ -96382,222 +96607,5 @@
     "summary": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password or a reset token before changing a user's password, allowing unauthenticated attackers who know a user's username and email address to change the password of any account, including administrators, and take it over.",
     "title": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password...",
     "why_it_matters": "The User Registration Aide WordPress plugin through 1.5.3.8 does not verify the current password or a reset token before changing a user's password, allowing unauthenticated attackers who know a user's username and email address to change the password of any account, including administrators, and take it over."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-116561",
-      "GHSA-4jfr-f6xv-2r6w"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-21T07:08:44Z",
-    "id": "CVE-2026-116561",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T21:31:41Z",
-    "priority": "information",
-    "published": "2026-11-20T00:31:31Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-4jfr-f6xv-2r6w"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Improper cleanup on thrown exception vulnerability in Apache Tomcat meant that an HTTP 200 response was sent rather than an HTTP 500 response after a AuthException was thrown during Jakarta Authentication secureResponse(). This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.29, 10.0.62 or 9.0.124, which fix the issue. Note: Tomcat 11.0.28 was not released",
-    "title": "Improper cleanup on thrown exception vulnerability in Apache Tomcat meant that an HTTP 200...",
-    "why_it_matters": "Improper cleanup on thrown exception vulnerability in Apache Tomcat meant that an HTTP 200 response was sent rather than an HTTP 500 response after a AuthException was thrown during Jakarta Authentication secureResponse(). This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.27, from 10.1.0-M1 through 10.1.61, from 9.0.0.M1 through 9.0.123. The following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100. Other unsupported versions may also be affected. Users are recommended to upgrade to version 11.0.29, 10.0.62 or 9.0.124, which fix the issue. Note: Tomcat 11.0.28 was not released"
-  },
-  {
-    "affected": [
-      "fit2cloud jumpserver"
-    ],
-    "aliases": [
-      "CVE-2026-104126"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-104126",
-    "last_seen": "2026-11-23T07:39:52Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T19:44:32.290",
-    "priority": "information",
-    "published": "2026-10-13T17:17:15.747",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104126"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "JumpServer is an open source bastion host and an operation and maintenance security audit system. Prior to 4.10.17-lts, JumpServer's Ansible-based automation rendering can evaluate attacker-controlled template expressions from users who have permission to create or execute affected automation tasks. Crafted content can invoke sensitive Ansible lookup behavior, including file, pipe, env, and password lookups, within the Ansible execution context, which can disclose files or environment values and may permit limited command execution under the privileges of the automation process. The issue does not provide unauthenticated access or direct access to unrelated JumpServer assets. This issue is fixed in version 4.10.17-lts.",
-    "title": "JumpServer is an open source bastion host and an operation and maintenance security audit system. Prior to 4.10.17-lts, JumpServer's Ansible-based aut",
-    "why_it_matters": "JumpServer is an open source bastion host and an operation and maintenance security audit system. Prior to 4.10.17-lts, JumpServer's Ansible-based automation rendering can evaluate attacker-controlled template expressions from users who have permission to create or execute affected automation tasks. Crafted content can invoke sensitive Ansible lookup behavior, including file, pipe, env, and password lookups, within the Ansible execution context, which can disclose files or environment values and may permit limited command execution under the privileges of the automation process. The issue does not provide unauthenticated access or direct access to unrelated JumpServer assets. This issue is fixed in version 4.10.17-lts."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-133872",
-      "GHSA-g94p-r7pp-9gpp"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 7.4,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-133872",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T18:31:40Z",
-    "priority": "information",
-    "published": "2026-11-20T18:31:33Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-g94p-r7pp-9gpp"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "LessPass self-hosted sync server backend before commit 9469b0c lacks rate limiting on the JWT login endpoints /tokens/auth/ and /auth/jwt/create/, allowing unlimited authentication attempts. Unauthenticated remote attackers can brute force passwords or perform credential stuffing against known account emails to obtain tokens granting read and write access to stored profiles.",
-    "title": "LessPass self-hosted sync server backend before commit 9469b0c lacks rate limiting on the JWT...",
-    "why_it_matters": "LessPass self-hosted sync server backend before commit 9469b0c lacks rate limiting on the JWT login endpoints /tokens/auth/ and /auth/jwt/create/, allowing unlimited authentication attempts. Unauthenticated remote attackers can brute force passwords or perform credential stuffing against known account emails to obtain tokens granting read and write access to stored profiles."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-115407",
-      "GHSA-9q64-h4f4-jp28"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-115407",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T18:31:40Z",
-    "priority": "information",
-    "published": "2026-11-20T18:31:33Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-9q64-h4f4-jp28"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "In `github.com/eclipse-keypont/crypto11/v2` versions `<= 2.0.0-rc8` (and the deprecated v1 module paths `github.com/eclipse-keypont/crypto11 <= 1.6.8`, `github.com/ThalesGroup/crypto11 <= 1.7.0-rc1` and `github.com/ThalesIgnite/crypto11 <= 1.2.5`), the `cipher.AEAD` returned by `SecretKey.NewGCM()` passes whatever nonce it is given straight to `CK_GCM_PARAMS` without checking its length against `NonceSize()`, and accepts an empty nonce. On a token that accepts a zero-length GCM IV  -  SoftHSM2 does  -  every `Seal` with an empty nonce encrypts under the same IV, reusing the keystream and exposing the GHASH authentication key, which allows forgeries. Separately, `Config.UseGCMIVFromHSM` sends a NULL IV with length zero to the token unless `GCMIVFromHSMControl.SupplyIvForHSMGCMEncrypt` is also set, so the token has nowhere to write the IV it generates: a `Seal` with a non-empty nonce panics af",
-    "title": "In `github.com/eclipse-keypont/crypto11/v2` versions `<= 2.0.0-rc8` (and the deprecated v1 module...",
-    "why_it_matters": "In `github.com/eclipse-keypont/crypto11/v2` versions `<= 2.0.0-rc8` (and the deprecated v1 module paths `github.com/eclipse-keypont/crypto11 <= 1.6.8`, `github.com/ThalesGroup/crypto11 <= 1.7.0-rc1` and `github.com/ThalesIgnite/crypto11 <= 1.2.5`), the `cipher.AEAD` returned by `SecretKey.NewGCM()` passes whatever nonce it is given straight to `CK_GCM_PARAMS` without checking its length against `NonceSize()`, and accepts an empty nonce. On a token that accepts a zero-length GCM IV  -  SoftHSM2 does  -  every `Seal` with an empty nonce encrypts under the same IV, reusing the keystream and exposing the GHASH authentication key, which allows forgeries. Separately, `Config.UseGCMIVFromHSM` sends a NULL IV with length zero to the token unless `GCMIVFromHSMControl.SupplyIvForHSMGCMEncrypt` is also set, so the token has nowhere to write the IV it generates: a `Seal` with a non-empty nonce panics af"
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-133325",
-      "GHSA-j322-r8cv-7j54"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-20T20:21:33Z",
-    "id": "CVE-2026-133325",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T18:31:29Z",
-    "priority": "information",
-    "published": "2026-11-20T00:31:33Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-j322-r8cv-7j54"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Key exchange without entity authentication vulnerability in Apache Tomcat allowed an unauthenticated node to join a cluster when the cluster was secured with TLS 1.3 and TLS-PSK. This issue affects Apache Tomcat: 11.0.29, 10.1.62, 9.0.124. Users are recommended to switch to TLS 1.2 and PLDS-PSK or upgrade to version 11.0.30, 10.1.63 or 9.0.123 (when released), which fix the issue.",
-    "title": "Key exchange without entity authentication vulnerability in Apache Tomcat allowed an...",
-    "why_it_matters": "Key exchange without entity authentication vulnerability in Apache Tomcat allowed an unauthenticated node to join a cluster when the cluster was secured with TLS 1.3 and TLS-PSK. This issue affects Apache Tomcat: 11.0.29, 10.1.62, 9.0.124. Users are recommended to switch to TLS 1.2 and PLDS-PSK or upgrade to version 11.0.30, 10.1.63 or 9.0.123 (when released), which fix the issue."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-115139",
-      "GHSA-f7j5-62qr-2cqx"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-18T07:29:14Z",
-    "id": "CVE-2026-115139",
-    "last_seen": "2026-11-21T19:16:15Z",
-    "matched_topics": [],
-    "modified": "2026-11-20T18:31:25Z",
-    "priority": "information",
-    "published": "2026-11-17T22:18:47.437",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-f7j5-62qr-2cqx"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115139"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion (component: Installation and Configuration). The supported version that is affected is 11.2.26.0.000. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Hyperion Infrastructure Technology. Successful attacks require human interaction from a person other than the attacker and while the vulnerability is in Oracle Hyperion Infrastructure Technology, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all Oracle Hyperion Infrastructure Technology accessible data as well as unauthorized access to critical data or complete access to all Oracle Hyperion Infrastructure Technology accessible data. CVS",
-    "title": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion ...",
-    "why_it_matters": "Vulnerability in the Oracle Hyperion Infrastructure Technology product of Oracle Hyperion (component: Installation and Configuration). The supported version that is affected is 11.2.26.0.000. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Hyperion Infrastructure Technology. Successful attacks require human interaction from a person other than the attacker and while the vulnerability is in Oracle Hyperion Infrastructure Technology, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all Oracle Hyperion Infrastructure Technology accessible data as well as unauthorized access to critical data or complete access to all Oracle Hyperion Infrastructure Technology accessible data. CVS"
   }
 ]

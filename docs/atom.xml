@@ -8,7 +8,25 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-26T15:31:42Z</atom:updated>
+  <atom:updated>2026-12-27T03:24:23Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142658#findings</atom:id>
+    <atom:title>Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.</atom:title>
+    <atom:published>2026-12-08T18:23:19Z</atom:published>
+    <atom:updated>2026-12-27T03:24:23Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142658#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142658" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+
+Summary: Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-142658
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Unclassified" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160222#findings</atom:id>
     <atom:title>Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows...</atom:title>
@@ -923,24 +941,5 @@ Original advisory: https://github.com/advisories/GHSA-5c8f-2ccc-q43f
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Cloud &amp; identity" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-29927#findings</atom:id>
-    <atom:title>Vercel Next.js Improper Authorization Vulnerability</atom:title>
-    <atom:published>2025-03-21T15:20:12Z</atom:published>
-    <atom:updated>2026-12-22T16:50:18Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-29927#findings" type="text/html" />
-    <atom:link rel="related" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: # Impact It is possible to bypass authorization checks within a Next.js application, if the authorization check occurs in middleware. # Patches * For Next.js 15.x, this issue is fixed in `15.2.3` * For Next.js 14.x, this issue is fixed in `14.2.25` * For Next.js 13.x, this issue is fixed in 13.5.9 * For Next.js 12.x, this issue is fixed in 12.3.5 * For Next.js 11.x, consult the below workaround. _Note: Next.js deployments hosted on Vercel are automatically protected against this vulnerability._ # Workaround If patching to a safe version is infeasible, we recommend that you prevent external user requests which contain the `x-middleware-subrequest` header from reaching your Next.js application. ## Credits - Allam Rachid (zhero;) - Allam Yasser (inzo_)
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Authentication &amp; authorization" />
   </atom:entry>
 </atom:feed>
