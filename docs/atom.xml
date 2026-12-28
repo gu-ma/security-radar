@@ -8,7 +8,44 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-27T03:24:23Z</atom:updated>
+  <atom:updated>2026-12-28T06:30:31Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160691#findings</atom:id>
+    <atom:title>Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token...</atom:title>
+    <atom:published>2026-12-28T06:30:23Z</atom:published>
+    <atom:updated>2026-12-28T06:30:31Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160691#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-957f-2wqc-2434" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9 (v3.1)
+
+Summary: Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token scoped to a single repository, including a GitHub Actions GITHUB_TOKEN, as proof of the repository owner's identity when the POST /v1/login/github/token endpoint cannot determine a user from the submitted token. A remote attacker who can run a GitHub Actions workflow in any repository owned by the victim (for example, as a collaborator or as a contributor whose pull requests trigger workflows), or who obtains a leaked token for such a repository, can exchange the token for a Geode authentication token and take over the repository owner's Geode account. For repositories owned by an organization, the attacker gains access to the organization's Geode account, which is created if it does not exist.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-957f-2wqc-2434
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160651#findings</atom:id>
+    <atom:title>sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml...</atom:title>
+    <atom:published>2026-12-28T02:19:19Z</atom:published>
+    <atom:updated>2026-12-28T03:30:42Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160651#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6mh2-7xhm-63ch" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 10 (v3.1)
+
+Summary: sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-6mh2-7xhm-63ch
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142658#findings</atom:id>
     <atom:title>Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.</atom:title>
@@ -900,46 +937,5 @@ Original advisory: https://github.com/advisories/GHSA-q84h-7qfg-c6j8
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-2mqq-5j76-f3c6#findings</atom:id>
-    <atom:title>Duplicate Advisory: vm2 sandbox escape through a nullish receiver on exposed non-strict host functions</atom:title>
-    <atom:published>2026-09-18T15:32:18Z</atom:published>
-    <atom:updated>2026-12-22T18:35:51Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-2mqq-5j76-f3c6#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2mqq-5j76-f3c6" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-j89j-5m6r-cr2q. This link is maintained to preserve external references. ## Original Description vm2 through 3.12.0 (fixed in 3.12.1) does not correctly handle a nullish `this` receiver in the apply trap of its bridge (lib/bridge.js): when sandboxed code calls a host-provided non-strict (sloppy-mode) function without a receiver  -  e.g. `fn()`, a detached method, `fn.call()`, `fn.apply(undefined)`, `Reflect.apply(fn, undefined, [])`, or `fn.bind()()`  -  the undefined receiver is passed straight through to the host call, and V8 substitutes the host realm's global object for `this`. vm2 then wraps and returns that object to the sandbox, giving sandboxed script a live proxy of the host global. This allows a complete sandbox escape: untrusted script can reach `process` and execute arbitrary code/command
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-2mqq-5j76-f3c6
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-152139#findings</atom:id>
-    <atom:title>Improper verification of cryptographic signature vulnerability in Apache Syncope.
-
-
-
-Apache...</atom:title>
-    <atom:published>2026-12-22T18:33:08Z</atom:published>
-    <atom:updated>2026-12-22T18:33:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-152139#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-5c8f-2ccc-q43f" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Improper verification of cryptographic signature vulnerability in Apache Syncope. Apache Syncope's MSEntraJWTSSOProvider resolves a JWT to the configured internal user even when the token's audience does not include the configured Microsoft Entra application ID or when its iat, nbf, or exp claims are missing or outside the permitted validity period. An attacker possessing a valid Microsoft Entra token issued for another application in the same tenant can authenticate to Syncope as the configured user, access or modify their own account resources, and exercise any delegated entitlements. This issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 through 4.0.9, from 4.1.0-M0 through 4.1.4. Users are recommended to upgrade to versions 4.1.5 / 4.2.0, which fix the issue.
-
-Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
-
-Original advisory: https://github.com/advisories/GHSA-5c8f-2ccc-q43f
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Cloud &amp; identity" />
   </atom:entry>
 </atom:feed>

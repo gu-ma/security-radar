@@ -1,6 +1,87 @@
 {
-  "alerts": [],
-  "generated_at": "2026-12-27T18:04:44Z",
+  "alerts": [
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-160651",
+        "GHSA-6mh2-7xhm-63ch"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers"
+      ],
+      "cvss": 10.0,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-28T06:34:58Z",
+      "id": "CVE-2026-160651",
+      "last_seen": "2026-12-28T06:34:58Z",
+      "matched_topics": [
+        "Kubernetes"
+      ],
+      "modified": "2026-12-28T03:30:42Z",
+      "priority": "review",
+      "published": "2026-12-28T02:19:19.840",
+      "security_topics": [
+        "Authentication & authorization"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-6mh2-7xhm-63ch"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.",
+      "title": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml...",
+      "why_it_matters": "sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-160691",
+        "GHSA-957f-2wqc-2434"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.0,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-28T06:34:58Z",
+      "id": "CVE-2026-160691",
+      "last_seen": "2026-12-28T06:34:58Z",
+      "matched_topics": [
+        "GitHub Actions"
+      ],
+      "modified": "2026-12-28T06:30:31Z",
+      "priority": "review",
+      "published": "2026-12-28T06:30:23Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-957f-2wqc-2434"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token scoped to a single repository, including a GitHub Actions GITHUB_TOKEN, as proof of the repository owner's identity when the POST /v1/login/github/token endpoint cannot determine a user from the submitted token. A remote attacker who can run a GitHub Actions workflow in any repository owned by the victim (for example, as a collaborator or as a contributor whose pull requests trigger workflows), or who obtains a leaked token for such a repository, can exchange the token for a Geode authentication token and take over the repository owner's Geode account. For repositories owned by an organization, the attacker gains access to the organization's Geode account, which is created if it does not exist.",
+      "title": "Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token...",
+      "why_it_matters": "Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token scoped to a single repository, including a GitHub Actions GITHUB_TOKEN, as proof of the repository owner's identity when the POST /v1/login/github/token endpoint cannot determine a user from the submitted token. A remote attacker who can run a GitHub Actions workflow in any repository owned by the victim (for example, as a collaborator or as a contributor whose pull requests trigger workflows), or who obtains a leaked token for such a repository, can exchange the token for a Geode authentication token and take over the repository owner's Geode account. For repositories owned by an organization, the attacker gains access to the organization's Geode account, which is created if it does not exist."
+    }
+  ],
+  "generated_at": "2026-12-28T06:34:58Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
