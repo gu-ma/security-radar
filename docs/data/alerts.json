@@ -1,6 +1,377 @@
 {
-  "alerts": [],
-  "generated_at": "2026-12-29T07:08:06Z",
+  "alerts": [
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-161548",
+        "GHSA-gwxp-hw3v-rj68"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "containers",
+        "infrastructure"
+      ],
+      "cvss": 8.3,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161548",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-29T12:31:41Z",
+      "priority": "review",
+      "published": "2026-12-29T12:31:34Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-gwxp-hw3v-rj68"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker-compose.yml that sets the PostgreSQL password to redcell unless POSTGRES_PASSWORD is overridden. Code in a host-networked tool container can log in to the database, replace the admin password_hash, create a code session mounting / at /src, and use the host Docker socket to run a privileged container as root.",
+      "title": "REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker...",
+      "why_it_matters": "REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker-compose.yml that sets the PostgreSQL password to redcell unless POSTGRES_PASSWORD is overridden. Code in a host-networked tool container can log in to the database, replace the admin password_hash, create a code session mounting / at /src, and use the host Docker socket to run a privileged container as root."
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-161543",
+        "GHSA-r9qv-w34h-fwh7"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 8.1,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161543",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "Python"
+      ],
+      "modified": "2026-12-29T12:31:41Z",
+      "priority": "review",
+      "published": "2026-12-29T12:31:34Z",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-r9qv-w34h-fwh7"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from(), pack_into() and byteswap() bounds checks in _cbitstruct.c, triggered by large or negative bit offsets that are not properly validated. Attackers who control the bit offset passed by an application can trigger integer overflow or bypass offset checks to read memory, overwrite adjacent memory, or crash Python.",
+      "title": "cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from...",
+      "why_it_matters": "cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from(), pack_into() and byteswap() bounds checks in _cbitstruct.c, triggered by large or negative bit offsets that are not properly validated. Attackers who control the bit offset passed by an application can trigger integer overflow or bypass offset checks to read memory, overwrite adjacent memory, or crash Python."
+    },
+    {
+      "affected": [
+        "io.kestra:kestra"
+      ],
+      "aliases": [
+        "CVE-2026-73246",
+        "GHSA-m65f-q5gj-hg46"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "containers",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "maven"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-73246",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "Docker"
+      ],
+      "modified": "2026-12-29T17:33:46Z",
+      "priority": "review",
+      "published": "2026-12-29T17:33:44Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-m65f-q5gj-hg46"
+        }
+      ],
+      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
+      "summary": "## Summary Kestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection details, and literal credentials. I reproduced this on the latest release, `v1.3.26`, using the official Docker image. In the test below, an anonymous request recovered the plaintext marker `SAMPLE-TASK-SECRET-91c04d` from a running script task's `env` configuration. Suggested severity: **High**, CVSS 3.1 **7.5** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`). **The fix was initially planned for 2.0.0 but it has only been available since 2.0.18 and 2.1.3 ** ## Affected version Confirmed on: - `kestra",
+      "title": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "why_it_matters": "## Summary Kestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection details, and literal credentials. I reproduced this on the latest release, `v1.3.26`, using the official Docker image. In the test below, an anonymous request recovered the plaintext marker `SAMPLE-TASK-SECRET-91c04d` from a running script task's `env` configuration. Suggested severity: **High**, CVSS 3.1 **7.5** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`). **The fix was initially planned for 2.0.0 but it has only been available since 2.0.18 and 2.1.3 ** ## Affected version Confirmed on: - `kestra"
+    },
+    {
+      "affected": [
+        "@cubejs-backend/athena-driver",
+        "@cubejs-backend/dremio-driver",
+        "@cubejs-backend/jdbc-driver",
+        "@cubejs-backend/pinot-driver",
+        "@cubejs-backend/prestodb-driver",
+        "@cubejs-backend/shared",
+        "@cubejs-backend/trino-driver"
+      ],
+      "aliases": [
+        "CVE-2026-161194",
+        "GHSA-hfjj-rfm5-6x53"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.7,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161194",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-29T17:39:33Z",
+      "priority": "review",
+      "published": "2026-12-29T17:39:27Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-hfjj-rfm5-6x53"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments using an affected database driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The reported impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. Affected packages: - `@cubejs-backend/prestodb-driver` - `@cubejs-backend/trino-driver` - `@cubejs-backend/athena-driver` - `@cubejs-backend/pinot-driver` - `@cubejs-backend/dremio-driver` - `@cubejs-backend/jdbc-driver` (affected data source configurations) Shared fix component: `@cubejs-backend/shared`. ### Affected Versions - `< 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges apply to published versions ",
+      "title": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "why_it_matters": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments using an affected database driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The reported impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. Affected packages: - `@cubejs-backend/prestodb-driver` - `@cubejs-backend/trino-driver` - `@cubejs-backend/athena-driver` - `@cubejs-backend/pinot-driver` - `@cubejs-backend/dremio-driver` - `@cubejs-backend/jdbc-driver` (affected data source configurations) Shared fix component: `@cubejs-backend/shared`. ### Affected Versions - `< 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges apply to published versions "
+    },
+    {
+      "affected": [
+        "rnrun"
+      ],
+      "aliases": [
+        "CVE-2026-161965",
+        "GHSA-g8j9-wcpg-fwqf"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 8.6,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161965",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-29T17:48:03Z",
+      "priority": "review",
+      "published": "2026-12-29T17:48:00Z",
+      "security_topics": [
+        "Supply chain"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf"
+        }
+      ],
+      "suggested_next_step": "Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.",
+      "summary": "### Impact reactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the internet and bypassing the reverse proxy and any edge filtering in front of it. Anyone self-hosting reactnative-esm from a commit before the fix is affected. ### Patches Fixed in rnrun-v0.4.0 (commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e, PR #75). All installs now pass `--ignore-scripts`, the service binds to `127.0.0.1` by default (override with `ESM_BIND_HOST`), and it runs as an unprivileged sandboxed user. Upgrade to rnrun-v0.4.0 or later. ### Workarounds Set `ignore-scripts=true` in the `.npmrc` of the service user and firewall port 5200 from all external interfaces. ### Credit Shai Dv",
+      "title": "ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm",
+      "why_it_matters": "### Impact reactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the internet and bypassing the reverse proxy and any edge filtering in front of it. Anyone self-hosting reactnative-esm from a commit before the fix is affected. ### Patches Fixed in rnrun-v0.4.0 (commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e, PR #75). All installs now pass `--ignore-scripts`, the service binds to `127.0.0.1` by default (override with `ESM_BIND_HOST`), and it runs as an unprivileged sandboxed user. Upgrade to rnrun-v0.4.0 or later. ### Workarounds Set `ignore-scripts=true` in the `.npmrc` of the service user and firewall port 5200 from all external interfaces. ### Credit Shai Dv"
+    },
+    {
+      "affected": [
+        "node-forge"
+      ],
+      "aliases": [
+        "CVE-2026-161320",
+        "GHSA-4f2g-8g52-xpr2"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.4,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161320",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-29T18:05:03Z",
+      "priority": "review",
+      "published": "2026-12-29T18:04:57Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as ",
+      "title": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
+      "why_it_matters": "### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as "
+    },
+    {
+      "affected": [
+        "node-forge"
+      ],
+      "aliases": [
+        "CVE-2026-161319",
+        "GHSA-m29p-c7xq-xwj3"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.4,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161319",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-29T18:06:36Z",
+      "priority": "review",
+      "published": "2026-12-29T18:06:34Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's const",
+      "title": "Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate",
+      "why_it_matters": "### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's const"
+    },
+    {
+      "affected": [
+        "node-forge"
+      ],
+      "aliases": [
+        "CVE-2026-161318",
+        "GHSA-3749-gxg9-4qm7"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.4,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-161318",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-29T18:33:10Z",
+      "priority": "review",
+      "published": "2026-12-29T18:33:08Z",
+      "security_topics": [],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-3749-gxg9-4qm7"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary `pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained CA can issue a certificate whose subjectAltName, as applications read it, was never checked. Fixed in node-forge 1.4.5. ### Details node-forge maps the deprecated extension OID `2.5.29.7` to the name `subjectAltName` (`lib/oids.js`) and decodes its `altNames` like those of `2.5.29.17`. `cert.getExtension('subjectAltName')` returns the first extension with that name. The name constraint check added in 1.4.3 for GHSA-3cc4-3294-vgjf (`_getConstrainedNames()` in `lib/x509.js`) read only extensions with the id `2.5.29.17`. A name-constrained CA can therefore issue a leaf with a `2.5.29.7` extension ",
+      "title": "Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID",
+      "why_it_matters": "### Summary `pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained CA can issue a certificate whose subjectAltName, as applications read it, was never checked. Fixed in node-forge 1.4.5. ### Details node-forge maps the deprecated extension OID `2.5.29.7` to the name `subjectAltName` (`lib/oids.js`) and decodes its `altNames` like those of `2.5.29.17`. `cert.getExtension('subjectAltName')` returns the first extension with that name. The name constraint check added in 1.4.3 for GHSA-3cc4-3294-vgjf (`_getConstrainedNames()` in `lib/x509.js`) read only extensions with the id `2.5.29.17`. A name-constrained CA can therefore issue a leaf with a `2.5.29.7` extension "
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-162078"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "unclassified"
+      ],
+      "cvss": 9.3,
+      "cvss_version": "",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-29T19:58:15Z",
+      "id": "CVE-2026-162078",
+      "last_seen": "2026-12-29T19:58:15Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-29T19:25:56.797",
+      "priority": "review",
+      "published": "2026-12-29T19:25:56.797",
+      "security_topics": [
+        "Remote code execution"
+      ],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162078"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated attackers to write files using unsanitized Microsoft 365 attachment names. Attackers can email a helpdesk mailbox with an attachment filename containing ../ sequences to write a PHP file into the web root for remote code execution.",
+      "title": "UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated",
+      "why_it_matters": "UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated attackers to write files using unsanitized Microsoft 365 attachment names. Attackers can email a helpdesk mailbox with an attachment filename containing ../ sequences to write a PHP file into the web root for remote code execution."
+    }
+  ],
+  "generated_at": "2026-12-29T19:58:15Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }

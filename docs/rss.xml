@@ -7,7 +7,237 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 02:27:31 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 19:25:56 GMT</lastBuildDate>
+    <item>
+      <title>UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-162078#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-162078#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 19:25:56 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.3
+
+Summary: UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated attackers to write files using unsanitized Microsoft 365 attachment names. Attackers can email a helpdesk mailbox with an attachment filename containing ../ sequences to write a PHP file into the web root for remote code execution.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-162078
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-162078" type="text/html" />
+    </item>
+    <item>
+      <title>A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TF</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings</guid>
+      <pubDate>Thu, 15 Nov 2018 19:29:00 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TFS and Search services. Without basic authorization, an attacker could run certain commands on the Search service. The security update addresses the vulnerability by ensuring that Team Foundation Server enables basic authorization.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2018-8529
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2018-8529" type="text/html" />
+    </item>
+    <item>
+      <title>An elevation of privilege vulnerability exists when Windows Admin Center improperly impersonates operations in certain situations, aka 'Windows Admin</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2019-0813#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2019-0813#findings</guid>
+      <pubDate>Tue, 09 Apr 2019 21:29:01 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: An elevation of privilege vulnerability exists when Windows Admin Center improperly impersonates operations in certain situations, aka 'Windows Admin Center Elevation of Privilege Vulnerability'.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2019-0813
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Unclassified</category>
+      <category>Privilege escalation</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2019-0813" type="text/html" />
+    </item>
+    <item>
+      <title>Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161318#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161318#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 18:33:08 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained CA can issue a certificate whose subjectAltName, as applications read it, was never checked. Fixed in node-forge 1.4.5. ### Details node-forge maps the deprecated extension OID `2.5.29.7` to the name `subjectAltName` (`lib/oids.js`) and decodes its `altNames` like those of `2.5.29.17`. `cert.getExtension('subjectAltName')` returns the first extension with that name. The name constraint check added in 1.4.3 for GHSA-3cc4-3294-vgjf (`_getConstrainedNames()` in `lib/x509.js`) read only extensions with the id `2.5.29.17`. A name-constrained CA can therefore issue a leaf with a `2.5.29.7` extension 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-3749-gxg9-4qm7
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-3749-gxg9-4qm7" type="text/html" />
+    </item>
+    <item>
+      <title>BuildKit's Malicious frontend can cause file escape outside of storage root</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33747#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33747#findings</guid>
+      <pubDate>Thu, 26 Mar 2026 18:26:09 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner. Prior to version 0.28.1, when using a custom BuildKit frontend, the frontend can craft an API message that causes files to be written outside of the BuildKit state directory for the execution context. The issue has been fixed in v0.28.1. The vulnerability requires using an untrusted BuildKit frontend set with `#syntax` or `--build-arg BUILDKIT_SYNTAX`. Using these options with a well-known frontend image like `docker/dockerfile` is not affected.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-4c29-8rgm-jvjj
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-4c29-8rgm-jvjj" type="text/html" />
+    </item>
+    <item>
+      <title>Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161319#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161319#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 18:06:34 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's const
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m29p-c7xq-xwj3
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m29p-c7xq-xwj3" type="text/html" />
+    </item>
+    <item>
+      <title>Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161320#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161320#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 18:04:57 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-4f2g-8g52-xpr2
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-4f2g-8g52-xpr2" type="text/html" />
+    </item>
+    <item>
+      <title>ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161965#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161965#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 17:48:00 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.6 (v3.1)
+
+Summary: ### Impact reactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the internet and bypassing the reverse proxy and any edge filtering in front of it. Anyone self-hosting reactnative-esm from a commit before the fix is affected. ### Patches Fixed in rnrun-v0.4.0 (commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e, PR #75). All installs now pass `--ignore-scripts`, the service binds to `127.0.0.1` by default (override with `ESM_BIND_HOST`), and it runs as an unprivileged sandboxed user. Upgrade to rnrun-v0.4.0 or later. ### Workarounds Set `ignore-scripts=true` in the `.npmrc` of the service user and firewall port 5200 from all external interfaces. ### Credit Shai Dv
+
+Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
+
+Original advisory: https://github.com/advisories/GHSA-g8j9-wcpg-fwqf
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Supply chain</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-g8j9-wcpg-fwqf" type="text/html" />
+    </item>
+    <item>
+      <title>Cube: SQL Injection in database drivers via a specially crafted request</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161194#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161194#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 17:39:27 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.7 (v3.1)
+
+Summary: ### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments using an affected database driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The reported impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. Affected packages: - `@cubejs-backend/prestodb-driver` - `@cubejs-backend/trino-driver` - `@cubejs-backend/athena-driver` - `@cubejs-backend/pinot-driver` - `@cubejs-backend/dremio-driver` - `@cubejs-backend/jdbc-driver` (affected data source configurations) Shared fix component: `@cubejs-backend/shared`. ### Affected Versions - `&lt; 1.4.4` - `&gt;= 1.5.0, &lt; 1.6.70` - `&gt;= 1.7.0, &lt; 1.7.12` These ranges apply to published versions 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hfjj-rfm5-6x53
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-hfjj-rfm5-6x53" type="text/html" />
+    </item>
+    <item>
+      <title>Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-73246#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-73246#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 17:33:44 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ## Summary Kestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection details, and literal credentials. I reproduced this on the latest release, `v1.3.26`, using the official Docker image. In the test below, an anonymous request recovered the plaintext marker `SAMPLE-TASK-SECRET-91c04d` from a running script task's `env` configuration. Suggested severity: **High**, CVSS 3.1 **7.5** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`). **The fix was initially planned for 2.0.0 but it has only been available since 2.0.18 and 2.1.3 ** ## Affected version Confirmed on: - `kestra
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-m65f-q5gj-hg46
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m65f-q5gj-hg46" type="text/html" />
+    </item>
+    <item>
+      <title>Parse Server vulnerable to session token exfiltration via `redirectClassNameForKey` query parameter</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-30965#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-30965#findings</guid>
+      <pubDate>Tue, 10 Mar 2026 21:16:48 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9
+
+Summary: ### Impact A vulnerability in Parse Server's query handling allows an authenticated or unauthenticated attacker to exfiltrate session tokens of other users by exploiting the `redirectClassNameForKey` query parameter. Exfiltrated session tokens can be used to take over user accounts. The vulnerability requires the attacker to be able to create or update an object with a new relation field, which depends on the Class-Level Permissions of at least one class. ### Patches The fix applies the same security checks that normally protect class access after the query redirect, ensuring that queries redirected via `redirectClassNameForKey` are subject to the same restrictions as direct queries to the target class. ### Workarounds Set restrictive Class-Level Permissions to prevent clients from creating new fields on classes, specifically by disabling `addField` for public access and unauthenticated 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6r2j-cxgf-495f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-6r2j-cxgf-495f" type="text/html" />
+    </item>
+    <item>
+      <title>REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161548#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161548#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 12:31:34 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 8.3 (v3.1)
+
+Summary: REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker-compose.yml that sets the PostgreSQL password to redcell unless POSTGRES_PASSWORD is overridden. Code in a host-networked tool container can log in to the database, replace the admin password_hash, create a code session mounting / at /src, and use the host Docker socket to run a privileged container as root.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-gwxp-hw3v-rj68
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gwxp-hw3v-rj68" type="text/html" />
+    </item>
+    <item>
+      <title>cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161543#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161543#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 12:31:34 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 8.1 (v3.1)
+
+Summary: cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from(), pack_into() and byteswap() bounds checks in _cbitstruct.c, triggered by large or negative bit offsets that are not properly validated. Attackers who control the bit offset passed by an application can trigger integer overflow or bypass offset checks to read memory, overwrite adjacent memory, or crash Python.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r9qv-w34h-fwh7
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-r9qv-w34h-fwh7" type="text/html" />
+    </item>
     <item>
       <title>Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-44815#findings</link>
@@ -95,6 +325,26 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133381" type="text/html" />
     </item>
     <item>
+      <title>Validator has remote code execution in the checker service through request-supplied schemas</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</guid>
+      <pubDate>Mon, 28 Dec 2026 20:30:37 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Impact When the checker runs as a web service  -  `nu.validator.servlet.Main`, `vnu.war`, or the Docker image  -  an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled  -  so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Sa
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h42g-x9f9-rgvr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr" type="text/html" />
+    </item>
+    <item>
       <title>Forge: Host name check of forge.http ignores the names in subjectAltName</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-159117#findings</link>
       <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-159117#findings</guid>
@@ -127,26 +377,6 @@ Original advisory: https://github.com/advisories/GHSA-q5xr-2c22-5qfr
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr" type="text/html" />
-    </item>
-    <item>
-      <title>Validator has remote code execution in the checker service through request-supplied schemas</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</guid>
-      <pubDate>Mon, 28 Dec 2026 20:30:37 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ### Impact When the checker runs as a web service  -  `nu.validator.servlet.Main`, `vnu.war`, or the Docker image  -  an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled  -  so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Sa
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-h42g-x9f9-rgvr
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Containers &amp; registries</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Remote code execution</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr" type="text/html" />
     </item>
     <item>
       <title>The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute a</title>
@@ -663,230 +893,6 @@ Original advisory: https://github.com/advisories/GHSA-4pqj-3c56-5fqq
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-4pqj-3c56-5fqq" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-rwrg-63c8-2784#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-rwrg-63c8-2784#findings</guid>
-      <pubDate>Wed, 08 Jul 2026 18:31:37 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.1 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-4pqj-3c56-5fqq. This link is maintained to preserve external references. ## Original Description OpenClaw before 2026.5.28 contains a credential exposure vulnerability where workspace dotenv files can override provider credentials. Attackers with lower-trust access to configured input paths can expose sensitive data and credentials that should remain within trusted boundaries.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rwrg-63c8-2784
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Data exposure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-rwrg-63c8-2784" type="text/html" />
-    </item>
-    <item>
-      <title>OpenClaw : OpenShell filesystem mutations could race path validation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-100597#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-100597#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 22:46:23 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.8 (v3.1)
-
-Summary: ### Summary OpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check. This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox. ### Impact An attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lo
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-crg9-c62w-j2p5
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-crg9-c62w-j2p5" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-6c5g-hrqv-57wr#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-6c5g-hrqv-57wr#findings</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:28 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.8 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-crg9-c62w-j2p5. This link is maintained to preserve external references. ## Original Description OpenClaw (npm package 'openclaw') before 2026.7.1 is vulnerable to a time-of-check time-of-use race condition in OpenShell local mirror filesystem mutation operations. The remove, mkdir, and rename operations could act on a different filesystem target after OpenClaw completed its sandbox path-safety check, if the path is changed concurrently. An attacker able to win the race can cause a sandboxed operation to delete, create, or rename a host path outside the intended mirror root with the permissions of the OpenClaw process user. This does not require an operator to have granted host filesystem access outside the sandbox. The issue is fixed in 2026.7.1.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6c5g-hrqv-57wr
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6c5g-hrqv-57wr" type="text/html" />
-    </item>
-    <item>
-      <title>OpenClaw : Cron tool could accept mixed-case command payloads</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-100580#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-100580#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 22:45:16 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Summary Cron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job. This advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls. ### Impact An actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for com
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-8xxh-v4vc-qvm4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-8xxh-v4vc-qvm4" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-mq3g-mch3-5cqc#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-mq3g-mch3-5cqc#findings</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:27 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-8xxh-v4vc-qvm4. This link is maintained to preserve external references. ## Original Description OpenClaw (npm package 'openclaw') before 2026.7.1 improperly handles case sensitivity in the model-facing cron tool: a mixed-case payload kind can pass the agent-facing shell-execution guard and later normalize into a command job. An actor able to steer a tool-enabled agent can therefore create a persistent cron job that executes attacker-selected commands with the privileges of the OpenClaw process user, resulting in access to host files and credentials and impact to scheduled service availability. The issue is limited to cron jobs created or edited through the model-facing cron tool; direct CLI and authorized Gateway scheduling surfaces are trusted operator controls. Fixed in 2026.7.1.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-mq3g-mch3-5cqc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-mq3g-mch3-5cqc" type="text/html" />
-    </item>
-    <item>
-      <title>OpenClaw : message.action could trust spoofed requester provenance</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-100579#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-100579#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 22:44:44 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.6 (v3.1)
-
-Summary: ### Summary `message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks. This advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted operators under OpenClaw's security model. ### Impact A write-scoped caller could invoke a channel action under spoofed requester identity and reach operations that the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, action, and target account permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, restrict `message.action` access to admini
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4wvr-f35r-f8w4
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4wvr-f35r-f8w4" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-6462-h5cx-j55p#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-6462-h5cx-j55p#findings</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:27 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.6 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of &lt;insert GHSA&gt;. This link is maintained to preserve external references. ## Original Description OpenClaw (npm package 'openclaw') before 2026.7.1 incorrectly trusts requester provenance in message.action. In identity-bearing Gateway deployments (authentication modes that honor caller identity and narrower operator scopes), a write-scoped caller can supply another sender's identifier to the channel authorization checks and invoke a channel action under that spoofed requester identity, reaching operations the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, the action, and the target account's permissions. Shared-secret token and password callers are full trusted operators under OpenClaw's security model and are out of scope. The issue is fixed in 2026.7
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6462-h5cx-j55p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6462-h5cx-j55p" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-97x7-r22f-j42v#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-97x7-r22f-j42v#findings</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:26 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 5.9 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-72p2-79fg-pvph. This link is maintained to preserve external references. ## Original Description OpenClaw (npm package 'openclaw') before 2026.8.1 contains a server-side request forgery vulnerability in its trusted-host DNS checks. For fetches that use the trusted-host DNS recheck, a trusted hostname that resolves to an unspecified address (0.0.0.0 or ::) bypasses the SSRF destination validation. An attacker who can influence DNS for an allowed hostname can therefore cause a guarded fetch to reach a service bound only to loopback and disclose its response; the practical impact depends on the reachable service and the data it returns. Fixed in 2026.8.1.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-97x7-r22f-j42v
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-97x7-r22f-j42v" type="text/html" />
-    </item>
-    <item>
-      <title>OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-100570#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-100570#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 22:43:47 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.8 (v3.1)
-
-Summary: ### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow. ### Impact A crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes. ### Patched Versions The first stable patched version is `2026.8.1`. ### Mitigations Upgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CL
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-5mrc-77hj-xjxv
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-5mrc-77hj-xjxv" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-g53g-fv6q-g8f9#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-g53g-fv6q-g8f9#findings</guid>
-      <pubDate>Sat, 26 Sep 2026 03:30:26 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.8 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-5mrc-77hj-xjxv. This link is maintained to preserve external references. ## Original Description OpenClaw (npm package 'openclaw') versions &gt;= 2026.3.28 and &lt; 2026.8.1 allow an untrusted workspace .env file to set the CLOUDSDK_PYTHON_ARGS environment variable. When an operator starts OpenClaw in attacker-controlled workspace content and then runs the Gmail setup flow, that value is inherited when gcloud is launched, and the gcloud launcher passes it as arguments to the trusted Python interpreter. A crafted CLOUDSDK_PYTHON_ARGS value can therefore cause Python to execute attacker-supplied code with the OpenClaw host user's permissions, allowing credentials to be read, files to be modified, or other processes to be started. This issue is fixed in version 2026.8.1; as a workaround, run Gmail setup only 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g53g-fv6q-g8f9
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g53g-fv6q-g8f9" type="text/html" />
-    </item>
-    <item>
-      <title>domutils: Nested feed items multiply media objects in getFeed()</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145164#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145164#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 19:48:52 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Impact Applications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent. ### Affected versions `&gt;= 2.8.0, &lt;= 4.0.2`. `getFeed()` was added in 2.8.0. ### Patches Fixed in 4.1.0, which treats an item nested in another item as part of that item. ### Workarounds Rej
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-67qx-9g9r-35qr
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-67qx-9g9r-35qr" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: Nested feed items multiply media objects in getFeed()</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-fxr6-p9fv-8hh3#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-fxr6-p9fv-8hh3#findings</guid>
-      <pubDate>Fri, 04 Dec 2026 18:32:46 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-67qx-9g9r-35qr. This link is maintained to preserve external references. ## Original Description domutils 2.8.0 before 4.1.0 contains a memory exhaustion vulnerability in getFeed() that allows remote attackers to crash Node.js processes by supplying feeds with nested items. Attackers can nest many item or entry elements around media:content elements, multiplying collected media objects and causing an uncatchable out-of-memory process termination.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-fxr6-p9fv-8hh3
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-fxr6-p9fv-8hh3" type="text/html" />
-    </item>
-    <item>
-      <title>Snowflake drivers: Workload identity attestation generated before login host validation</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-86600#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-86600#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 19:45:53 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.2 (v3.1)
-
-Summary: In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitat
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-q57w-g8rw-8595
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-q57w-g8rw-8595" type="text/html" />
     </item>
   </channel>
 </rss>
