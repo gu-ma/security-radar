@@ -715,6 +715,94 @@
   },
   {
     "affected": [
+      "Movable Type",
+      "Six Apart"
+    ],
+    "aliases": [
+      "CVE-2026-139968",
+      "GHSA-m759-hc5f-gxw9"
+    ],
+    "attention_score": 125,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.0",
+    "ecosystems": [],
+    "exploited": true,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-23T18:59:43Z",
+    "id": "CVE-2026-139968",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-28T21:30:34Z",
+    "priority": "information",
+    "published": "2026-12-23T06:31:57Z",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-m759-hc5f-gxw9"
+      },
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ],
+    "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+    "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+    "title": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated...",
+    "why_it_matters": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code."
+  },
+  {
+    "affected": [
+      "SMA1000 Appliances",
+      "SonicWall"
+    ],
+    "aliases": [
+      "CVE-2026-152654",
+      "GHSA-qp42-f444-g33m"
+    ],
+    "attention_score": 125,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": true,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-21T05:41:12Z",
+    "id": "CVE-2026-152654",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-28T21:30:30Z",
+    "priority": "information",
+    "published": "2026-12-17T21:34:58Z",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qp42-f444-g33m"
+      },
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ],
+    "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+    "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+    "title": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version...",
+    "why_it_matters": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system."
+  },
+  {
+    "affected": [
       "Ping Identity",
       "PingAM",
       "pingidentity pingam"
@@ -4253,6 +4341,43 @@
   },
   {
     "affected": [
+      "Rocket Software",
+      "Rocket Terminal Emulator"
+    ],
+    "aliases": [
+      "CVE-2026-155261"
+    ],
+    "attention_score": 80,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": null,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": true,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-155261",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-28T00:00:00Z",
+    "priority": "information",
+    "published": "2026-12-28T00:00:00Z",
+    "security_topics": [],
+    "severity": "unknown",
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ],
+    "suggested_next_step": "Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.",
+    "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+    "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+    "why_it_matters": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts."
+  },
+  {
+    "affected": [
       "CatDV",
       "Quantum"
     ],
@@ -6065,6 +6190,219 @@
   },
   {
     "affected": [
+      "microsoft windows 10 1607",
+      "microsoft windows 10 1809",
+      "microsoft windows 10 21h2",
+      "microsoft windows 10 22h2",
+      "microsoft windows 11 23h2",
+      "microsoft windows 11 24h2",
+      "microsoft windows 11 25h2",
+      "microsoft windows 11 26h1",
+      "microsoft windows server 2012",
+      "microsoft windows server 2016",
+      "microsoft windows server 2019",
+      "microsoft windows server 2022",
+      "microsoft windows server 2025"
+    ],
+    "aliases": [
+      "CVE-2026-44815"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-44815",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-29T02:27:31.873",
+    "priority": "review",
+    "published": "2026-06-09T17:17:17.717",
+    "security_topics": [
+      "Privilege escalation"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44815"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.",
+    "title": "Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.",
+    "why_it_matters": "Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network."
+  },
+  {
+    "affected": [
+      "microsoft sql server 2017",
+      "microsoft sql server 2019",
+      "microsoft sql server 2022",
+      "microsoft sql server 2022 integration services",
+      "microsoft sql server 2025"
+    ],
+    "aliases": [
+      "CVE-2026-133386"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-17T17:55:35Z",
+    "id": "CVE-2026-133386",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-29T02:24:17.833",
+    "priority": "review",
+    "published": "2026-12-08T18:22:12.733",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133386"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.",
+    "title": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.",
+    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network."
+  },
+  {
+    "affected": [
+      "microsoft sql server 2022",
+      "microsoft sql server 2025"
+    ],
+    "aliases": [
+      "CVE-2026-133383"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-17T17:55:35Z",
+    "id": "CVE-2026-133383",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-29T02:24:17.310",
+    "priority": "review",
+    "published": "2026-12-08T18:22:12.213",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133383"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
+  },
+  {
+    "affected": [
+      "microsoft sql server 2022",
+      "microsoft sql server 2025"
+    ],
+    "aliases": [
+      "CVE-2026-133382"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-17T17:55:35Z",
+    "id": "CVE-2026-133382",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-29T02:24:17.090",
+    "priority": "review",
+    "published": "2026-12-08T18:22:12.043",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133382"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
+  },
+  {
+    "affected": [
+      "microsoft sql server 2017",
+      "microsoft sql server 2019",
+      "microsoft sql server 2022",
+      "microsoft sql server 2025"
+    ],
+    "aliases": [
+      "CVE-2026-133381"
+    ],
+    "attention_score": 75,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.9,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-18T05:24:12Z",
+    "id": "CVE-2026-133381",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [
+      "Microsoft"
+    ],
+    "modified": "2026-12-29T02:24:16.883",
+    "priority": "review",
+    "published": "2026-12-08T18:22:11.860",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133381"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
+    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
+  },
+  {
+    "affected": [
       "nu.validator:validator",
       "vnu-jar"
     ],
@@ -6088,7 +6426,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161211",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Docker",
       "npm"
@@ -6137,7 +6475,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2022-37454",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Linux",
       "Python"
@@ -6179,7 +6517,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-18T05:24:12Z",
     "id": "CVE-2026-122186",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -6222,7 +6560,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160691",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "GitHub Actions"
     ],
@@ -6259,7 +6597,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160651",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Kubernetes"
     ],
@@ -6303,7 +6641,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T05:46:23Z",
     "id": "CVE-2026-142658",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -9463,47 +9801,6 @@
     "why_it_matters": "Heap-based buffer overflow in Windows NetBIOS allows an unauthorized attacker to execute code over a network."
   },
   {
-    "affected": [
-      "microsoft sql server 2017",
-      "microsoft sql server 2019",
-      "microsoft sql server 2022",
-      "microsoft sql server 2025"
-    ],
-    "aliases": [
-      "CVE-2026-133381"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-18T05:24:12Z",
-    "id": "CVE-2026-133381",
-    "last_seen": "2026-12-20T17:20:35Z",
-    "matched_topics": [
-      "Microsoft"
-    ],
-    "modified": "2026-12-17T18:42:48.927",
-    "priority": "review",
-    "published": "2026-12-08T18:22:11.860",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133381"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
-  },
-  {
     "affected": [],
     "aliases": [
       "CVE-2026-155113",
@@ -9812,126 +10109,6 @@
     "summary": "In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the ",
     "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: retry writeback...",
     "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: smb: client: retry writeback after losing the connection, share or handle Writeback still fails, dropping its data, when a write gets back an error that only means the client lost track of the server for a while: - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays unreachable for longer than the reconnect wait, or from STATUS_HOST_UNREACHABLE, - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path already marks the tcon for reconnect, - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after the server lost a durable handle, - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and STATUS_REMOTE_DISCONNECT, - any replayable error on SMB1, whose async write never retries them, while it retries writes cut short by a reconnect forever, regardless of soft mounts. Reopening the "
-  },
-  {
-    "affected": [
-      "microsoft sql server 2022",
-      "microsoft sql server 2025"
-    ],
-    "aliases": [
-      "CVE-2026-133383"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-17T17:55:35Z",
-    "id": "CVE-2026-133383",
-    "last_seen": "2026-12-20T05:01:22Z",
-    "matched_topics": [
-      "Microsoft"
-    ],
-    "modified": "2026-12-17T14:49:45.373",
-    "priority": "review",
-    "published": "2026-12-08T18:22:12.213",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133383"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
-  },
-  {
-    "affected": [
-      "microsoft sql server 2022",
-      "microsoft sql server 2025"
-    ],
-    "aliases": [
-      "CVE-2026-133382"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-17T17:55:35Z",
-    "id": "CVE-2026-133382",
-    "last_seen": "2026-12-20T05:01:22Z",
-    "matched_topics": [
-      "Microsoft"
-    ],
-    "modified": "2026-12-17T14:48:49.087",
-    "priority": "review",
-    "published": "2026-12-08T18:22:12.043",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133382"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "title": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.",
-    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network."
-  },
-  {
-    "affected": [
-      "microsoft sql server 2017",
-      "microsoft sql server 2019",
-      "microsoft sql server 2022",
-      "microsoft sql server 2022 integration services",
-      "microsoft sql server 2025"
-    ],
-    "aliases": [
-      "CVE-2026-133386"
-    ],
-    "attention_score": 75,
-    "categories": [
-      "infrastructure"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-17T17:55:35Z",
-    "id": "CVE-2026-133386",
-    "last_seen": "2026-12-20T05:01:22Z",
-    "matched_topics": [
-      "Microsoft"
-    ],
-    "modified": "2026-12-17T14:00:07.430",
-    "priority": "review",
-    "published": "2026-12-08T18:22:12.733",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133386"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.",
-    "title": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.",
-    "why_it_matters": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network."
   },
   {
     "affected": [
@@ -21576,7 +21753,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-159117",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "npm"
     ],
@@ -21617,7 +21794,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161164",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "npm"
     ],
@@ -21659,7 +21836,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-105643",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Docker",
       "npm"
@@ -21703,7 +21880,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-105642",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Docker",
       "npm"
@@ -21748,7 +21925,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161183",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "npm"
     ],
@@ -21789,7 +21966,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161175",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "Python"
     ],
@@ -21831,7 +22008,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161176",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [
       "npm"
     ],
@@ -34617,22 +34794,493 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-160777"
+      "CVE-2026-156984",
+      "GHSA-hr2f-5gm3-849m"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 9.6,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-156984",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T06:30:35Z",
+    "priority": "information",
+    "published": "2026-12-29T06:30:28Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-hr2f-5gm3-849m"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "The debug server under /debug/ is limited to root-org SERVER_ADMIN users. The server displays a number of debug \"profile\"s. The logs profile shows the server’s in-memory log ring. It is possible to inject unsanitized html into the server's log without authenticating, such that when viewed by the user XSS occurs.",
+    "title": "The debug server under /debug/ is limited to root-org SERVER_ADMIN users. The server displays a...",
+    "why_it_matters": "The debug server under /debug/ is limited to root-org SERVER_ADMIN users. The server displays a number of debug \"profile\"s. The logs profile shows the server’s in-memory log ring. It is possible to inject unsanitized html into the server's log without authenticating, such that when viewed by the user XSS occurs."
+  },
+  {
+    "affected": [
+      "glpi-project glpi"
+    ],
+    "aliases": [
+      "CVE-2020-15175"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2020-15175",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T05:19:45.500",
+    "priority": "information",
+    "published": "2020-10-07T19:15:12.627",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2.",
+    "title": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously",
+    "why_it_matters": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-161355",
+      "GHSA-f674-cq3c-wf5f"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": 8.6,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-161355",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T03:31:33Z",
+    "priority": "information",
+    "published": "2026-12-29T03:31:24Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-f674-cq3c-wf5f"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Tunarr before 2026.12.1 contains an insufficiently protected credentials vulnerability that allows unauthenticated attackers to change a media source uri without supplying a new accessToken. Attackers can send PUT requests to /api/media-sources/:id to rebind Plex, Jellyfin or Emby sources to their server, capturing the stored access token.",
+    "title": "Tunarr before 2026.12.1 contains an insufficiently protected credentials vulnerability that...",
+    "why_it_matters": "Tunarr before 2026.12.1 contains an insufficiently protected credentials vulnerability that allows unauthenticated attackers to change a media source uri without supplying a new accessToken. Attackers can send PUT requests to /api/media-sources/:id to rebind Plex, Jellyfin or Emby sources to their server, capturing the stored access token."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-161347",
+      "GHSA-rg88-797j-gvjh"
     ],
     "attention_score": 45,
     "categories": [
       "unclassified"
     ],
     "cvss": 9.3,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-161347",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T03:31:32Z",
+    "priority": "information",
+    "published": "2026-12-29T02:25:32.563",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-rg88-797j-gvjh"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161347"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts.",
+    "title": "Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo()...",
+    "why_it_matters": "Unmark before 2026.2 contains an SQL injection vulnerability in Plain_Controller::getUserInfo() that allows unauthenticated attackers to inject SQL through the user_token parameter. Attackers can read any database data, including private bookmarks and password reset tokens, and use reset tokens to take over accounts."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-161356",
+      "GHSA-mcrq-677m-q29m"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-161356",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T03:31:26Z",
+    "priority": "information",
+    "published": "2026-12-29T02:25:34.437",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-mcrq-677m-q29m"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication.",
+    "title": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the...",
+    "why_it_matters": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 contains an authentication bypass vulnerability in the login() view of app/routes/auth.py when AUTH_METHOD is saml. Unauthenticated attackers can send POST /login with a valid username such as admin and no password to obtain an authenticated session for accounts without two-factor authentication."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160357",
+      "GHSA-945w-vmh3-qqr8"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": null,
     "cvss_version": "",
     "ecosystems": [],
     "exploited": false,
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
-    "id": "CVE-2026-160777",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "id": "CVE-2026-160357",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
-    "modified": "2026-12-28T22:19:27.153",
+    "modified": "2026-12-29T00:31:37Z",
+    "priority": "information",
+    "published": "2026-12-28T21:32:04Z",
+    "security_topics": [
+      "Authentication & authorization"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-945w-vmh3-qqr8"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from the combined exploitation of an authentication bypass and the Apache Solr CoreAdmin functionality, which may allow an unauthorized party to place and execute malicious files on the affected system without presenting valid credentials. Product Security has reproduced it in its laboratory.",
+    "title": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from...",
+    "why_it_matters": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from the combined exploitation of an authentication bypass and the Apache Solr CoreAdmin functionality, which may allow an unauthorized party to place and execute malicious files on the affected system without presenting valid credentials. Product Security has reproduced it in its laboratory."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155037",
+      "GHSA-mp6x-fghx-q3qm"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155037",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:31:37Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:29Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-mp6x-fghx-q3qm"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link. Template::App::ttree is the backend of the ttree command, which processes a directory tree of templates. With --preserve, ttree sets each file's mode after calling chown, even when the chown failed. A setuid or setgid source file then becomes a setuid or setgid file owned by the user running ttree. With --link, ttree copies the file when the hard link fails, and the copy follows a symbolic link already present at the destination. A user who can write to the source or destination tree can obtain a setuid program owned by the user running ttree, or overwrite files that user can write.",
+    "title": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with...",
+    "why_it_matters": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link. Template::App::ttree is the backend of the ttree command, which processes a directory tree of templates. With --preserve, ttree sets each file's mode after calling chown, even when the chown failed. A setuid or setgid source file then becomes a setuid or setgid file owned by the user running ttree. With --link, ttree copies the file when the hard link fails, and the copy follows a symbolic link already present at the destination. A user who can write to the source or destination tree can obtain a setuid program owned by the user running ttree, or overwrite files that user can write."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155040",
+      "GHSA-9r5w-82w5-w42j"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155040",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:31:37Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:29Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-9r5w-82w5-w42j"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name. Template::Directive generates the Perl code for template directives. The interpolated form ${name} looks up the value of name and uses it as a variable name. When that value is an array reference, the stash walks it as a variable path of names and arguments instead, so the value chooses which methods are called and with what arguments. A path through the template variable reaches the Template::Document constructor, which compiles Perl from its argument. An attacker who can make that value a list, for example through a decoded JSON body, can call methods on template variables with chosen arguments and run Perl with EVAL_PERL disabled.",
+    "title": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list...",
+    "why_it_matters": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name. Template::Directive generates the Perl code for template directives. The interpolated form ${name} looks up the value of name and uses it as a variable name. When that value is an array reference, the stash walks it as a variable path of names and arguments instead, so the value chooses which methods are called and with what arguments. A path through the template variable reaches the Template::Document constructor, which compiles Perl from its argument. An attacker who can make that value a list, for example through a decoded JSON body, can call methods on template variables with chosen arguments and run Perl with EVAL_PERL disabled."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155034",
+      "GHSA-w2xr-7x93-9634"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155034",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:31:37Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:27Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-w2xr-7x93-9634"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. A lookup can run Perl code, such as an overloaded key object or a code reference in the stash, and that code can free the value being read. The XS stash takes a key's string before its overload code runs, and uses a hash slice's hash, the intermediate values of a dotted variable and the list join separator without holding a reference to them. Reading freed or out-of-bounds memory can crash the rendering process.",
+    "title": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a...",
+    "why_it_matters": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. A lookup can run Perl code, such as an overloaded key object or a code reference in the stash, and that code can free the value being read. The XS stash takes a key's string before its overload code runs, and uses a hash slice's hash, the intermediate values of a dotted variable and the list join separator without holding a reference to them. Reading freed or out-of-bounds memory can crash the rendering process."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155035",
+      "GHSA-v743-p5h4-f4vp"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155035",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:31:37Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:28Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-v743-p5h4-f4vp"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name. Template::Provider loads and compiles templates. The compiled file name is the template's path appended to COMPILE_DIR. With ABSOLUTE or RELATIVE enabled, \"..\" elements in a template name are kept, so the compiled Perl is written to, and later loaded from, a path outside COMPILE_DIR. On Windows, the RELATIVE check and the redirect filter's parent-directory check look only for \"/\", so names using \"..\\\" or a drive-relative \"C:x\" are not refused. An attacker who controls a template name can make the application write compiled Perl outside COMPILE_DIR, and load and run any compiled template file found at the resulting path.",
+    "title": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside...",
+    "why_it_matters": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name. Template::Provider loads and compiles templates. The compiled file name is the template's path appended to COMPILE_DIR. With ABSOLUTE or RELATIVE enabled, \"..\" elements in a template name are kept, so the compiled Perl is written to, and later loaded from, a path outside COMPILE_DIR. On Windows, the RELATIVE check and the redirect filter's parent-directory check look only for \"/\", so names using \"..\\\" or a drive-relative \"C:x\" are not refused. An attacker who controls a template name can make the application write compiled Perl outside COMPILE_DIR, and load and run any compiled template file found at the resulting path."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155042",
+      "GHSA-2f49-wmcg-f4gj"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155042",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:31:36Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:29Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-2f49-wmcg-f4gj"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash. Template::Parser compiles templates into Perl code. A single-quoted string in a template is copied into the generated Perl without escaping a trailing backslash. In a string such as 'a\\' the backslash escapes the closing quote in Perl, so the string runs on and the following template text is compiled as Perl code. BLOCK names, file names and CONSTANTS values were emitted with similarly incomplete escaping. Anyone who can write a template can run arbitrary Perl in the rendering process.",
+    "title": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL...",
+    "why_it_matters": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash. Template::Parser compiles templates into Perl code. A single-quoted string in a template is copied into the generated Perl without escaping a trailing backslash. In a string such as 'a\\' the backslash escapes the closing quote in Perl, so the string runs on and the following template text is compiled as Perl code. BLOCK names, file names and CONSTANTS values were emitted with similarly incomplete escaping. Anyone who can write a template can run arbitrary Perl in the rendering process."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160619",
+      "GHSA-pwc6-rh3c-5mx7"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "infrastructure"
+    ],
+    "cvss": null,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-160619",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:55Z",
+    "priority": "information",
+    "published": "2026-12-29T00:30:47Z",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-pwc6-rh3c-5mx7"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data. This allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server.",
+    "title": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.\nThis...",
+    "why_it_matters": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data. This allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160620",
+      "GHSA-x3j5-v9pv-fqxh"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": null,
+    "cvss_version": "",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-160620",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:55Z",
+    "priority": "information",
+    "published": "2026-12-29T00:30:47Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-x3j5-v9pv-fqxh"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "PaperCut MF/NG determines a user's access rights from a normalized form of their username rather than from the authenticated account. This allows an attacker to register a user, whose name normalizes to that of an administrator.",
+    "title": "PaperCut MF/NG determines a user's access rights from a normalized form of their username rather...",
+    "why_it_matters": "PaperCut MF/NG determines a user's access rights from a normalized form of their username rather than from the authenticated account. This allows an attacker to register a user, whose name normalizes to that of an administrator."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160777",
+      "GHSA-cgwg-wmhf-pcfv"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-28T22:28:44Z",
+    "id": "CVE-2026-160777",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:48Z",
     "priority": "information",
     "published": "2026-12-28T22:19:27.153",
     "security_topics": [
@@ -34643,12 +35291,156 @@
       {
         "name": "NIST NVD",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+      },
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-cgwg-wmhf-pcfv"
       }
     ],
     "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
     "summary": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets.",
     "title": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where sett",
     "why_it_matters": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains an authentication bypass vulnerability in the /api/Tickets endpoint, where setting the Slack import flags _isimport and _importtype to slack causes an anonymous request to be treated as a trusted import. Unauthenticated attackers can submit nested extra_actions, including asset records with caller-defined custom fields whose sqllookup value runs arbitrary SQL as the HaloPSA database login, to create an Administrator API application, reset administrator passwords, and delete tickets."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-160778",
+      "GHSA-4pf8-cc99-3q4m"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 8.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-29T07:08:06Z",
+    "id": "CVE-2026-160778",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:48Z",
+    "priority": "information",
+    "published": "2026-12-29T00:30:39Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-4pf8-cc99-3q4m"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains a missing authorization vulnerability in the anonymous /api/kbarticle/vote endpoint, where the ticket created from negative knowledge base article feedback accepts additional actions supplied in the request and processes them with permission checks skipped. Unauthenticated attackers can exploit this on instances with the required feedback configuration to perform privileged actions without authentication.",
+    "title": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains a missing authorization...",
+    "why_it_matters": "HaloPSA prior to 2.250.115, and beta builds prior to 2.264.9, contains a missing authorization vulnerability in the anonymous /api/kbarticle/vote endpoint, where the ticket created from negative knowledge base article feedback accepts additional actions supplied in the request and processes them with permission checks skipped. Unauthenticated attackers can exploit this on instances with the required feedback configuration to perform privileged actions without authentication."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155041",
+      "GHSA-56wx-xc3r-wrcf"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155041",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:30Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:29Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-56wx-xc3r-wrcf"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names. Template::Stash stores template variables and resolves dotted variable names, calling object methods by name. Both the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods. A template author can call any function loaded in the process, such as deleting directories with File::Path.",
+    "title": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function...",
+    "why_it_matters": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names. Template::Stash stores template variables and resolves dotted variable names, calling object methods by name. Both the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods. A template author can call any function loaded in the process, such as deleting directories with File::Path."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155036",
+      "GHSA-qqrx-h6jx-7v26"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155036",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:30Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:28Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-qqrx-h6jx-7v26"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code. Template::Plugin::String provides an object interface for string manipulation in templates. When the value passed to String() is a hash reference, the plugin reads it as its configuration, including the filter option that sets output filters. Request data shaped as a hash, such as a decoded JSON field, can select the evaltt, perl or redirect filter, which is applied when the string is rendered. An attacker can run template code with access to the application's template variables, write files through redirect where OUTPUT_PATH is set, or run Perl where EVAL_PERL is enabled.",
+    "title": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to...",
+    "why_it_matters": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code. Template::Plugin::String provides an object interface for string manipulation in templates. When the value passed to String() is a hash reference, the plugin reads it as its configuration, including the filter option that sets output filters. Request data shaped as a hash, such as a decoded JSON field, can select the evaltt, perl or redirect filter, which is applied when the string is rendered. An attacker can run template code with access to the application's template variables, write files through redirect where OUTPUT_PATH is set, or run Perl where EVAL_PERL is enabled."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-155046",
+      "GHSA-x29g-9px5-f73r"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "dependencies"
+    ],
+    "cvss": 9.1,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2026-12-22T06:44:42Z",
+    "id": "CVE-2026-155046",
+    "last_seen": "2026-12-29T07:08:06Z",
+    "matched_topics": [],
+    "modified": "2026-12-29T00:30:30Z",
+    "priority": "information",
+    "published": "2026-12-18T03:32:29Z",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-x29g-9px5-f73r"
+      }
+    ],
+    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+    "summary": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. When a method call made during a lookup dies and the stash treats the error as a missing method, it pops a value the failed call never left on the stack. Each such failure lowers the stack pointer by one slot. A long dotted variable over objects whose methods fail this way moves it below the start of the stack, and later pushes write there. For long method names the error text the stash compares against is truncated before the package name, so Perl's own missing-method error from an AUTOLOAD that delegates to another object also matches. A template that looks up such a variable corrupts memory in the rendering process, which can crash it.",
+    "title": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when...",
+    "why_it_matters": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. When a method call made during a lookup dies and the stash treats the error as a missing method, it pops a value the failed call never left on the stack. Each such failure lowers the stack pointer by one slot. A long dotted variable over objects whose methods fail this way moves it below the start of the stack, and later pushes write there. For long method names the error text the stash compares against is truncated before the package name, so Perl's own missing-method error from an AUTOLOAD that delegates to another object also matches. A template that looks up such a variable corrupts memory in the rendering process, which can crash it."
   },
   {
     "affected": [
@@ -34671,7 +35463,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-41041",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:47:52Z",
     "priority": "information",
@@ -34710,7 +35502,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-13241",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:32:55Z",
     "priority": "information",
@@ -34731,43 +35523,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-160357",
-      "GHSA-945w-vmh3-qqr8"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": null,
-    "cvss_version": "",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-28T22:28:44Z",
-    "id": "CVE-2026-160357",
-    "last_seen": "2026-12-28T22:28:44Z",
-    "matched_topics": [],
-    "modified": "2026-12-28T21:32:10Z",
-    "priority": "information",
-    "published": "2026-12-28T21:32:04Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-945w-vmh3-qqr8"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from the combined exploitation of an authentication bypass and the Apache Solr CoreAdmin functionality, which may allow an unauthorized party to place and execute malicious files on the affected system without presenting valid credentials. Product Security has reproduced it in its laboratory.",
-    "title": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from...",
-    "why_it_matters": "The issue involves the HCP metadata query (MQE Search) interface. The vulnerability results from the combined exploitation of an authentication bypass and the Apache Solr CoreAdmin functionality, which may allow an unauthorized party to place and execute malicious files on the affected system without presenting valid credentials. Product Security has reproduced it in its laboratory."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-140889",
       "GHSA-c5c2-f2fx-c9mc"
     ],
@@ -34782,7 +35537,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-140889",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:31:44Z",
     "priority": "information",
@@ -34817,7 +35572,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-140888",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:31:43Z",
     "priority": "information",
@@ -34852,7 +35607,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-124824",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:31:16Z",
     "priority": "information",
@@ -34871,80 +35626,6 @@
     "summary": "The IndyPress WordPress plugin through 1.1.0 does not properly validate the type and extension of uploaded files in an AJAX action available to unauthenticated users, allowing them to upload arbitrary files such as PHP and achieve remote code execution on sites running PHP versions below 8.0.",
     "title": "The IndyPress WordPress plugin through 1.1.0 does not properly validate the type and extension of...",
     "why_it_matters": "The IndyPress WordPress plugin through 1.1.0 does not properly validate the type and extension of uploaded files in an AJAX action available to unauthenticated users, allowing them to upload arbitrary files such as PHP and achieve remote code execution on sites running PHP versions below 8.0."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-139968",
-      "GHSA-m759-hc5f-gxw9"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.0",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-23T18:59:43Z",
-    "id": "CVE-2026-139968",
-    "last_seen": "2026-12-28T22:28:44Z",
-    "matched_topics": [],
-    "modified": "2026-12-28T21:30:34Z",
-    "priority": "information",
-    "published": "2026-12-23T06:31:57Z",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-m759-hc5f-gxw9"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
-    "title": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated...",
-    "why_it_matters": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-152654",
-      "GHSA-qp42-f444-g33m"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-21T05:41:12Z",
-    "id": "CVE-2026-152654",
-    "last_seen": "2026-12-28T22:28:44Z",
-    "matched_topics": [],
-    "modified": "2026-12-28T21:30:30Z",
-    "priority": "information",
-    "published": "2026-12-17T21:34:58Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-qp42-f444-g33m"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
-    "title": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version...",
-    "why_it_matters": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system."
   },
   {
     "affected": [
@@ -34968,7 +35649,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-40008",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:23:40Z",
     "priority": "information",
@@ -35008,7 +35689,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-40005",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:10:21Z",
     "priority": "information",
@@ -35048,7 +35729,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-28564",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:08:07Z",
     "priority": "information",
@@ -35090,7 +35771,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-41042",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T21:00:25Z",
     "priority": "information",
@@ -35129,7 +35810,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-24013",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T20:54:07Z",
     "priority": "information",
@@ -35170,7 +35851,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-24014",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T20:44:11Z",
     "priority": "information",
@@ -35205,7 +35886,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-84255",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:55Z",
     "priority": "information",
@@ -35240,7 +35921,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160967",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:28Z",
     "priority": "information",
@@ -35277,7 +35958,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160954",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:21Z",
     "priority": "information",
@@ -35316,7 +35997,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160913",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:20Z",
     "priority": "information",
@@ -35351,7 +36032,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160887",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:16Z",
     "priority": "information",
@@ -35388,7 +36069,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160891",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:15Z",
     "priority": "information",
@@ -35423,7 +36104,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160897",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:11Z",
     "priority": "information",
@@ -35458,7 +36139,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160861",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:06Z",
     "priority": "information",
@@ -35493,7 +36174,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160850",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:05Z",
     "priority": "information",
@@ -35530,7 +36211,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160872",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:04Z",
     "priority": "information",
@@ -35567,7 +36248,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160873",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:33:04Z",
     "priority": "information",
@@ -35602,7 +36283,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160829",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:53Z",
     "priority": "information",
@@ -35637,7 +36318,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160826",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:52Z",
     "priority": "information",
@@ -35672,7 +36353,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-124821",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:38Z",
     "priority": "information",
@@ -35707,7 +36388,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-115737",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:29Z",
     "priority": "information",
@@ -35742,7 +36423,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2024-2161",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:27Z",
     "priority": "information",
@@ -35777,7 +36458,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-128529",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:32:03Z",
     "priority": "information",
@@ -35823,7 +36504,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2025-40604",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T18:24:50.200",
     "priority": "information",
@@ -35860,7 +36541,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-145722",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T15:32:08Z",
     "priority": "information",
@@ -35895,7 +36576,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-157948",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T15:32:08Z",
     "priority": "information",
@@ -35930,7 +36611,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-157923",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T15:32:08Z",
     "priority": "information",
@@ -35965,7 +36646,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T05:53:47Z",
     "id": "CVE-2026-108172",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T15:31:34Z",
     "priority": "information",
@@ -36000,7 +36681,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-23T06:01:03Z",
     "id": "CVE-2026-146670",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T12:31:31Z",
     "priority": "information",
@@ -36037,7 +36718,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-149663",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T12:30:55Z",
     "priority": "information",
@@ -36074,7 +36755,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160603",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T09:31:28Z",
     "priority": "information",
@@ -36111,7 +36792,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160697",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T06:30:42Z",
     "priority": "information",
@@ -36148,7 +36829,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160694",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T06:30:32Z",
     "priority": "information",
@@ -36183,7 +36864,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-157206",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T06:30:31Z",
     "priority": "information",
@@ -36219,7 +36900,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160690",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T06:30:31Z",
     "priority": "information",
@@ -36254,7 +36935,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160692",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T06:30:31Z",
     "priority": "information",
@@ -36291,7 +36972,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160487",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T03:30:47Z",
     "priority": "information",
@@ -36330,7 +37011,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160675",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T03:30:43Z",
     "priority": "information",
@@ -36369,7 +37050,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160657",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T03:30:42Z",
     "priority": "information",
@@ -36408,7 +37089,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-138599",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T03:30:37Z",
     "priority": "information",
@@ -36443,7 +37124,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160639",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T00:30:30Z",
     "priority": "information",
@@ -36485,7 +37166,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160320",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T00:30:24Z",
     "priority": "information",
@@ -36520,7 +37201,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T06:34:58Z",
     "id": "CVE-2026-160317",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-28T00:30:24Z",
     "priority": "information",
@@ -36715,7 +37396,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-27T18:04:44Z",
     "id": "CVE-2026-160180",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-27T15:30:40Z",
     "priority": "information",
@@ -37428,7 +38109,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160190",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -37469,7 +38150,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160191",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -37510,7 +38191,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-26T17:40:33Z",
     "id": "CVE-2026-160189",
-    "last_seen": "2026-12-28T22:28:44Z",
+    "last_seen": "2026-12-29T07:08:06Z",
     "matched_topics": [],
     "modified": "2026-12-26T12:31:10Z",
     "priority": "information",
@@ -45192,76 +45873,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-155041",
-      "GHSA-56wx-xc3r-wrcf"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "dependencies"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155041",
-    "last_seen": "2026-12-23T18:59:43Z",
-    "matched_topics": [],
-    "modified": "2026-12-22T00:33:27Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:29Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-56wx-xc3r-wrcf"
-      }
-    ],
-    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-    "summary": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names. Template::Stash stores template variables and resolves dotted variable names, calling object methods by name. Both the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods. A template author can call any function loaded in the process, such as deleting directories with File::Path.",
-    "title": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function...",
-    "why_it_matters": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names. Template::Stash stores template variables and resolves dotted variable names, calling object methods by name. Both the Perl and the XS stash call a variable's item as a method of the object without refusing names that contain \"::\". Perl resolves such a name in the named package, so a method name such as File::Path::remove_tree calls that function with the template's arguments. Calling can() from a template also returns a code reference to a method whose name starts with an underscore, which the template can then call although the stash refuses such methods. A template author can call any function loaded in the process, such as deleting directories with File::Path."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-155042",
-      "GHSA-2f49-wmcg-f4gj"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155042",
-    "last_seen": "2026-12-23T18:59:43Z",
-    "matched_topics": [],
-    "modified": "2026-12-22T00:33:27Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:29Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-2f49-wmcg-f4gj"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash. Template::Parser compiles templates into Perl code. A single-quoted string in a template is copied into the generated Perl without escaping a trailing backslash. In a string such as 'a\\' the backslash escapes the closing quote in Perl, so the string runs on and the following template text is compiled as Perl code. BLOCK names, file names and CONSTANTS values were emitted with similarly incomplete escaping. Anyone who can write a template can run arbitrary Perl in the rendering process.",
-    "title": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL...",
-    "why_it_matters": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash. Template::Parser compiles templates into Perl code. A single-quoted string in a template is copied into the generated Perl without escaping a trailing backslash. In a string such as 'a\\' the backslash escapes the closing quote in Perl, so the string runs on and the following template text is compiled as Perl code. BLOCK names, file names and CONSTANTS values were emitted with similarly incomplete escaping. Anyone who can write a template can run arbitrary Perl in the rendering process."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-133962",
       "GHSA-6gpp-wv43-798c"
     ],
@@ -45688,76 +46299,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-155037",
-      "GHSA-mp6x-fghx-q3qm"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155037",
-    "last_seen": "2026-12-23T18:59:43Z",
-    "matched_topics": [],
-    "modified": "2026-12-22T00:32:25Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:29Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-mp6x-fghx-q3qm"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link. Template::App::ttree is the backend of the ttree command, which processes a directory tree of templates. With --preserve, ttree sets each file's mode after calling chown, even when the chown failed. A setuid or setgid source file then becomes a setuid or setgid file owned by the user running ttree. With --link, ttree copies the file when the hard link fails, and the copy follows a symbolic link already present at the destination. A user who can write to the source or destination tree can obtain a setuid program owned by the user running ttree, or overwrite files that user can write.",
-    "title": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with...",
-    "why_it_matters": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link. Template::App::ttree is the backend of the ttree command, which processes a directory tree of templates. With --preserve, ttree sets each file's mode after calling chown, even when the chown failed. A setuid or setgid source file then becomes a setuid or setgid file owned by the user running ttree. With --link, ttree copies the file when the hard link fails, and the copy follows a symbolic link already present at the destination. A user who can write to the source or destination tree can obtain a setuid program owned by the user running ttree, or overwrite files that user can write."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-155036",
-      "GHSA-qqrx-h6jx-7v26"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155036",
-    "last_seen": "2026-12-23T18:59:43Z",
-    "matched_topics": [],
-    "modified": "2026-12-22T00:32:25Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:28Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-qqrx-h6jx-7v26"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code. Template::Plugin::String provides an object interface for string manipulation in templates. When the value passed to String() is a hash reference, the plugin reads it as its configuration, including the filter option that sets output filters. Request data shaped as a hash, such as a decoded JSON field, can select the evaltt, perl or redirect filter, which is applied when the string is rendered. An attacker can run template code with access to the application's template variables, write files through redirect where OUTPUT_PATH is set, or run Perl where EVAL_PERL is enabled.",
-    "title": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to...",
-    "why_it_matters": "Template::Plugin::String versions before 3.107 for Perl allow request data passed to String() to select output filters that run code. Template::Plugin::String provides an object interface for string manipulation in templates. When the value passed to String() is a hash reference, the plugin reads it as its configuration, including the filter option that sets output filters. Request data shaped as a hash, such as a decoded JSON field, can select the evaltt, perl or redirect filter, which is applied when the string is rendered. An attacker can run template code with access to the application's template variables, write files through redirect where OUTPUT_PATH is set, or run Perl where EVAL_PERL is enabled."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-151641",
       "GHSA-3627-c7hf-9w69"
     ],
@@ -46140,41 +46681,6 @@
   {
     "affected": [],
     "aliases": [
-      "CVE-2026-155046",
-      "GHSA-x29g-9px5-f73r"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "dependencies"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155046",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T21:34:30Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:29Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-x29g-9px5-f73r"
-      }
-    ],
-    "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-    "summary": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. When a method call made during a lookup dies and the stash treats the error as a missing method, it pops a value the failed call never left on the stack. Each such failure lowers the stack pointer by one slot. A long dotted variable over objects whose methods fail this way moves it below the start of the stack, and later pushes write there. For long method names the error text the stash compares against is truncated before the package name, so Perl's own missing-method error from an AUTOLOAD that delegates to another object also matches. A template that looks up such a variable corrupts memory in the rendering process, which can crash it.",
-    "title": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when...",
-    "why_it_matters": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. When a method call made during a lookup dies and the stash treats the error as a missing method, it pops a value the failed call never left on the stack. Each such failure lowers the stack pointer by one slot. A long dotted variable over objects whose methods fail this way moves it below the start of the stack, and later pushes write there. For long method names the error text the stash compares against is truncated before the package name, so Perl's own missing-method error from an AUTOLOAD that delegates to another object also matches. A template that looks up such a variable corrupts memory in the rendering process, which can crash it."
-  },
-  {
-    "affected": [],
-    "aliases": [
       "CVE-2026-87751",
       "GHSA-5x49-qp4p-7phr"
     ],
@@ -46242,111 +46748,6 @@
     "summary": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of its REST routes, allowing unauthenticated attackers to obtain a session for any user of the site, including administrators.",
     "title": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of...",
     "why_it_matters": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of its REST routes, allowing unauthenticated attackers to obtain a session for any user of the site, including administrators."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-155040",
-      "GHSA-9r5w-82w5-w42j"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155040",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T21:33:25Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:29Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-9r5w-82w5-w42j"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name. Template::Directive generates the Perl code for template directives. The interpolated form ${name} looks up the value of name and uses it as a variable name. When that value is an array reference, the stash walks it as a variable path of names and arguments instead, so the value chooses which methods are called and with what arguments. A path through the template variable reaches the Template::Document constructor, which compiles Perl from its argument. An attacker who can make that value a list, for example through a decoded JSON body, can call methods on template variables with chosen arguments and run Perl with EVAL_PERL disabled.",
-    "title": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list...",
-    "why_it_matters": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name. Template::Directive generates the Perl code for template directives. The interpolated form ${name} looks up the value of name and uses it as a variable name. When that value is an array reference, the stash walks it as a variable path of names and arguments instead, so the value chooses which methods are called and with what arguments. A path through the template variable reaches the Template::Document constructor, which compiles Perl from its argument. An attacker who can make that value a list, for example through a decoded JSON body, can call methods on template variables with chosen arguments and run Perl with EVAL_PERL disabled."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-155034",
-      "GHSA-w2xr-7x93-9634"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155034",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T21:33:25Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:27Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-w2xr-7x93-9634"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. A lookup can run Perl code, such as an overloaded key object or a code reference in the stash, and that code can free the value being read. The XS stash takes a key's string before its overload code runs, and uses a hash slice's hash, the intermediate values of a dotted variable and the list join separator without holding a reference to them. Reading freed or out-of-bounds memory can crash the rendering process.",
-    "title": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a...",
-    "why_it_matters": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. A lookup can run Perl code, such as an overloaded key object or a code reference in the stash, and that code can free the value being read. The XS stash takes a key's string before its overload code runs, and uses a hash slice's hash, the intermediate values of a dotted variable and the list join separator without holding a reference to them. Reading freed or out-of-bounds memory can crash the rendering process."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-155035",
-      "GHSA-v743-p5h4-f4vp"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-22T06:44:42Z",
-    "id": "CVE-2026-155035",
-    "last_seen": "2026-12-22T19:20:01Z",
-    "matched_topics": [],
-    "modified": "2026-12-21T21:33:25Z",
-    "priority": "information",
-    "published": "2026-12-18T03:32:28Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-v743-p5h4-f4vp"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name. Template::Provider loads and compiles templates. The compiled file name is the template's path appended to COMPILE_DIR. With ABSOLUTE or RELATIVE enabled, \"..\" elements in a template name are kept, so the compiled Perl is written to, and later loaded from, a path outside COMPILE_DIR. On Windows, the RELATIVE check and the redirect filter's parent-directory check look only for \"/\", so names using \"..\\\" or a drive-relative \"C:x\" are not refused. An attacker who controls a template name can make the application write compiled Perl outside COMPILE_DIR, and load and run any compiled template file found at the resulting path.",
-    "title": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside...",
-    "why_it_matters": "Template::Provider versions before 3.107 for Perl write and load compiled templates outside COMPILE_DIR via parent-directory elements in a template name. Template::Provider loads and compiles templates. The compiled file name is the template's path appended to COMPILE_DIR. With ABSOLUTE or RELATIVE enabled, \"..\" elements in a template name are kept, so the compiled Perl is written to, and later loaded from, a path outside COMPILE_DIR. On Windows, the RELATIVE check and the redirect filter's parent-directory check look only for \"/\", so names using \"..\\\" or a drive-relative \"C:x\" are not refused. An attacker who controls a template name can make the application write compiled Perl outside COMPILE_DIR, and load and run any compiled template file found at the resulting path."
   },
   {
     "affected": [],
@@ -96289,398 +96690,5 @@
     "summary": "SolarWinds Serv-U is affected by an Insecure Direct Object Reference (IDOR) vulnerability that allows a domain group administrator to bypass restrictions and escalate privileges to the server administrator level. The risk is lower for Windows installations.",
     "title": "SolarWinds Serv-U is affected by an Insecure Direct Object Reference (IDOR) vulnerability that...",
     "why_it_matters": "SolarWinds Serv-U is affected by an Insecure Direct Object Reference (IDOR) vulnerability that allows a domain group administrator to bypass restrictions and escalate privileges to the server administrator level. The risk is lower for Windows installations."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-125716",
-      "GHSA-cggw-xp5p-jv3r"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-125716",
-    "last_seen": "2026-11-25T21:43:05Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:31:00Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:54.380",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-cggw-xp5p-jv3r"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125716"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by a reflected Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this vulnerability to inject malicious scripts into a web page, potentially gaining elevated access or control over the victim's account or session. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by a reflected Cross-Site Scripting (XSS) vulnerability....",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by a reflected Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this vulnerability to inject malicious scripts into a web page, potentially gaining elevated access or control over the victim's account or session. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-123987",
-      "GHSA-pm34-x7rg-65mh"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-123987",
-    "last_seen": "2026-11-27T08:34:56Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:59Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:53.753",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-pm34-x7rg-65mh"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123987"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-125717",
-      "GHSA-89wv-99jc-2xfg"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.6,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-125717",
-    "last_seen": "2026-11-27T08:34:56Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:59Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:54.533",
-    "security_topics": [
-      "Privilege escalation",
-      "Data exposure"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-89wv-99jc-2xfg"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125717"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in privilege escalation. A low-privileged attacker could exploit this vulnerability to gain elevated access to sensitive data or functionality. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in privilege escalation. A low-privileged attacker could exploit this vulnerability to gain elevated access to sensitive data or functionality. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-125718",
-      "GHSA-ch6p-wj4m-53p4"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.1,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-125718",
-    "last_seen": "2026-11-27T08:34:56Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:59Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:54.717",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-ch6p-wj4m-53p4"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125718"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in a Security feature bypass. A low-privileged attacker could leverage this vulnerability to bypass security measures and gain unauthorized read and limited write access. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability that could result in a Security feature bypass. A low-privileged attacker could leverage this vulnerability to bypass security measures and gain unauthorized read and limited write access. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-136184",
-      "GHSA-xw5g-7f4h-j2mq"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.6,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-136184",
-    "last_seen": "2026-11-27T08:34:56Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:59Z",
-    "priority": "information",
-    "published": "2026-11-24T17:18:46.180",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-xw5g-7f4h-j2mq"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136184"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "compose-farm 0.19.0 before 1.22.0 contains a cross-site WebSocket hijacking and cross-site request forgery vulnerability because its unauthenticated web UI performs no Origin validation. Malicious websites visited by users can open /ws/shell/{host} or /ws/exec sockets, or abuse unquoted service parameters and PUT /api/console/file, to execute commands on all managed hosts.",
-    "title": "compose-farm 0.19.0 before 1.22.0 contains a cross-site WebSocket hijacking and cross-site...",
-    "why_it_matters": "compose-farm 0.19.0 before 1.22.0 contains a cross-site WebSocket hijacking and cross-site request forgery vulnerability because its unauthenticated web UI performs no Origin validation. Malicious websites visited by users can open /ws/shell/{host} or /ws/exec sockets, or abuse unquoted service parameters and PUT /api/console/file, to execute commands on all managed hosts."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-125675",
-      "GHSA-vc4c-cvr6-m9qx"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-125675",
-    "last_seen": "2026-11-25T21:43:05Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:58Z",
-    "priority": "information",
-    "published": "2026-11-24T18:30:58Z",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-vc4c-cvr6-m9qx"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-123986",
-      "GHSA-c62q-7rx3-79c6"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-123986",
-    "last_seen": "2026-11-27T08:34:56Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:58Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:53.603",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-c62q-7rx3-79c6"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123986"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-123723",
-      "GHSA-9xm9-rw4v-76p8"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-123723",
-    "last_seen": "2026-11-25T21:43:05Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:58Z",
-    "priority": "information",
-    "published": "2026-11-24T18:18:53.453",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-9xm9-rw4v-76p8"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123723"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-123721",
-      "GHSA-f6vg-2x5f-fhvj"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.6,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-123721",
-    "last_seen": "2026-11-25T21:43:05Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:57Z",
-    "priority": "information",
-    "published": "2026-11-24T18:30:57Z",
-    "security_topics": [
-      "Privilege escalation"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-f6vg-2x5f-fhvj"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) [NEEDS REVIEW: environment mismatch  -  product 'Adobe Campaign Classic (ACC)' is only known to appear in the 'Bucket A' bucket but environment_type 'Web Application' is in the 'Bucket B' bucket. This changes the exploitation clause and/or ATO eligibility  -  verify before publishing.] is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. A low-privileged attacker could exploit this vulnerability to gain elevated access to sensitive resources. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) [NEEDS REVIEW: environment mismatch  -  product 'Adobe Campaign...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) [NEEDS REVIEW: environment mismatch  -  product 'Adobe Campaign Classic (ACC)' is only known to appear in the 'Bucket A' bucket but environment_type 'Web Application' is in the 'Bucket B' bucket. This changes the exploitation clause and/or ATO eligibility  -  verify before publishing.] is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. A low-privileged attacker could exploit this vulnerability to gain elevated access to sensitive resources. Exploitation of this issue does not require user interaction. Scope is changed."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-123722",
-      "GHSA-crw5-jqc3-pqx7"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.9,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-11-24T22:27:08Z",
-    "id": "CVE-2026-123722",
-    "last_seen": "2026-11-25T21:43:05Z",
-    "matched_topics": [],
-    "modified": "2026-11-24T18:30:57Z",
-    "priority": "information",
-    "published": "2026-11-24T18:30:57Z",
-    "security_topics": [
-      "Remote code execution"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-crw5-jqc3-pqx7"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
-    "title": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code...",
-    "why_it_matters": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed."
   }
 ]

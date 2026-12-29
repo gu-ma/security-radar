@@ -7,7 +7,93 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 28 Dec 2026 21:48:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 02:27:31 GMT</lastBuildDate>
+    <item>
+      <title>Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-44815#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-44815#findings</guid>
+      <pubDate>Tue, 09 Jun 2026 17:17:17 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-44815
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <category>Privilege escalation</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-44815" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1
+
+Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133383
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133383" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.1
+
+Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133382
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133382" type="text/html" />
+    </item>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:11 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.9
+
+Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133381
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133381" type="text/html" />
+    </item>
     <item>
       <title>Forge: Host name check of forge.http ignores the names in subjectAltName</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-159117#findings</link>
@@ -801,95 +887,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Cloud &amp; identity</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-q57w-g8rw-8595" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: Workload identity attestation generated before login host validation in Snowflake drivers</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-fhj9-24fm-m53p#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-fhj9-24fm-m53p#findings</guid>
-      <pubDate>Tue, 08 Sep 2026 18:31:52 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.2 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-q57w-g8rw-8595. This link is maintained to preserve external references. ## Original Description In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-fhj9-24fm-m53p
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-fhj9-24fm-m53p" type="text/html" />
-    </item>
-    <item>
-      <title>chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-102343#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-102343#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 19:44:50 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.3 (v3.1)
-
-Summary: ### Summary `chrome-devtools-axi` runs a long-lived local "bridge" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentication of any kind** (no token, cookie, or secret) on any route  -  including `POST /call`, which executes arbitrary CDP tools such as `evaluate_script`, `navigate_page`, `take_screenshot`, `click`, and `fill`. Because the bridge is a persistent, unauthenticated, loopback HTTP service with a known port, it is a textbook DNS-rebinding target. Any web page the victim merely visits while a bridge is running can rebind its own attacker-controlled domain to `127.0.0.1` and then speak to the bridge
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x439-jhfh-v9x2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Applications</category>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-x439-jhfh-v9x2" type="text/html" />
-    </item>
-    <item>
-      <title>KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-81874#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-81874#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 19:37:00 GMT</pubDate>
-      <description>Severity: HIGH
-
-Summary: keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it  -  it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource: POST /keys/:keyId/rotate DELETE /keys/:keyId GET /orgs/:orgId/route-limits PUT /orgs/:orgId/route-limits Any valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-f3h5-h6ch-chp2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Authentication &amp; authorization</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-f3h5-h6ch-chp2" type="text/html" />
-    </item>
-    <item>
-      <title>domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-145165#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-145165#findings</guid>
-      <pubDate>Tue, 22 Dec 2026 18:50:56 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Impact Applications that pass many nodes of untrusted HTML or XML documents to domutils' `removeSubsets()` are affected. css-select calls it on the context nodes whenever a query is given an array of roots, such as `selectAll(query, nodes)` and cheerio's `.find()`. For each node, `removeSubsets()` searched the whole array for the node and for each of its ancestors, and removed nodes with `splice()`, so its running time grew with the square of the number of nodes, times their depth. With domutils 4.0.2 on Node.js, 5,000 elements inside 5,000 nested elements (50 KB) take 15 seconds and 40,000 sibling elements (280 KB) take 1.5 seconds, blocking the event loop. With cheerio 1.2.0, `$("i").find("span")` takes about 1.5 seconds on 2,200 `&lt;i&gt;&lt;span&gt;&lt;/span&gt;&lt;/i&gt;` elements inside 2,200 nested elements (50 KB). ### Affected versions `&gt;= 1.3.0, &lt;= 4.0.2`. ### Patches Fixed in 4.1.0, which looks 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-42h4-gpjh-8xhf
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-42h4-gpjh-8xhf" type="text/html" />
-    </item>
-    <item>
-      <title>Duplicate Advisory: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()</title>
-      <link>https://apps.massol.me/security-radar/?q=GHSA-7qxh-jj2g-65rc#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=GHSA-7qxh-jj2g-65rc#findings</guid>
-      <pubDate>Fri, 04 Dec 2026 18:32:46 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-42h4-gpjh-8xhf. This link is maintained to preserve external references. ## Original Description domutils 1.3.0 before 4.1.0 contains an inefficient algorithm in removeSubsets() that allows remote attackers to cause CPU exhaustion by supplying documents with many nested or sibling nodes. Attackers can submit crafted HTML or XML processed by css-select selectAll() or cheerio find() to block the Node.js event loop for seconds.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7qxh-jj2g-65rc
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-7qxh-jj2g-65rc" type="text/html" />
     </item>
   </channel>
 </rss>
