@@ -7,7 +7,207 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 30 Dec 2026 03:30:27 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 19:19:50 GMT</lastBuildDate>
+    <item>
+      <title>Home Assistant Core contains symlink path traversal RCE via backup-restore</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-64824#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-64824#findings</guid>
+      <pubDate>Tue, 21 Jul 2026 18:31:01 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 8.4 (v3.1)
+
+Summary: Home Assistant Core before 2026.7.0 contains a path traversal vulnerability in the backup-restore function that allows attackers to write files to arbitrary absolute filesystem paths by supplying a crafted tar archive with a SYMTYPE entry containing a benign member name paired with an absolute linkname pointing outside the extraction directory. Because the official Docker image runs the Home Assistant process as root and the subsequent regular-file entry is written through the unvalidated symlink, attackers can achieve remote code execution by overwriting auto-imported Python paths such as site-packages/sitecustomize.py or custom component directories.
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-cwh8-w64c-4j5h
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-cwh8-w64c-4j5h" type="text/html" />
+    </item>
+    <item>
+      <title>Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-82030#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-82030#findings</guid>
+      <pubDate>Wed, 30 Dec 2026 18:31:40 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 7.4 (v3.1)
+
+Summary: Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the OAuth login endpoint POST /api/v1/oauth_login. The password login calls verifyTwoFactor() before returning an API token, but the Google, Microsoft, and Apple sign-in paths in existingOauthUser(), handleGoogleOauth(), and loginOrCreateFromSocialite() log the user in and return an API token without checking whether the account has two-factor authentication enabled. Attackers who obtain a valid sign-in token for the victim's linked Google, Microsoft, or Apple identity can log in without the one-time password and gain full access to the victim's Invoice Ninja account.
+
+Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+
+Original advisory: https://github.com/advisories/GHSA-m445-3wrc-xwpj
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Cloud &amp; identity</category>
+      <category>Authentication &amp; authorization</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m445-3wrc-xwpj" type="text/html" />
+    </item>
+    <item>
+      <title>Apache MINA SSHD has improper certificate validation</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-56624#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-56624#findings</guid>
+      <pubDate>Mon, 20 Jul 2026 21:31:51 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 7.3 (v3.1)
+
+Summary: Improper certificate validation in Apache MINA SSHD (server-side). Apache MINA SSHD is a Java library for client-side and server-side SSH. Server-side OpenSSH user certificate validation during user authentication in an Apache MINA SSHD server did not check for the unsupported force-command or verify-required options that could be embedded in the certificate, nor did it validate these options. As a result it was possible that a user could authenticate with such a certificate that included a force-command option but still was able to execute other commands. What other command exactly would be available to the user depends on the implementation of the server. This issue is fixed in Apache MINA SSHD 2.19.0 and 3.0.0-M5. Applications are advised to upgrade to these versions. The fix rejects OpenSSH user certificates that include these options, since Apache MINA SSHD implements neither force-
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-j262-jh5j-p4fw
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-j262-jh5j-p4fw" type="text/html" />
+    </item>
+    <item>
+      <title>FileBrowser Quantum: Password-Protected Share Bypass via /public/api/share/info</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-30933#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-30933#findings</guid>
+      <pubDate>Mon, 09 Mar 2026 19:48:12 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 6.5 (v3.1)
+
+Summary: ### Summary The remediation for CVE-2026-27611 appears incomplete. Password protected shares still disclose tokenized downloadURL via /public/api/share/info in docker image gtstef/filebrowser:1.3.1-webdav-2. ### Details The issue stems from two flaws: 1. Tokenized download URLs are written into the persistent share model ``` backend/http/share.go convertToFrontendShareResponse(line 63) s.DownloadURL = getShareURL(r, s.Hash, true, s.Token) ``` 2. The public endpoint: ``` GET /public/api/share/info returns shareLink.CommonShare without clearing DownloadURL. ``` Since Token is set for password-protected shares, and getShareURL(..., true, token) embeds it as a query parameter, the public API discloses a valid bearer download capability. The previous patch removed token generation in one handler but did not address the persisted DownloadURL values/Public reflection of existing DownloadURL ###
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-525j-95gf-766f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-525j-95gf-766f" type="text/html" />
+    </item>
+    <item>
+      <title>QTINeon has unauthenticated relay-to-host amplification via unbounded RECONNECT_REQUEST forwarding</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-54609#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-54609#findings</guid>
+      <pubDate>Tue, 28 Jul 2026 16:36:47 GMT</pubDate>
+      <description>Severity: HIGH / CVSS 8.6 (v3.1)
+
+Summary: ### Impact The relay's reconnect handler forwards every `RECONNECT_REQUEST` to the host without deduplication or a size cap on the `pendingReconnects` map, unlike the connect flow which guards against this with `maxPendingConnections`. An unauthenticated attacker who knows a valid session ID can send `RECONNECT_REQUEST` packets from many spoofed source addresses; each packet that passes the session lookup is forwarded to the host as a new reconnect attempt. Because the per-source rate limiter assigns a fresh token bucket to each spoofed IP, it provides no protection. The host receives one forwarded packet per spoofed source per cleanup cycle, making the relay an amplification vector for denial-of-service against the host. The host's real address is never exposed to clients by design, so this is the primary viable DoS path against it. A secondary issue: once more than `maxRateLimiters` sp
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-85rg-p3fr-xc2f
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Denial of service</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-85rg-p3fr-xc2f" type="text/html" />
+    </item>
+    <item>
+      <title>Validator has remote code execution in the checker service through request-supplied schemas</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</guid>
+      <pubDate>Mon, 28 Dec 2026 20:30:37 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: ### Impact When the checker runs as a web service  -  `nu.validator.servlet.Main`, `vnu.war`, or the Docker image  -  an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled  -  so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Sa
+
+Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h42g-x9f9-rgvr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <category>Containers &amp; registries</category>
+      <category>Servers &amp; infrastructure</category>
+      <category>Remote code execution</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+ipv4: ignore ICMP errors for...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-157840#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-157840#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 12:19:22 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4 tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder (127.0.0.6) in those fields, which a remote sender can write in the quoted header, and a UDP socket bound to :: is found by port alone. The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed caches an IPv4 route in it, which the next IPv6 transmit reads as an rt6_info, 32 bytes past the end of the rtable: BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020 Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239 A destination unreachable aborts a pending IPv6 handshake, and ipv4_sk_update_pmtu() reads a cached rt6_info as an rtab
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gpqf-76j3-2jr8
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-gpqf-76j3-2jr8" type="text/html" />
+    </item>
+    <item>
+      <title>In the Linux kernel, the following vulnerability has been resolved:
+
+xdp: Size zero-copy skbs...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-157741#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-157741#findings</guid>
+      <pubDate>Tue, 29 Dec 2026 12:19:10 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the new skb, 320 bytes on x86_64, its flags, frag list and destructor_arg included. With 2K chunks, no UMEM headroom and the default MTU, a 1514 byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048, and the sender controls the first 48 bytes. The copies of the head and the fragments also round the length up to 16 bytes, and read and write past the data, with 4K chunks past the end of the page. Size the head from the data, and copy the exact length. Heads la
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-pwhp-6gv7-2656
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-pwhp-6gv7-2656" type="text/html" />
+    </item>
+    <item>
+      <title>SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability in genAVValueHTML()...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130679#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130679#findings</guid>
+      <pubDate>Wed, 18 Nov 2026 12:17:11 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.4 (v3.1)
+
+Summary: SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability in genAVValueHTML() that allows attackers who can store Attribute View asset values to inject script through an unescaped image src attribute. Attackers can store an image URL containing a double quote and onerror handler that executes OS commands via Node.js in the desktop app when victims open the bound note or row attribute panel.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-r755-ggqh-772w
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Applications</category>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-r755-ggqh-772w" type="text/html" />
+    </item>
+    <item>
+      <title>SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability that allows attackers...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130678#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130678#findings</guid>
+      <pubDate>Wed, 18 Nov 2026 12:31:28 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9 (v3.1)
+
+Summary: SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability that allows attackers to execute script by storing malicious Attribute View column names rendered unescaped in col.ts. Attackers can inject HTML via addAttributeViewKey, .sy.zip import, or sync, and when a victim adds or duplicates the column, insertAdjacentHTML runs JavaScript with Node.js privileges for desktop code execution.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-m9xr-rqfh-qjpx
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-m9xr-rqfh-qjpx" type="text/html" />
+    </item>
+    <item>
+      <title>SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability, an incomplete fix for...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-130681#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-130681#findings</guid>
+      <pubDate>Wed, 18 Nov 2026 12:31:28 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9 (v3.1)
+
+Summary: SiYuan before 3.8.10 contains a stored cross-site scripting vulnerability, an incomplete fix for CVE-2026-44670, because renderAVAttribute() inserts an Attribute View name unescaped into the database row attribute panel header. Attackers who can persist the name, such as via the setAttrViewName action, can inject an onerror handler that runs OS commands through Node.js when a desktop user opens the panel.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-mg8p-4rrj-qfxr
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Libraries &amp; dependencies</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-mg8p-4rrj-qfxr" type="text/html" />
+    </item>
     <item>
       <title>INIM Electronics Smartliving SmartLAN/G/SI &lt;=6.x contains hard-coded credentials in its Linux...</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2019-25291#findings</link>
@@ -711,200 +911,6 @@ Original advisory: https://github.com/advisories/GHSA-3749-gxg9-4qm7
 Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-3749-gxg9-4qm7" type="text/html" />
-    </item>
-    <item>
-      <title>BuildKit's Malicious frontend can cause file escape outside of storage root</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-33747#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-33747#findings</guid>
-      <pubDate>Thu, 26 Mar 2026 18:26:09 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner. Prior to version 0.28.1, when using a custom BuildKit frontend, the frontend can craft an API message that causes files to be written outside of the BuildKit state directory for the execution context. The issue has been fixed in v0.28.1. The vulnerability requires using an untrusted BuildKit frontend set with `#syntax` or `--build-arg BUILDKIT_SYNTAX`. Using these options with a well-known frontend image like `docker/dockerfile` is not affected.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-4c29-8rgm-jvjj
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4c29-8rgm-jvjj" type="text/html" />
-    </item>
-    <item>
-      <title>Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161319#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161319#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 18:06:34 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.4 (v3.1)
-
-Summary: ### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's const
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-m29p-c7xq-xwj3
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-m29p-c7xq-xwj3" type="text/html" />
-    </item>
-    <item>
-      <title>Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161320#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161320#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 18:04:57 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.4 (v3.1)
-
-Summary: ### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4f2g-8g52-xpr2
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-4f2g-8g52-xpr2" type="text/html" />
-    </item>
-    <item>
-      <title>ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161965#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161965#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 17:48:00 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 8.6 (v3.1)
-
-Summary: ### Impact reactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the internet and bypassing the reverse proxy and any edge filtering in front of it. Anyone self-hosting reactnative-esm from a commit before the fix is affected. ### Patches Fixed in rnrun-v0.4.0 (commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e, PR #75). All installs now pass `--ignore-scripts`, the service binds to `127.0.0.1` by default (override with `ESM_BIND_HOST`), and it runs as an unprivileged sandboxed user. Upgrade to rnrun-v0.4.0 or later. ### Workarounds Set `ignore-scripts=true` in the `.npmrc` of the service user and firewall port 5200 from all external interfaces. ### Credit Shai Dv
-
-Suggested next step: Review the original advisory and affected build or distribution components. Verify upstream status before changing dependencies.
-
-Original advisory: https://github.com/advisories/GHSA-g8j9-wcpg-fwqf
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <category>Supply chain</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-g8j9-wcpg-fwqf" type="text/html" />
-    </item>
-    <item>
-      <title>Cube: SQL Injection in database drivers via a specially crafted request</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161194#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161194#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 17:39:27 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.7 (v3.1)
-
-Summary: ### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments using an affected database driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The reported impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. Affected packages: - `@cubejs-backend/prestodb-driver` - `@cubejs-backend/trino-driver` - `@cubejs-backend/athena-driver` - `@cubejs-backend/pinot-driver` - `@cubejs-backend/dremio-driver` - `@cubejs-backend/jdbc-driver` (affected data source configurations) Shared fix component: `@cubejs-backend/shared`. ### Affected Versions - `&lt; 1.4.4` - `&gt;= 1.5.0, &lt; 1.6.70` - `&gt;= 1.7.0, &lt; 1.7.12` These ranges apply to published versions 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-hfjj-rfm5-6x53
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-hfjj-rfm5-6x53" type="text/html" />
-    </item>
-    <item>
-      <title>Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-73246#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-73246#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 17:33:44 GMT</pubDate>
-      <description>Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ## Summary Kestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`. This remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port 8080. The returned `Task` object can include commands, environment variables, HTTP headers, connection details, and literal credentials. I reproduced this on the latest release, `v1.3.26`, using the official Docker image. In the test below, an anonymous request recovered the plaintext marker `SAMPLE-TASK-SECRET-91c04d` from a running script task's `env` configuration. Suggested severity: **High**, CVSS 3.1 **7.5** (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`). **The fix was initially planned for 2.0.0 but it has only been available since 2.0.18 and 2.1.3 ** ## Affected version Confirmed on: - `kestra
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-m65f-q5gj-hg46
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Containers &amp; registries</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-m65f-q5gj-hg46" type="text/html" />
-    </item>
-    <item>
-      <title>Parse Server vulnerable to session token exfiltration via `redirectClassNameForKey` query parameter</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-30965#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-30965#findings</guid>
-      <pubDate>Tue, 10 Mar 2026 21:16:48 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.9
-
-Summary: ### Impact A vulnerability in Parse Server's query handling allows an authenticated or unauthenticated attacker to exfiltrate session tokens of other users by exploiting the `redirectClassNameForKey` query parameter. Exfiltrated session tokens can be used to take over user accounts. The vulnerability requires the attacker to be able to create or update an object with a new relation field, which depends on the Class-Level Permissions of at least one class. ### Patches The fix applies the same security checks that normally protect class access after the query redirect, ensuring that queries redirected via `redirectClassNameForKey` are subject to the same restrictions as direct queries to the target class. ### Workarounds Set restrictive Class-Level Permissions to prevent clients from creating new fields on classes, specifically by disabling `addField` for public access and unauthenticated 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6r2j-cxgf-495f
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6r2j-cxgf-495f" type="text/html" />
-    </item>
-    <item>
-      <title>REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161548#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161548#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 12:31:34 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 8.3 (v3.1)
-
-Summary: REDCELL before 0.23.0 contains a default credentials vulnerability in its production docker-compose.yml that sets the PostgreSQL password to redcell unless POSTGRES_PASSWORD is overridden. Code in a host-networked tool container can log in to the database, replace the admin password_hash, create a code session mounting / at /src, and use the host Docker socket to run a privileged container as root.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-gwxp-hw3v-rj68
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Containers &amp; registries</category>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-gwxp-hw3v-rj68" type="text/html" />
-    </item>
-    <item>
-      <title>cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-161543#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-161543#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 12:31:34 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 8.1 (v3.1)
-
-Summary: cbitstruct before 1.2.2 contains an out-of-bounds read and write vulnerability in the unpack_from(), pack_into() and byteswap() bounds checks in _cbitstruct.c, triggered by large or negative bit offsets that are not properly validated. Attackers who control the bit offset passed by an application can trigger integer overflow or bypass offset checks to read memory, overwrite adjacent memory, or crash Python.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-r9qv-w34h-fwh7
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-r9qv-w34h-fwh7" type="text/html" />
-    </item>
-    <item>
-      <title>Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-44815#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-44815#findings</guid>
-      <pubDate>Tue, 09 Jun 2026 17:17:17 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Stack-based buffer overflow in Windows DHCP Client allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-44815
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <category>Privilege escalation</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-44815" type="text/html" />
-    </item>
-    <item>
-      <title>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</guid>
-      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8
-
-Summary: Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Servers &amp; infrastructure</category>
-      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
     </item>
   </channel>
 </rss>

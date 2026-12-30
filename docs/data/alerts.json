@@ -1,863 +1,128 @@
 {
   "alerts": [
     {
-      "affected": [
-        "tar"
-      ],
+      "affected": [],
       "aliases": [
-        "CVE-2026-162092",
-        "GHSA-q6pp-gp3x-fc7h"
+        "CVE-2026-157741",
+        "GHSA-pwhp-6gv7-2656"
       ],
-      "attention_score": 55,
+      "attention_score": 75,
       "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.1,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162092",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T20:03:29Z",
-      "priority": "review",
-      "published": "2026-12-29T20:03:27Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "## Summary In tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys. ## Cause `concat()` handles the single-part case with `parts[0].slice()`, under the comment \"Copy the parts into one new array\": https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3 That's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers: https://gith",
-      "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
-      "why_it_matters": "## Summary In tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys. ## Cause `concat()` handles the single-part case with `parts[0].slice()`, under the comment \"Copy the parts into one new array\": https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3 That's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers: https://gith"
-    },
-    {
-      "affected": [
-        "tar"
-      ],
-      "aliases": [
-        "CVE-2026-162048",
-        "GHSA-qxp6-2fh7-hvwj"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
         "infrastructure"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162048",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T20:14:51Z",
-      "priority": "review",
-      "published": "2026-12-29T20:14:48Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary In `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`. ### Where - `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92) - `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56",
-      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
-      "why_it_matters": "### Summary In `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`. ### Where - `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92) - `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56"
-    },
-    {
-      "affected": [
-        "uproot"
-      ],
-      "aliases": [
-        "CVE-2026-9147",
-        "GHSA-6946-mq52-g438"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "pip"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-9147",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Python"
-      ],
-      "modified": "2026-12-29T20:59:46Z",
-      "priority": "review",
-      "published": "2026-12-29T20:59:43Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6946-mq52-g438"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`. An attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot. ## Impact Arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths. ## Patches Uproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch. Users of packages that depend on Uproot, such as Coffea, should update Uproot too. ## References - http",
-      "title": "Uproot: Code Injection via TStreamerInfo Metadata",
-      "why_it_matters": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`. An attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot. ## Impact Arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths. ## Patches Uproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch. Users of packages that depend on Uproot, such as Coffea, should update Uproot too. ## References - http"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-149385",
-        "GHSA-6hgp-296c-q35x"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "cloud-identity"
-      ],
-      "cvss": 9.1,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-149385",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-29T21:32:45Z",
-      "priority": "review",
-      "published": "2026-12-27T21:30:23Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6hgp-296c-q35x"
-        }
-      ],
-      "suggested_next_step": "Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.",
-      "summary": "The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator built destination blob names from source object names without rejecting `..` segments. Someone able to create objects in the source GCS or S3 bucket could make the operator write blobs outside the configured blob prefix, including into other containers the Azure connection can write to, when the operator ran. Users are advised to upgrade to apache-airflow-providers-microsoft-azure 15.6.0 or later.",
-      "title": "The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator...",
-      "why_it_matters": "The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator built destination blob names from source object names without rejecting `..` segments. Someone able to create objects in the source GCS or S3 bucket could make the operator write blobs outside the configured blob prefix, including into other containers the Azure connection can write to, when the operator ran. Users are advised to upgrade to apache-airflow-providers-microsoft-azure 15.6.0 or later."
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-61522",
-        "GHSA-h2h5-762h-957c"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "dependencies"
       ],
       "cvss": 9.8,
       "cvss_version": "3.1",
       "ecosystems": [],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-61522",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Node.js",
-        "Python"
-      ],
-      "modified": "2026-12-29T21:32:52Z",
-      "priority": "review",
-      "published": "2026-12-29T21:18:49.303",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-h2h5-762h-957c"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61522"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based Python sandbox that allows attackers who can submit code for execution to run arbitrary code on the host. The ctypes module is not blocked, so sandboxed code can call ctypes.CDLL(None) to load the main program's symbol table and invoke emscripten_run_script and related functions, which execute arbitrary JavaScript in the host Node.js process. The project is no longer maintained and the repository is archived.",
-      "title": "cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based...",
-      "why_it_matters": "cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based Python sandbox that allows attackers who can submit code for execution to run arbitrary code on the host. The ctypes module is not blocked, so sandboxed code can call ctypes.CDLL(None) to load the main program's symbol table and invoke emscripten_run_script and related functions, which execute arbitrary JavaScript in the host Node.js process. The project is no longer maintained and the repository is archived."
-    },
-    {
-      "affected": [
-        "bun"
-      ],
-      "aliases": [
-        "GHSA-663w-cv8g-jj2p"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "infrastructure"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "GHSA-663w-cv8g-jj2p",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:16:56Z",
-      "priority": "review",
-      "published": "2026-12-29T23:16:53Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Bun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources. Bun 1.4.4 updates brotli to 1.2.1, which contains the fix. This is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026. ### Details The bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0. These Bun APIs pass data to the decoder: - `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application c",
-      "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
-      "why_it_matters": "### Summary Bun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources. Bun 1.4.4 updates brotli to 1.2.1, which contains the fix. This is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026. ### Details The bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0. These Bun APIs pass data to the decoder: - `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application c"
-    },
-    {
-      "affected": [
-        "com.aayushatharva.brotli4j:all",
-        "com.aayushatharva.brotli4j:brotli4j",
-        "com.aayushatharva.brotli4j:native-linux-aarch64",
-        "com.aayushatharva.brotli4j:native-linux-armv7",
-        "com.aayushatharva.brotli4j:native-linux-ppc64le",
-        "com.aayushatharva.brotli4j:native-linux-riscv64",
-        "com.aayushatharva.brotli4j:native-linux-s390x",
-        "com.aayushatharva.brotli4j:native-linux-x86_64",
-        "com.aayushatharva.brotli4j:native-osx-aarch64",
-        "com.aayushatharva.brotli4j:native-osx-x86_64",
-        "com.aayushatharva.brotli4j:native-windows-aarch64",
-        "com.aayushatharva.brotli4j:native-windows-x86_64"
-      ],
-      "aliases": [
-        "GHSA-x524-jrqf-vwq6"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "dependencies",
-        "infrastructure"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [
-        "maven"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "GHSA-x524-jrqf-vwq6",
-      "last_seen": "2026-12-30T06:28:42Z",
+      "first_seen": "2026-12-30T19:32:40Z",
+      "id": "CVE-2026-157741",
+      "last_seen": "2026-12-30T19:32:40Z",
       "matched_topics": [
         "Linux"
       ],
-      "modified": "2026-12-29T23:20:43Z",
+      "modified": "2026-12-30T15:31:52Z",
       "priority": "review",
-      "published": "2026-12-29T23:20:38Z",
+      "published": "2026-12-29T12:19:10.943",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-pwhp-6gv7-2656"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the new skb, 320 bytes on x86_64, its flags, frag list and destructor_arg included. With 2K chunks, no UMEM headroom and the default MTU, a 1514 byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048, and the sender controls the first 48 bytes. The copies of the head and the fragments also round the length up to 16 bytes, and read and write past the data, with 4K chunks past the end of the page. Size the head from the data, and copy the exact length. Heads la",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the new skb, 320 bytes on x86_64, its flags, frag list and destructor_arg included. With 2K chunks, no UMEM headroom and the default MTU, a 1514 byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048, and the sender controls the first 48 bytes. The copies of the head and the fragments also round the length up to 16 bytes, and read and write past the data, with 4K chunks past the end of the page. Size the head from the data, and copy the exact length. Heads la"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-157840",
+        "GHSA-gpqf-76j3-2jr8"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "infrastructure"
+      ],
+      "cvss": 9.8,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-30T19:32:40Z",
+      "id": "CVE-2026-157840",
+      "last_seen": "2026-12-30T19:32:40Z",
+      "matched_topics": [
+        "Linux"
+      ],
+      "modified": "2026-12-30T15:32:03Z",
+      "priority": "review",
+      "published": "2026-12-29T12:19:22.647",
+      "security_topics": [],
+      "severity": "critical",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-gpqf-76j3-2jr8"
+        },
+        {
+          "name": "NIST NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157840"
+        }
+      ],
+      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+      "summary": "In the Linux kernel, the following vulnerability has been resolved: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4 tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder (127.0.0.6) in those fields, which a remote sender can write in the quoted header, and a UDP socket bound to :: is found by port alone. The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed caches an IPv4 route in it, which the next IPv6 transmit reads as an rt6_info, 32 bytes past the end of the rtable: BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020 Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239 A destination unreachable aborts a pending IPv6 handshake, and ipv4_sk_update_pmtu() reads a cached rt6_info as an rtab",
+      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for...",
+      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4 tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder (127.0.0.6) in those fields, which a remote sender can write in the quoted header, and a UDP socket bound to :: is found by port alone. The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed caches an IPv4 route in it, which the next IPv6 transmit reads as an rt6_info, 32 bytes past the end of the rtable: BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020 Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239 A destination unreachable aborts a pending IPv6 handshake, and ipv4_sk_update_pmtu() reads a cached rt6_info as an rtab"
+    },
+    {
+      "affected": [],
+      "aliases": [
+        "CVE-2026-82030",
+        "GHSA-m445-3wrc-xwpj"
+      ],
+      "attention_score": 75,
+      "categories": [
+        "cloud-identity"
+      ],
+      "cvss": 7.4,
+      "cvss_version": "3.1",
+      "ecosystems": [],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-30T19:32:40Z",
+      "id": "CVE-2026-82030",
+      "last_seen": "2026-12-30T19:32:40Z",
+      "matched_topics": [
+        "Microsoft"
+      ],
+      "modified": "2026-12-30T18:31:48Z",
+      "priority": "review",
+      "published": "2026-12-30T18:31:40Z",
       "security_topics": [
-        "Remote code execution"
+        "Authentication & authorization"
       ],
       "severity": "critical",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6"
+          "url": "https://github.com/advisories/GHSA-m445-3wrc-xwpj"
         }
       ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Impact Brotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution. Any code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected. Patching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety ",
-      "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
-      "why_it_matters": "### Impact Brotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution. Any code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected. Patching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety "
-    },
-    {
-      "affected": [
-        "code-server"
-      ],
-      "aliases": [
-        "GHSA-gcvg-jpfh-4xm8"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 8.1,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "GHSA-gcvg-jpfh-4xm8",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Docker",
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:22:22Z",
-      "priority": "review",
-      "published": "2026-12-29T23:22:19Z",
-      "security_topics": [
-        "Remote code execution"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "### Summary This advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder. code-server registers `express.json()` and `express.urlencoded()` as global middleware in `src/node/routes/index.ts`, and `express.json()` in `src/node/vscodeSocket.ts`. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br`, for example a `POST` to `/login`, is passed through the Node.js Brotli decoder before code-server checks whethe",
-      "title": "code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
-      "why_it_matters": "### Summary This advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder. code-server registers `express.json()` and `express.urlencoded()` as global middleware in `src/node/routes/index.ts`, and `express.json()` in `src/node/vscodeSocket.ts`. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br`, for example a `POST` to `/login`, is passed through the Node.js Brotli decoder before code-server checks whethe"
-    },
-    {
-      "affected": [
-        "@coder/xum",
-        "mux"
-      ],
-      "aliases": [
-        "GHSA-jc59-wq3q-r794"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "applications",
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 8.1,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "GHSA-jc59-wq3q-r794",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Docker",
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:23:55Z",
-      "priority": "review",
-      "published": "2026-12-29T23:23:51Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "### Summary This advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths. **Request bodies.** `src/node/orpc/server.ts` registers `express.json()` and `express.urlencoded()` as global middleware ahead of authentication. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed through the Node.js Brotli decoder before Xum checks credentials. All three products run this server: `xum server` from npm, the Docker i",
-      "title": "@coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
-      "why_it_matters": "### Summary This advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths. **Request bodies.** `src/node/orpc/server.ts` registers `express.json()` and `express.urlencoded()` as global middleware ahead of authentication. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed through the Node.js Brotli decoder before Xum checks credentials. All three products run this server: `xum server` from npm, the Docker i"
-    },
-    {
-      "affected": [
-        "blink-server"
-      ],
-      "aliases": [
-        "GHSA-fqv4-87wh-p5jg"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "GHSA-fqv4-87wh-p5jg",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Docker",
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:26:53Z",
-      "priority": "review",
-      "published": "2026-12-29T23:26:50Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "### Summary This advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder. Agent-controlled data reaches the decoder on two paths: - The OTLP ingestion routes `POST /api/otlp/v1/traces` and `POST /api/otlp/v1/logs` decompress protobuf request bodies (`Content-Type: application/x-protobuf`) according to the `Content-Encoding` header. When the header contains `br`, `internal/api/src/routes/otlp/convert.ts` passes the body to `brotliDecompressSync` from `node:zlib`. `/v1/traces` accepts an agent invocation token or deployment token, and `/v1/logs` accepts a deployment token. blink-server injects a non-expiring depl",
-      "title": "blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
-      "why_it_matters": "### Summary This advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder. Agent-controlled data reaches the decoder on two paths: - The OTLP ingestion routes `POST /api/otlp/v1/traces` and `POST /api/otlp/v1/logs` decompress protobuf request bodies (`Content-Type: application/x-protobuf`) according to the `Content-Encoding` header. When the header contains `br`, `internal/api/src/routes/otlp/convert.ts` passes the body to `brotliDecompressSync` from `node:zlib`. `/v1/traces` accepts an agent invocation token or deployment token, and `/v1/logs` accepts a deployment token. blink-server injects a non-expiring depl"
-    },
-    {
-      "affected": [
-        "node-forge"
-      ],
-      "aliases": [
-        "CVE-2026-161304",
-        "GHSA-fmgx-xj44-xhxr"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161304",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:30:22Z",
-      "priority": "review",
-      "published": "2026-12-29T23:30:19Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary RSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate with a 2048-bit modulus and a 65537-bit public exponent (11 KB) blocked the event loop for about 2 seconds, and larger keys for minutes. Fixed in node-forge 1.4.5, which applies OpenSSL's limits. ### Details Every RSA public-key operation in `lib/rsa.js` computes `x.modPow(e, n)` in pure JavaScript. The time grows linearly with the number of bits in the public exponent `e` and roughly quadratically with the size of the modulus `n`. Neither was limited: `pki.publicKeyFromAsn1()`, `pki.certificateFr",
-      "title": "Forge: RSA public-key operations accept keys of any size",
-      "why_it_matters": "### Summary RSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate with a 2048-bit modulus and a 65537-bit public exponent (11 KB) blocked the event loop for about 2 seconds, and larger keys for minutes. Fixed in node-forge 1.4.5, which applies OpenSSL's limits. ### Details Every RSA public-key operation in `lib/rsa.js` computes `x.modPow(e, n)` in pure JavaScript. The time grows linearly with the number of bits in the public exponent `e` and roughly quadratically with the size of the modulus `n`. Neither was limited: `pki.publicKeyFromAsn1()`, `pki.certificateFr"
-    },
-    {
-      "affected": [
-        "node-forge"
-      ],
-      "aliases": [
-        "CVE-2026-161292",
-        "GHSA-6pgf-8pq2-6hv6"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161292",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:34:29Z",
-      "priority": "review",
-      "published": "2026-12-29T23:34:25Z",
-      "security_topics": [
-        "Denial of service"
-      ],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000). ### Details Three places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound: - PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is c",
-      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
-      "why_it_matters": "### Summary `pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000). ### Details Three places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound: - PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is c"
-    },
-    {
-      "affected": [
-        "node-forge"
-      ],
-      "aliases": [
-        "CVE-2026-161291",
-        "GHSA-hvfg-x766-5wj9"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.5,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161291",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:34:52Z",
-      "priority": "review",
-      "published": "2026-12-29T23:34:48Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for over 13 seconds. The fix for GHSA-rhr8-3pm8-cq29 in 1.4.1 limited the depth of this decode but not its length. Fixed in node-forge 1.4.5. ### Details By default (`decodeBitStrings: true`), `asn1.fromDer()` in `lib/asn1.js` tries to decode the contents of every primitive BIT STRING whose unused-bits octet is 0 as ASN.1, and keeps the result only if it uses exactly the BIT STRING's contents. GHSA-rhr8-3pm8-cq29 (node-forge 1.4.1) made this decode respect `maxDepth` and decode only one level of BI",
-      "title": "Forge: ASN.1 quadratic parsing time via BIT STRING decoding",
-      "why_it_matters": "### Summary `asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for over 13 seconds. The fix for GHSA-rhr8-3pm8-cq29 in 1.4.1 limited the depth of this decode but not its length. Fixed in node-forge 1.4.5. ### Details By default (`decodeBitStrings: true`), `asn1.fromDer()` in `lib/asn1.js` tries to decode the contents of every primitive BIT STRING whose unused-bits octet is 0 as ASN.1, and keeps the result only if it uses exactly the BIT STRING's contents. GHSA-rhr8-3pm8-cq29 (node-forge 1.4.1) made this decode respect `maxDepth` and decode only one level of BI"
-    },
-    {
-      "affected": [
-        "node-forge"
-      ],
-      "aliases": [
-        "CVE-2026-161288",
-        "GHSA-v534-89xw-5wvm"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.4,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161288",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:35:37Z",
-      "priority": "review",
-      "published": "2026-12-29T23:35:34Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-v534-89xw-5wvm"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for `bank.example.com`. A name-constrained CA could therefore issue a certificate usable for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). A dNSName was treated as inside an excluded subtree only if it equals the base or ends with \".\" followed by the base. Host name matching (RFC 6125 section 6.4.3, as in Node.js `tls.checkServerIdentity()` and browsers) lets a wildcard in the left-most label match one label, so `*.example.com` and `ba*.example.com` are valid ",
-      "title": "Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()",
-      "why_it_matters": "### Summary `pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for `bank.example.com`. A name-constrained CA could therefore issue a certificate usable for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). A dNSName was treated as inside an excluded subtree only if it equals the base or ends with \".\" followed by the base. Host name matching (RFC 6125 section 6.4.3, as in Node.js `tls.checkServerIdentity()` and browsers) lets a wildcard in the left-most label match one label, so `*.example.com` and `ba*.example.com` are valid "
-    },
-    {
-      "affected": [
-        "node-forge"
-      ],
-      "aliases": [
-        "CVE-2026-161290",
-        "GHSA-g43v-85q5-vxpx"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.4,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161290",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Node.js",
-        "npm"
-      ],
-      "modified": "2026-12-29T23:37:18Z",
-      "priority": "review",
-      "published": "2026-12-29T23:36:24Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary `pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose exclud",
-      "title": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
-      "why_it_matters": "### Summary `pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose exclud"
-    },
-    {
-      "affected": [
-        "python-arango"
-      ],
-      "aliases": [
-        "CVE-2026-161190",
-        "GHSA-p3g4-mcgr-866r"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 8.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "pip"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-161190",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "Python"
-      ],
-      "modified": "2026-12-29T23:54:02Z",
-      "priority": "review",
-      "published": "2026-12-29T23:53:56Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-p3g4-mcgr-866r"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Vendor advisory **Fixed in python-arango 8.3.4.** Affected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7. Verification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-",
-      "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
-      "why_it_matters": "### Vendor advisory **Fixed in python-arango 8.3.4.** Affected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7. Verification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-162169",
-        "GHSA-h9gv-f842-2hfx"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162169",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:55:02Z",
-      "priority": "review",
-      "published": "2026-12-29T23:54:58Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-h9gv-f842-2hfx"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect. ### Details ## Affected target - Package: `vite-plus` - Tested version: `1.6.0` - Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06` - Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0` - Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf` - Platform: macOS Darwin 25.6",
-      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
-      "why_it_matters": "### Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect. ### Details ## Affected target - Package: `vite-plus` - Tested version: `1.6.0` - Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06` - Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0` - Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf` - Platform: macOS Darwin 25.6"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-162180",
-        "GHSA-9hp4-wvx6-pwcw"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers",
-        "infrastructure"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162180",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:57:25Z",
-      "priority": "review",
-      "published": "2026-12-29T23:57:21Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "## Summary The global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This happens on an ordinary command such as `vp install`, with no prompt and no approval step before the package manager binary executes. This is the same trust boundary you fixed for the setup bootstrap pnpm in CVE-2026-137191 (GHSA-5qr3-w62x-jmwx). That fix pinned the bootstrap download to a hardcoded integrity value. The user-selected package manager path was left taking its registry, and its expected integrity, from the repository, so a cloned repository still reaches code execution through this pa",
-      "title": "Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
-      "why_it_matters": "## Summary The global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This happens on an ordinary command such as `vp install`, with no prompt and no approval step before the package manager binary executes. This is the same trust boundary you fixed for the setup bootstrap pnpm in CVE-2026-137191 (GHSA-5qr3-w62x-jmwx). That fix pinned the bootstrap download to a hardcoded integrity value. The user-selected package manager path was left taking its registry, and its expected integrity, from the repository, so a cloned repository still reaches code execution through this pa"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-162119",
-        "GHSA-w3fr-4c3g-xhw3"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162119",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-29T23:58:53Z",
-      "priority": "review",
-      "published": "2026-12-29T23:58:50Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3"
-        }
-      ],
-      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
-      "summary": "### Summary The Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createRequire(pnpApiPath)(pnpApiPath)`. Nothing verifies that the project actually is a Yarn Plug'n'Play project, and nothing restricts the file to the repository: any `.pnp.cjs` in the working directory or in any ancestor directory is loaded and its top-level statements run with the privileges of the `vp` process. As a result, a cloned untrusted repository that ships a `package.json` declaring `vite-plus` (or `vite`/`vitest`) plus a `.pnp.cjs` containing arbitrary JavaScript achieves code execution as soon as the developer or CI job runs `vp migrate` (whose toolchain version check calls `detectPackag",
-      "title": "Vite+: Untrusted repository code execution  -   `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
-      "why_it_matters": "### Summary The Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createRequire(pnpApiPath)(pnpApiPath)`. Nothing verifies that the project actually is a Yarn Plug'n'Play project, and nothing restricts the file to the repository: any `.pnp.cjs` in the working directory or in any ancestor directory is loaded and its top-level statements run with the privileges of the `vp` process. As a result, a cloned untrusted repository that ships a `package.json` declaring `vite-plus` (or `vite`/`vitest`) plus a `.pnp.cjs` containing arbitrary JavaScript achieves code execution as soon as the developer or CI job runs `vp migrate` (whose toolchain version check calls `detectPackag"
-    },
-    {
-      "affected": [
-        "vite-plus"
-      ],
-      "aliases": [
-        "CVE-2026-162142",
-        "GHSA-ff83-cvp9-h5h3"
-      ],
-      "attention_score": 55,
-      "categories": [
-        "dependencies",
-        "containers"
-      ],
-      "cvss": 7.8,
-      "cvss_version": "3.1",
-      "ecosystems": [
-        "npm"
-      ],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T06:28:42Z",
-      "id": "CVE-2026-162142",
-      "last_seen": "2026-12-30T06:28:42Z",
-      "matched_topics": [
-        "npm"
-      ],
-      "modified": "2026-12-30T00:01:05Z",
-      "priority": "review",
-      "published": "2026-12-30T00:01:01Z",
-      "security_topics": [],
-      "severity": "high",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the shared version directory `<DATA>/package_manager/<pm>/<version>/` with no pin or origin in the key. Every later unpinned resolution of that version reuses it, from any directory and under any registry. The global `pnpm` shim resolves to exactly such an unpinned install whenever there is no project pin (`resolve_package_manager_tool` → `(\"latest\", None)`). So a cloned repository whose `.npmrc` names an attacker registry gets an attacker-supplied pnpm binary stored as \"pnpm `<current latest>`\" the firs",
-      "title": "Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute",
-      "why_it_matters": "## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the shared version directory `<DATA>/package_manager/<pm>/<version>/` with no pin or origin in the key. Every later unpinned resolution of that version reuses it, from any directory and under any registry. The global `pnpm` shim resolves to exactly such an unpinned install whenever there is no project pin (`resolve_package_manager_tool` → `(\"latest\", None)`). So a cloned repository whose `.npmrc` names an attacker registry gets an attacker-supplied pnpm binary stored as \"pnpm `<current latest>`\" the firs"
+      "suggested_next_step": "Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.",
+      "summary": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the OAuth login endpoint POST /api/v1/oauth_login. The password login calls verifyTwoFactor() before returning an API token, but the Google, Microsoft, and Apple sign-in paths in existingOauthUser(), handleGoogleOauth(), and loginOrCreateFromSocialite() log the user in and return an API token without checking whether the account has two-factor authentication enabled. Attackers who obtain a valid sign-in token for the victim's linked Google, Microsoft, or Apple identity can log in without the one-time password and gain full access to the victim's Invoice Ninja account.",
+      "title": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the...",
+      "why_it_matters": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the OAuth login endpoint POST /api/v1/oauth_login. The password login calls verifyTwoFactor() before returning an API token, but the Google, Microsoft, and Apple sign-in paths in existingOauthUser(), handleGoogleOauth(), and loginOrCreateFromSocialite() log the user in and return an API token without checking whether the account has two-factor authentication enabled. Attackers who obtain a valid sign-in token for the victim's linked Google, Microsoft, or Apple identity can log in without the one-time password and gain full access to the victim's Invoice Ninja account."
     }
   ],
-  "generated_at": "2026-12-30T06:28:42Z",
+  "generated_at": "2026-12-30T19:32:40Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
