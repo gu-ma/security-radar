@@ -8,15 +8,608 @@
   <atom:author>
     <atom:name>Security Radar</atom:name>
   </atom:author>
-  <atom:updated>2026-12-29T19:25:56Z</atom:updated>
+  <atom:updated>2026-12-30T03:30:27Z</atom:updated>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-25291#findings</atom:id>
+    <atom:title>INIM Electronics Smartliving SmartLAN/G/SI &lt;=6.x contains hard-coded credentials in its Linux...</atom:title>
+    <atom:published>2026-01-08T00:31:15Z</atom:published>
+    <atom:updated>2026-12-30T03:30:27Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2019-25291#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-f3p3-f3c5-vgr3" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 7.5 (v3.1)
+
+Summary: INIM Electronics Smartliving SmartLAN/G/SI &lt;=6.x contains hard-coded credentials in its Linux distribution image that cannot be changed through normal device operations. Attackers can exploit these persistent credentials to log in and gain unauthorized system access across multiple SmartLiving device models.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://github.com/advisories/GHSA-f3p3-f3c5-vgr3
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162103#findings</atom:id>
+    <atom:title>HTML Minifier: Template injection through escaped template delimiters that minification decodes</atom:title>
+    <atom:published>2026-12-30T00:52:20Z</atom:published>
+    <atom:updated>2026-12-30T00:52:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162103#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-fqqw-8w82-9whr" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Summary HTML Minifier decodes character references as well as CSS and JavaScript escapes. In doing so, it could write template delimiters that the source had escaped, for example `&amp;lt;%` or `\x3c%` as `&lt;%`. If the output then goes through a template engine, untrusted text that was correctly escaped runs as template code. You’re only affected if all of the following apply: 1. The file contains untrusted text (escaped) *before* it is minified. 2. You use one of the options below. Default options are only affected in the `content` of viewport `meta` elements. 3. A template engine (e.g., EJS, ERB, PHP, Handlebars, or a client-side one like Vue) processes the output *after* minification. ### Details | Where | Option | | --- | --- | | Event handler attributes | `minifyJS`, `decodeEntities` | | Other attributes | `decodeEntities` | | Text, including `title` and `textarea` elements | `decode
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fqqw-8w82-9whr
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-159083#findings</atom:id>
+    <atom:title>Forge: Denial of service via many signature checks in certificate chain verification</atom:title>
+    <atom:published>2026-12-30T00:49:31Z</atom:published>
+    <atom:updated>2026-12-30T00:49:33Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-159083#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6jp5-wpxx-g65c" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` didn't limit the number of signature checks done with keys from an untrusted certificate chain. A chain of 47 certificates (64 KB) with large RSA public exponents blocks the event loop for 10 seconds or more. Checking name constraints with long directory names could also take that long. Fixed in node-forge 1.5.0. ### Details The signature of each certificate in a chain is verified with the key of the next one, from the end-entity certificate up. Only at the end of the chain is it known if the chain is trusted, so all these keys can be chosen by the sender. The fix for GHSA-fmgx-xj44-xhxr in node-forge 1.4.5 limited the key sizes, and so the time for one check, but not the number of checks. `forge.tls` verifies the chain of the peer during the handshake: in a client, and in a server with `verifyClient` enabled. With the fix, the total work for th
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6jp5-wpxx-g65c
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161284#findings</atom:id>
+    <atom:title>Forge: TLS server certificate verification bypass via sessions of other hosts</atom:title>
+    <atom:published>2026-12-30T00:46:16Z</atom:published>
+    <atom:updated>2026-12-30T00:46:19Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161284#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-wh4r-fjr5-fj52" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary A `forge.tls` client with a session cache offered a session of any host to a server. No certificate is verified when a session is resumed, so a host that the client had connected to before could impersonate another one. Fixed in node-forge 1.4.6. ### Details If `handshake()` was called without a session ID, the client used the first session in its cache, whichever host it was established with. The cache didn't store the host. A server that knows the session can resume it. The `verify` callback is then not called, and `peerCertificate` is null. With the fix, a client only resumes a session that was established with the same `virtualHost`, also if a session ID is passed to `handshake()`. Without a `virtualHost`, a session is only resumed if its ID is passed to `handshake()`. Otherwise, a full handshake is done. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Use a separa
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-wh4r-fjr5-fj52
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161286#findings</atom:id>
+    <atom:title>Forge: TLS certificate verification bypass when replies are processed synchronously</atom:title>
+    <atom:published>2026-12-30T00:45:55Z</atom:published>
+    <atom:updated>2026-12-30T00:45:59Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161286#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-7v6x-962f-pq9p" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary When a `forge.tls` connection refused the certificate of its peer, it sent the fatal alert before it was marked as failed. If the application passes the peer's reply to `process()` before its `tlsDataReady` handler returns, a server with an untrusted certificate can ignore the alert, complete the handshake, and exchange application data. Fixed in node-forge 1.4.6. ### Details On a fatal error, the connection called the `tlsDataReady` handler with the alert, and only then set its `fail` flag, called the `error` handler and closed. If the `tlsDataReady` handler called `process()` with more data from the peer, that data was handled as if no error had occurred. If the connection uses a session cache, and is closed by the application while this happens (for example in the `dataReady` handler), the session with the refused server is cached. A later connection that uses the same cac
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-7v6x-962f-pq9p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161287#findings</atom:id>
+    <atom:title>Forge: Denial of service via long host names in X.509 name constraint checks</atom:title>
+    <atom:published>2026-12-30T00:45:06Z</atom:published>
+    <atom:updated>2026-12-30T00:45:09Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161287#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-54mv-5qqw-jjmg" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary In node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected. ### Details The wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed: - To decide whether a commonName looks like a host name, the position of the first "." was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters. - For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees. The limit on the numb
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-54mv-5qqw-jjmg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162118#findings</atom:id>
+    <atom:title>Vite+: Code execution via project registry settings forwarded by npm</atom:title>
+    <atom:published>2026-12-30T00:21:53Z</atom:published>
+    <atom:updated>2026-12-30T00:21:56Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162118#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-wjh6-3hx9-jchm" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7 (v3.1)
+
+Summary: ### Summary When npm launches Vite+ inside a project, it can pass the project's registry settings to Vite+ through environment variables. Vite+ trusted these settings when downloading managed package managers. A malicious repository could therefore redirect a package manager download to a registry that it controls. ### Impact If the selected package manager needs to be downloaded, Vite+ could execute arbitrary code from that registry with the permissions of the current user, without an approval prompt. The reporter confirmed this behavior with an already-installed Vite+ 1.11.1 CLI and an uncached version of pnpm without an independent integrity pin. This issue is related to GHSA-9hp4-wvx6-pwcw. Version 1.11.1 stopped reading project `.npmrc` files directly for managed package manager downloads. However, npm could still forward the project's registry settings through the environment. ### 
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-wjh6-3hx9-jchm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161198#findings</atom:id>
+    <atom:title>Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request</atom:title>
+    <atom:published>2026-12-30T00:21:02Z</atom:published>
+    <atom:updated>2026-12-30T00:21:07Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161198#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-q3h3-j3ww-q67p" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.7 (v3.1)
+
+Summary: ### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Apache Pinot or Dremio as a data source, or that connect to Amazon Athena through the JDBC driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - `&lt; 1.4.4` - `&gt;= 1.5.0, &lt; 1.6.70` - `&gt;= 1.7.0, &lt; 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-q3h3-j3ww-q67p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161196#findings</atom:id>
+    <atom:title>Cube: SQL Injection in the Athena driver via a specially crafted request</atom:title>
+    <atom:published>2026-12-30T00:18:35Z</atom:published>
+    <atom:updated>2026-12-30T00:18:41Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161196#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-2292-gf72-4xc6" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.7 (v3.1)
+
+Summary: ### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - `&lt; 1.4.4` - `&gt;= 1.5.0, &lt; 1.6.70` - `&gt;= 1.7.0, &lt; 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line - [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-2292-gf72-4xc6
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162110#findings</atom:id>
+    <atom:title>HTML Minifier: Denial of service through quadratic processing time on crafted input</atom:title>
+    <atom:published>2026-12-30T00:08:48Z</atom:published>
+    <atom:updated>2026-12-30T00:08:51Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162110#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-8hjf-fpv2-qp3w" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary Several regular expressions in HTML Minifier take quadratic time on long runs of whitespace and other characters. Small crafted documents can block the process for seconds, and larger ones for minutes, even with default options. ### Details Doubling the input takes about four times as long. Examples for 64 KB of input with `html-minifier@5.6.0`: | Input | Options | Time | | --- | --- | --- | | `'&lt;img srcset="a' + ' '.repeat(n) + 'b"&gt;'` | Default | 10.9 s | | `'&lt;p style="a:b' + ' '.repeat(n) + 'c;"&gt;x&lt;/p&gt;'` | Default | 6.7 s | | `'&lt;!--a' + ' '.repeat(n) + 'b--&gt;'` | Default | 5.7 s | | `'&lt;script type="a' + ' '.repeat(n) + 'b"&gt;&lt;/script&gt;'` | Default | 5.6 s | | `'&lt;meta name="viewport" content="' + '1'.repeat(n) + '"&gt;'` | Default | 4.6 s | | `'&lt;img srcset="a' + ','.repeat(n) + 'b, c"&gt;'` | Default | 4.4 s | | `'&lt;script&gt;&lt;!--' + '\n'.repeat(n) + 'a()&lt;/script&gt;'` | `minifyJS` | 6.9 s | 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-8hjf-fpv2-qp3w
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162142#findings</atom:id>
+    <atom:title>Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute</atom:title>
+    <atom:published>2026-12-30T00:01:01Z</atom:published>
+    <atom:updated>2026-12-30T00:01:05Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162142#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-ff83-cvp9-h5h3" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the shared version directory `&lt;DATA&gt;/package_manager/&lt;pm&gt;/&lt;version&gt;/` with no pin or origin in the key. Every later unpinned resolution of that version reuses it, from any directory and under any registry. The global `pnpm` shim resolves to exactly such an unpinned install whenever there is no project pin (`resolve_package_manager_tool` → `("latest", None)`). So a cloned repository whose `.npmrc` names an attacker registry gets an attacker-supplied pnpm binary stored as "pnpm `&lt;current latest&gt;`" the firs
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-ff83-cvp9-h5h3
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162119#findings</atom:id>
+    <atom:title>Vite+: Untrusted repository code execution  -   `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`</atom:title>
+    <atom:published>2026-12-29T23:58:50Z</atom:published>
+    <atom:updated>2026-12-29T23:58:53Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162119#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-w3fr-4c3g-xhw3" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ### Summary The Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createRequire(pnpApiPath)(pnpApiPath)`. Nothing verifies that the project actually is a Yarn Plug'n'Play project, and nothing restricts the file to the repository: any `.pnp.cjs` in the working directory or in any ancestor directory is loaded and its top-level statements run with the privileges of the `vp` process. As a result, a cloned untrusted repository that ships a `package.json` declaring `vite-plus` (or `vite`/`vitest`) plus a `.pnp.cjs` containing arbitrary JavaScript achieves code execution as soon as the developer or CI job runs `vp migrate` (whose toolchain version check calls `detectPackag
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-w3fr-4c3g-xhw3
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162180#findings</atom:id>
+    <atom:title>Vite+: Code execution via unverified user-selected package manager download from a repository-named registry</atom:title>
+    <atom:published>2026-12-29T23:57:21Z</atom:published>
+    <atom:updated>2026-12-29T23:57:25Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162180#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-9hp4-wvx6-pwcw" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ## Summary The global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This happens on an ordinary command such as `vp install`, with no prompt and no approval step before the package manager binary executes. This is the same trust boundary you fixed for the setup bootstrap pnpm in CVE-2026-137191 (GHSA-5qr3-w62x-jmwx). That fix pinned the bootstrap download to a hardcoded integrity value. The user-selected package manager path was left taking its registry, and its expected integrity, from the repository, so a cloned repository still reaches code execution through this pa
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-9hp4-wvx6-pwcw
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162169#findings</atom:id>
+    <atom:title>Vite+: Repository-controlled vite-plus package executes during shell completion</atom:title>
+    <atom:published>2026-12-29T23:54:58Z</atom:published>
+    <atom:updated>2026-12-29T23:55:02Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162169#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-h9gv-f842-2hfx" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ### Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect. ### Details ## Affected target - Package: `vite-plus` - Tested version: `1.6.0` - Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06` - Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0` - Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf` - Platform: macOS Darwin 25.6
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h9gv-f842-2hfx
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161190#findings</atom:id>
+    <atom:title>python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`</atom:title>
+    <atom:published>2026-12-29T23:53:56Z</atom:published>
+    <atom:updated>2026-12-29T23:54:02Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161190#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-p3g4-mcgr-866r" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
+
+Summary: ### Vendor advisory **Fixed in python-arango 8.3.4.** Affected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7. Verification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p3g4-mcgr-866r
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-p3jp-9v83-76w9#findings</atom:id>
+    <atom:title>Microsoft Security Advisory CVE-2026-111497 - .NET Brotli Decoder Out-of-bounds Write Vulnerability</atom:title>
+    <atom:published>2026-11-03T17:33:48Z</atom:published>
+    <atom:updated>2026-12-29T23:38:11Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-p3jp-9v83-76w9#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-p3jp-9v83-76w9" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Executive summary A buffer overflow vulnerability exists in the Brotli decompression library used by .NET. This vulnerability may allow an unauthenticated attacker to read or corrupt process memory. This could lead to information disclosure, denial of service, or elevation of privilege. ASP.NET Core and HttpClient do not automatically decompress Brotli data in their default configurations. Applications are exposed when they enable Brotli decompression or explicitly use Brotli decompression APIs to process attacker-controlled data, as described below. .NET Framework is not affected. ## Announcement Announcement for this issue can be found at https://github.com/dotnet/announcements/issues/494 ## CVSS Details - **Version:** 3.1 - **Severity:** High - **Score:** 8.1 - **Vector:** `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C` - **Weakness:** CWE-787 (Out-of-bounds Write) ## 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-p3jp-9v83-76w9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Privilege escalation" />
+    <atom:category term="Data exposure" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161290#findings</atom:id>
+    <atom:title>Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()</atom:title>
+    <atom:published>2026-12-29T23:36:24Z</atom:published>
+    <atom:updated>2026-12-29T23:37:18Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161290#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-g43v-85q5-vxpx" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose exclud
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-g43v-85q5-vxpx
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161288#findings</atom:id>
+    <atom:title>Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()</atom:title>
+    <atom:published>2026-12-29T23:35:34Z</atom:published>
+    <atom:updated>2026-12-29T23:35:37Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161288#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-v534-89xw-5wvm" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
+
+Summary: ### Summary `pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for `bank.example.com`. A name-constrained CA could therefore issue a certificate usable for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). A dNSName was treated as inside an excluded subtree only if it equals the base or ends with "." followed by the base. Host name matching (RFC 6125 section 6.4.3, as in Node.js `tls.checkServerIdentity()` and browsers) lets a wildcard in the left-most label match one label, so `*.example.com` and `ba*.example.com` are valid 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-v534-89xw-5wvm
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings</atom:id>
+    <atom:title>A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote</atom:title>
+    <atom:published>2026-10-22T14:17:37Z</atom:published>
+    <atom:updated>2026-12-29T23:35:15Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-111497#findings" type="text/html" />
+    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-111497" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream. Users need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-111497
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161291#findings</atom:id>
+    <atom:title>Forge: ASN.1 quadratic parsing time via BIT STRING decoding</atom:title>
+    <atom:published>2026-12-29T23:34:48Z</atom:published>
+    <atom:updated>2026-12-29T23:34:52Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161291#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-hvfg-x766-5wj9" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary `asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for over 13 seconds. The fix for GHSA-rhr8-3pm8-cq29 in 1.4.1 limited the depth of this decode but not its length. Fixed in node-forge 1.4.5. ### Details By default (`decodeBitStrings: true`), `asn1.fromDer()` in `lib/asn1.js` tries to decode the contents of every primitive BIT STRING whose unused-bits octet is 0 as ASN.1, and keeps the result only if it uses exactly the BIT STRING's contents. GHSA-rhr8-3pm8-cq29 (node-forge 1.4.1) made this decode respect `maxDepth` and decode only one level of BI
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hvfg-x766-5wj9
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161292#findings</atom:id>
+    <atom:title>Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys</atom:title>
+    <atom:published>2026-12-29T23:34:25Z</atom:published>
+    <atom:updated>2026-12-29T23:34:29Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161292#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6pgf-8pq2-6hv6" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary `pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000). ### Details Three places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound: - PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `&gt;= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is c
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6pgf-8pq2-6hv6
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Denial of service" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161304#findings</atom:id>
+    <atom:title>Forge: RSA public-key operations accept keys of any size</atom:title>
+    <atom:published>2026-12-29T23:30:19Z</atom:published>
+    <atom:updated>2026-12-29T23:30:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161304#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-fmgx-xj44-xhxr" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary RSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate with a 2048-bit modulus and a 65537-bit public exponent (11 KB) blocked the event loop for about 2 seconds, and larger keys for minutes. Fixed in node-forge 1.4.5, which applies OpenSSL's limits. ### Details Every RSA public-key operation in `lib/rsa.js` computes `x.modPow(e, n)` in pure JavaScript. The time grows linearly with the number of bits in the public exponent `e` and roughly quadratically with the size of the modulus `n`. Neither was limited: `pki.publicKeyFromAsn1()`, `pki.certificateFr
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-fmgx-xj44-xhxr
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-fqv4-87wh-p5jg#findings</atom:id>
+    <atom:title>blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)</atom:title>
+    <atom:published>2026-12-29T23:26:50Z</atom:published>
+    <atom:updated>2026-12-29T23:26:53Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-fqv4-87wh-p5jg#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-fqv4-87wh-p5jg" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary This advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder. Agent-controlled data reaches the decoder on two paths: - The OTLP ingestion routes `POST /api/otlp/v1/traces` and `POST /api/otlp/v1/logs` decompress protobuf request bodies (`Content-Type: application/x-protobuf`) according to the `Content-Encoding` header. When the header contains `br`, `internal/api/src/routes/otlp/convert.ts` passes the body to `brotliDecompressSync` from `node:zlib`. `/v1/traces` accepts an agent invocation token or deployment token, and `/v1/logs` accepts a deployment token. blink-server injects a non-expiring depl
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-fqv4-87wh-p5jg
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-jc59-wq3q-r794#findings</atom:id>
+    <atom:title>@coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)</atom:title>
+    <atom:published>2026-12-29T23:23:51Z</atom:published>
+    <atom:updated>2026-12-29T23:23:55Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-jc59-wq3q-r794#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-jc59-wq3q-r794" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Summary This advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths. **Request bodies.** `src/node/orpc/server.ts` registers `express.json()` and `express.urlencoded()` as global middleware ahead of authentication. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed through the Node.js Brotli decoder before Xum checks credentials. All three products run this server: `xum server` from npm, the Docker i
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-jc59-wq3q-r794
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Applications" />
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-gcvg-jpfh-4xm8#findings</atom:id>
+    <atom:title>code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)</atom:title>
+    <atom:published>2026-12-29T23:22:19Z</atom:published>
+    <atom:updated>2026-12-29T23:22:22Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-gcvg-jpfh-4xm8#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-gcvg-jpfh-4xm8" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ### Summary This advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder. code-server registers `express.json()` and `express.urlencoded()` as global middleware in `src/node/routes/index.ts`, and `express.json()` in `src/node/vscodeSocket.ts`. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br`, for example a `POST` to `/login`, is passed through the Node.js Brotli decoder before code-server checks whethe
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-gcvg-jpfh-4xm8
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Containers &amp; registries" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-x524-jrqf-vwq6#findings</atom:id>
+    <atom:title>Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)</atom:title>
+    <atom:published>2026-12-29T23:20:38Z</atom:published>
+    <atom:updated>2026-12-29T23:20:43Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-x524-jrqf-vwq6#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-x524-jrqf-vwq6" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL
+
+Summary: ### Impact Brotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution. Any code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected. Patching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety 
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-x524-jrqf-vwq6
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-663w-cv8g-jj2p#findings</atom:id>
+    <atom:title>Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)</atom:title>
+    <atom:published>2026-12-29T23:16:53Z</atom:published>
+    <atom:updated>2026-12-29T23:16:56Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-663w-cv8g-jj2p#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-663w-cv8g-jj2p" type="text/html" />
+    <atom:summary type="text">Severity: HIGH
+
+Summary: ### Summary Bun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources. Bun 1.4.4 updates brotli to 1.2.1, which contains the fix. This is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026. ### Details The bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0. These Bun APIs pass data to the decoder: - `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application c
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-663w-cv8g-jj2p
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2025-24016#findings</atom:id>
+    <atom:title>Wazuh server vulnerable to remote code execution</atom:title>
+    <atom:published>2025-04-22T16:53:39Z</atom:published>
+    <atom:updated>2026-12-29T23:11:12Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2025-24016#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-hcrc-79hj-m3qh" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9 (v3.1)
+
+Summary: ### Summary An unsafe deserialization vulnerability allows for remote code execution on Wazuh servers. The vulnerability can be triggered by anybody with API access (compromised dashboard or Wazuh servers in the cluster) or, in certain configurations, even by a compromised agent. ### Details DistributedAPI parameters are a serialized as JSON and deserialized using `as_wazuh_object` (in `framework/wazuh/core/cluster/common.py`). If an attacker manages to inject an unsanitized dictionary in DAPI request/response, they can forge an unhandled exception (`__unhandled_exc__`) to evaluate arbitrary python code. Using the server API, it quite easy to trigger. For example, using the `run_as` endpoint (implemented by `run_as_login` in `api/api/controllers/security_controller.py`): the `auth_context` argument is completely controlled by the attacker, and is forwarded to the master server to handle.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-hcrc-79hj-m3qh
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-45013#findings</atom:id>
+    <atom:title>Apostrophe has a Weak Password Recovery Mechanism for Forgotten Password and Improper Input Validation</atom:title>
+    <atom:published>2026-05-14T18:27:12Z</atom:published>
+    <atom:updated>2026-12-29T23:01:44Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-45013#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-gf43-24g3-5hw2" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
+
+Summary: ## Summary ApostropheCMS's password reset flow constructs the reset URL using `req.hostname`, which is derived directly from the attacker-controlled HTTP `Host` header when `apos.baseUrl` is not explicitly configured. An unauthenticated attacker who knows a victim's email address can send a crafted reset request that causes the application to email the victim a reset link pointing to the attacker's domain. When the victim clicks the link, the valid reset token is delivered to the attacker, enabling full account takeover. ## Affected Component `modules/@apostrophecms/login/index.js`  -  `resetRequest` route Precondition: `passwordReset: true` is set **and** `apos.baseUrl` is not configured. ## Vulnerability Details The `setPrefixUrls` middleware (i18n layer) builds `req.baseUrl` using `req.hostname`: ```js // Simplified from i18n middleware req.baseUrl = `${req.protocol}://${req.hostname}
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-gf43-24g3-5hw2
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Authentication &amp; authorization" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-61522#findings</atom:id>
+    <atom:title>cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based...</atom:title>
+    <atom:published>2026-12-29T21:18:49Z</atom:published>
+    <atom:updated>2026-12-29T21:32:52Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-61522#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-h2h5-762h-957c" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
+
+Summary: cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based Python sandbox that allows attackers who can submit code for execution to run arbitrary code on the host. The ctypes module is not blocked, so sandboxed code can call ctypes.CDLL(None) to load the main program's symbol table and invoke emscripten_run_script and related functions, which execute arbitrary JavaScript in the host Node.js process. The project is no longer maintained and the repository is archived.
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-h2h5-762h-957c
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-149385#findings</atom:id>
+    <atom:title>The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator...</atom:title>
+    <atom:published>2026-12-27T21:30:23Z</atom:published>
+    <atom:updated>2026-12-29T21:32:45Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-149385#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6hgp-296c-q35x" type="text/html" />
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
+
+Summary: The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator built destination blob names from source object names without rejecting `..` segments. Someone able to create objects in the source GCS or S3 bucket could make the operator write blobs outside the configured blob prefix, including into other containers the Azure connection can write to, when the operator ran. Users are advised to upgrade to apache-airflow-providers-microsoft-azure 15.6.0 or later.
+
+Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
+
+Original advisory: https://github.com/advisories/GHSA-6hgp-296c-q35x
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Cloud &amp; identity" />
+  </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162078#findings</atom:id>
     <atom:title>UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated</atom:title>
     <atom:published>2026-12-29T19:25:56Z</atom:published>
-    <atom:updated>2026-12-29T19:25:56Z</atom:updated>
+    <atom:updated>2026-12-29T21:32:35Z</atom:updated>
     <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162078#findings" type="text/html" />
     <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-162078" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.3
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
 
 Summary: UVdesk core-framework through 1.1.7 contains a path traversal vulnerability in TicketService::saveThreadEmailAttachments() that allows unauthenticated attackers to write files using unsanitized Microsoft 365 attachment names. Attackers can email a helpdesk mailbox with an attachment filename containing ../ sequences to write a PHP file into the web root for remote code execution.
 
@@ -32,10 +625,10 @@ Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings</atom:id>
     <atom:title>A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TF</atom:title>
     <atom:published>2018-11-15T19:29:00Z</atom:published>
-    <atom:updated>2026-12-29T19:19:06Z</atom:updated>
+    <atom:updated>2026-12-29T21:31:55Z</atom:updated>
     <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2018-8529#findings" type="text/html" />
     <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2018-8529" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
+    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.0)
 
 Summary: A remote code execution vulnerability exists when Team Foundation Server (TFS) does not enable basic authorization on the communication between the TFS and Search services. Without basic authorization, an attacker could run certain commands on the Search service. The security update addresses the vulnerability by ensuring that Team Foundation Server enables basic authorization.
 
@@ -46,6 +639,81 @@ Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2018-8529
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Servers &amp; infrastructure" />
     <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-9147#findings</atom:id>
+    <atom:title>Uproot: Code Injection via TStreamerInfo Metadata</atom:title>
+    <atom:published>2026-12-29T20:59:43Z</atom:published>
+    <atom:updated>2026-12-29T20:59:46Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-9147#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-6946-mq52-g438" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`. An attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot. ## Impact Arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths. ## Patches Uproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch. Users of packages that depend on Uproot, such as Coffea, should update Uproot too. ## References - http
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-6946-mq52-g438
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=GHSA-98vv-9pqj-g87v#findings</atom:id>
+    <atom:title>Duplicate Advisory: Code Injection via TStreamerInfo Metadata</atom:title>
+    <atom:published>2026-07-18T15:31:48Z</atom:published>
+    <atom:updated>2026-12-29T20:58:25Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=GHSA-98vv-9pqj-g87v#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-98vv-9pqj-g87v" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.8 (v3.1)
+
+Summary: ### Duplicate Advisory This advisory has been withdrawn because it is a duplicate of GHSA-6946-mq52-g438. This link is maintained to preserve external references. ### Original Description uproot dynamically generates Python class source code from ROOT TStreamerInfo records in a file and compiles it at runtime. Some file-controlled streamer metadata fields (for example, streamer element names) are interpolated into the generated Python source without safe quoting via repr() or the !r format specifier. An attacker who can supply a crafted ROOT file can place Python expression-breaking content into a streamer metadata field. When uproot generates and invokes the corresponding reader method, the injected Python expression is evaluated in the context of the process opening the file, resulting in arbitrary Python code execution in applications that open or process attacker-controlled ROOT file
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-98vv-9pqj-g87v
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Remote code execution" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162048#findings</atom:id>
+    <atom:title>node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process</atom:title>
+    <atom:published>2026-12-29T20:14:48Z</atom:published>
+    <atom:updated>2026-12-29T20:14:51Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162048#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-qxp6-2fh7-hvwj" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
+
+Summary: ### Summary In `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`. ### Where - `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92) - `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-qxp6-2fh7-hvwj
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
+    <atom:category term="Servers &amp; infrastructure" />
+  </atom:entry>
+  <atom:entry>
+    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-162092#findings</atom:id>
+    <atom:title>node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory</atom:title>
+    <atom:published>2026-12-29T20:03:27Z</atom:published>
+    <atom:updated>2026-12-29T20:03:29Z</atom:updated>
+    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-162092#findings" type="text/html" />
+    <atom:link rel="related" href="https://github.com/advisories/GHSA-q6pp-gp3x-fc7h" type="text/html" />
+    <atom:summary type="text">Severity: HIGH / CVSS 7.1 (v3.1)
+
+Summary: ## Summary In tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys. ## Cause `concat()` handles the single-part case with `parts[0].slice()`, under the comment "Copy the parts into one new array": https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3 That's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers: https://gith
+
+Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
+
+Original advisory: https://github.com/advisories/GHSA-q6pp-gp3x-fc7h
+
+Watchlist match only. Local exposure has not been assessed.</atom:summary>
+    <atom:category term="Libraries &amp; dependencies" />
   </atom:entry>
   <atom:entry>
     <atom:id>https://apps.massol.me/security-radar/?q=CVE-2019-0813#findings</atom:id>
@@ -288,661 +956,5 @@ Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
 
 Watchlist match only. Local exposure has not been assessed.</atom:summary>
     <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:12Z</atom:published>
-    <atom:updated>2026-12-29T02:24:17Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133383#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133383" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133383
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:12Z</atom:published>
-    <atom:updated>2026-12-29T02:24:17Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133382#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133382" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133382
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:22:11Z</atom:published>
-    <atom:updated>2026-12-29T02:24:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-133381#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133381" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.9
-
-Summary: Heap-based buffer overflow in SQL Server allows an authorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133381
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings</atom:id>
-    <atom:title>Validator has remote code execution in the checker service through request-supplied schemas</atom:title>
-    <atom:published>2026-12-28T20:30:37Z</atom:published>
-    <atom:updated>2026-12-29T00:00:00Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161211#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: ### Impact When the checker runs as a web service  -  `nu.validator.servlet.Main`, `vnu.war`, or the Docker image  -  an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled  -  so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Sa
-
-Suggested next step: Review the vendor advisory promptly. Check relevant installed product versions and follow the vendor's mitigation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-h42g-x9f9-rgvr
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-159117#findings</atom:id>
-    <atom:title>Forge: Host name check of forge.http ignores the names in subjectAltName</atom:title>
-    <atom:published>2026-12-28T21:48:26Z</atom:published>
-    <atom:updated>2026-12-28T21:48:28Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-159117#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-9qhm-wq3j-j774" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
-
-Summary: ### Summary The default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0. ### Details Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. `pki.verifyCertificateChain()` follows this rule, like OpenSSL. The default `verify` callback of `forge.http.createClient()`, which `forge.xhr` uses too, didn't. A certificate with the CN `victim.example` and the DNS name `x.attacker.example`, issued by a CA that is constrained to `x.attacker.example`, was valid and accepted for `https://victim.example`. The `forge.tls` client example in the README had the same check. Applications that copied it are affected in the same way. With the fix, the host is
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9qhm-wq3j-j774
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161164#findings</atom:id>
-    <atom:title>Forge: Certificates can be changed without invalidating their signature through a misplaced "=" in base64 data</atom:title>
-    <atom:published>2026-12-28T21:29:37Z</atom:published>
-    <atom:updated>2026-12-28T21:29:39Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161164#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.4 (v3.1)
-
-Summary: ### Summary `util.decode64()` decoded a misplaced "=" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. ### Details `util.decode64()`, which is also used for PEM, didn't check for a "=" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character. If a certificate has an explicit `cA` value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. `pki.verifyCertificateChain()` then accepted certificates that were issued with the key of that certificate. The modulus of a pub
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-q5xr-2c22-5qfr
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2022-37454#findings</atom:id>
-    <atom:title>The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute a</atom:title>
-    <atom:published>2022-10-21T06:15:09Z</atom:published>
-    <atom:updated>2026-12-28T21:18:05Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2022-37454#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2022-37454" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2022-37454
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-105643#findings</atom:id>
-    <atom:title>Ghost: Stored XSS via Embed Card Previews</atom:title>
-    <atom:published>2026-10-07T20:43:05Z</atom:published>
-    <atom:updated>2026-12-28T21:14:45Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-105643#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-69qc-f5m6-889c" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.3 (v3.1)
-
-Summary: ### Impact Embed cards in the Ghost editor could be used to bypass the fix for GHSA-8vhf-xxpj-4qrg. Any staff user, including Contributors, could store scripts in post content that ran when another staff user opened the post in the editor, possibly resulting in compromise of that user's admin session. Self-hosted sites should leave the new `security.embedPreviewUrl` config option at its default. ### Vulnerable versions This vulnerability is present in Ghost from v6.34.0 up to v6.65.0. ### Patches v6.67.0 contains a fix for this issue. ### How to update For self-hosters using Docker, find [Docker's official Ghost image here](https://hub.docker.com/_/ghost). Updating a Docker-based Ghost instance [is documented here](https://docs.ghost.org/install/docker#updating-ghost). If your Ghost is a Ghost-CLI install see our documentation on [updating it to the latest version here](https://docs.ghos
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-69qc-f5m6-889c
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-105642#findings</atom:id>
-    <atom:title>Ghost: Remote Code Execution via Bookmark Card Images</atom:title>
-    <atom:published>2026-10-07T20:43:08Z</atom:published>
-    <atom:updated>2026-12-28T21:10:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-105642#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-788w-68h3-cvxp" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Impact An image processing library bundled with Ghost contained a vulnerability in its SVG handling. Any staff user, including Contributors, could create a bookmark card for an attacker-controlled website, resulting in arbitrary commands being run on the Ghost server. ### Vulnerable versions This vulnerability is present in Ghost from v6.56.0 up to v6.65.0. ### Patches v6.67.0 contains a fix for this issue. ### How to update For self-hosters using Docker, find [Docker's official Ghost image here](https://hub.docker.com/_/ghost). Updating a Docker-based Ghost instance [is documented here](https://docs.ghost.org/install/docker#updating-ghost). If your Ghost is a Ghost-CLI install see our documentation on [updating it to the latest version here](https://docs.ghost.org/update). ### References We thank [Rafael B.](https://github.com/rafabd1) for disclosing this vulnerability responsibly. 
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-788w-68h3-cvxp
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-122186#findings</atom:id>
-    <atom:title>Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft...</atom:title>
-    <atom:published>2026-12-17T23:18:24Z</atom:published>
-    <atom:updated>2026-12-28T20:48:57Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-122186#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6h4m-7fc9-6737" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-6h4m-7fc9-6737
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161183#findings</atom:id>
-    <atom:title>Tapflow: Unauthenticated relay crash from a truncated multipart upload</atom:title>
-    <atom:published>2026-12-28T19:09:33Z</atom:published>
-    <atom:updated>2026-12-28T19:09:36Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161183#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-9q7f-p82q-6r7x" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary A client that can reach the relay port can stop the relay process without signing in, ending every session on it. ### Impact Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an `'error'` event with no listener into an uncaught exception. The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication. The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated. The `tapflow` CLI runs this relay (`tapflow start`, `tapflow re
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-9q7f-p82q-6r7x
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161175#findings</atom:id>
-    <atom:title>python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match</atom:title>
-    <atom:published>2026-12-28T19:07:13Z</atom:published>
-    <atom:updated>2026-12-28T19:07:16Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161175#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-x376-cmxx-85c7" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Vendor advisory **Fixed in python-arango-async 1.2.4.** Affected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4). ### Details `StandardCollection._build_filter_conditions` in `arangoasync/collection.py` writes each key of the caller's `filters` dict into the AQL query text: ```python for k, v in filters.items(): field = k if "." in k else f"`{k}`" conditions.append(f"doc.{field} == {self.serializer.dumps(v)}") ``` A backtick inside a key closes the quoted identifier, and the rest of the key is parsed as AQL. An application that passes untrusted input as a filter field name lets that input rewrite the `FILTER`, which can return every document of the collection (`find`) or update, replace or delete every document (`update_match`, `replace_match`, `delete_match`) with the permissions
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-x376-cmxx-85c7
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-161176#findings</atom:id>
-    <atom:title>Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit</atom:title>
-    <atom:published>2026-12-28T18:43:56Z</atom:published>
-    <atom:updated>2026-12-28T18:43:59Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-161176#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3rhv-q43w-vpjg" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Summary POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding. ### Details `RelayServer.registerRoutes()` maps the login route to `handleLogin()` (`packages/relay/src/RelayServer.ts:563`). `handleLogin()` calls `readJson()` before checking credentials or consulting the login rate limiter (`packages/relay/src/api/auth.ts:21-31`). `readJson()` calls `readBody()` (`packages/relay/src/router.ts:79-82`). `readBody()` stores every request chunk in an array and calls `Buffer.concat()` when the request ends, without enforcing a byte limit (`packages/relay/src/router.ts:70-77`). The existing `readBodyLimited()` is not used by `readJson()` (`packages/relay/src/router.ts:88-102`). An
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3rhv-q43w-vpjg
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160691#findings</atom:id>
-    <atom:title>Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token...</atom:title>
-    <atom:published>2026-12-28T06:30:23Z</atom:published>
-    <atom:updated>2026-12-28T06:30:31Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160691#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-957f-2wqc-2434" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9 (v3.1)
-
-Summary: Geode Server (geode-sdk/server) 0.39.2 before 0.61.2 treats a GitHub app installation token scoped to a single repository, including a GitHub Actions GITHUB_TOKEN, as proof of the repository owner's identity when the POST /v1/login/github/token endpoint cannot determine a user from the submitted token. A remote attacker who can run a GitHub Actions workflow in any repository owned by the victim (for example, as a collaborator or as a contributor whose pull requests trigger workflows), or who obtains a leaked token for such a repository, can exchange the token for a Geode authentication token and take over the repository owner's Geode account. For repositories owned by an organization, the attacker gains access to the organization's Geode account, which is created if it does not exist.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-957f-2wqc-2434
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160651#findings</atom:id>
-    <atom:title>sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml...</atom:title>
-    <atom:published>2026-12-28T02:19:19Z</atom:published>
-    <atom:updated>2026-12-28T03:30:42Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160651#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-6mh2-7xhm-63ch" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: sshpiper before 1.6.4 contains an authentication bypass vulnerability in the kubernetes and yaml plugins, whose TestPassword() functions return true without configured htpasswd or authorized_keys. Unauthenticated remote attackers connecting with a matching username can log in with any password and reach upstream hosts or pods using stored keys, secrets or pods/exec access.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-6mh2-7xhm-63ch
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-    <atom:category term="Authentication &amp; authorization" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-142658#findings</atom:id>
-    <atom:title>Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:23:19Z</atom:published>
-    <atom:updated>2026-12-27T03:24:23Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-142658#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-142658" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: Improper input validation in Microsoft PowerShell allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-142658
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160222#findings</atom:id>
-    <atom:title>Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows...</atom:title>
-    <atom:published>2026-12-26T14:19:10Z</atom:published>
-    <atom:updated>2026-12-26T15:31:42Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160222#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-pjx3-wwpg-vwg8" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: Kotori through 0.29.1 contains an eval injection vulnerability in get_timedelta() that allows unauthenticated attackers to execute Python by supplying non-date from or to query parameters. Attackers can send crafted values to the HTTP export data endpoint, or the PNG plot theme parameter, to run arbitrary Python as the Kotori service user.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-pjx3-wwpg-vwg8
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160205#findings</atom:id>
-    <atom:title>dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch...</atom:title>
-    <atom:published>2026-12-26T13:18:02Z</atom:published>
-    <atom:updated>2026-12-26T15:31:36Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160205#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-jgfw-wrhx-6v5m" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: dots.ocr through commit 36d7248 contains a code injection vulnerability in demo/demo_gradio_batch.py that allows unauthenticated attackers to run Python via the advanced script panel passed to exec(). Attackers reaching the 0.0.0.0-bound Gradio demo can abuse the exposed Path class and object introspection to escape _safe_builtins() and execute code as the demo user.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-jgfw-wrhx-6v5m
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-160131#findings</atom:id>
-    <atom:title>@smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute comm</atom:title>
-    <atom:published>2026-12-26T04:18:14Z</atom:published>
-    <atom:updated>2026-12-26T06:30:34Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-160131#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160131" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: @smenikdov/libreoffice-convert before 1.0.6 contains an OS command injection vulnerability in convertWordFiles() that allows attackers to execute commands via unquoted outputDir and weakly validated extOutput arguments. Attackers who influence the output directory or format can inject shell metacharacters such as semicolons into the soffice command run by execSync(), executing commands as the Node.js process.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-160131
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-150061#findings</atom:id>
-    <atom:title>Haivision (Aviwest) Streamhub before 4.4.9 allows remote command execution. Poor neutralization...</atom:title>
-    <atom:published>2026-12-26T00:31:08Z</atom:published>
-    <atom:updated>2026-12-26T00:31:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-150061#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-7qc9-c93x-vp93" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Haivision (Aviwest) Streamhub before 4.4.9 allows remote command execution. Poor neutralization/sanitization of an input value allows an authenticated user to remotely execute a Linux command under specific circumstances when updating the Samba/FTP password. This allows for the remote execution of any command on the system with administrator privileges.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-7qc9-c93x-vp93
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2020-37295#findings</atom:id>
-    <atom:title>node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function...</atom:title>
-    <atom:published>2026-12-24T14:19:32Z</atom:published>
-    <atom:updated>2026-12-24T15:31:32Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2020-37295#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-87wm-3p36-4xcw" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: node-git-lib through 1.6.0 contains an OS command injection vulnerability in the add() function in git.js that concatenates the files argument into a git add command. Attackers who control the value passed to add() can inject shell metacharacters such as semicolons to execute operating system commands with Node.js process privileges.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-87wm-3p36-4xcw
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings</atom:id>
-    <atom:title>Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:20:56Z</atom:published>
-    <atom:updated>2026-12-23T22:26:52Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128008#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128008" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: Out-of-bounds read in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128008
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings</atom:id>
-    <atom:title>Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.</atom:title>
-    <atom:published>2026-12-08T18:20:56Z</atom:published>
-    <atom:updated>2026-12-23T22:23:50Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-128142#findings" type="text/html" />
-    <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-128142" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8
-
-Summary: Heap-based buffer overflow in Windows Internet Information Services allows an unauthorized attacker to execute code over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-128142
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings</atom:id>
-    <atom:title>openapi-typescript-codegen generates executable JavaScript from unescaped OpenAPI strings</atom:title>
-    <atom:published>2026-10-10T15:30:23Z</atom:published>
-    <atom:updated>2026-12-23T19:21:13Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-108551#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3pr5-x7xf-mg4g" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: openapi-typescript-codegen through 0.31.0 contains a code injection vulnerability that allows attackers controlling an OpenAPI document to inject JavaScript by supplying unescaped values interpolated into single-quoted string literals. Attackers can embed a single quote in path keys, parameter names, servers[0].url, or info.version to execute arbitrary JavaScript when generated clients are imported or service methods called.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3pr5-x7xf-mg4g
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings</atom:id>
-    <atom:title>Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z...</atom:title>
-    <atom:published>2026-12-21T21:34:06Z</atom:published>
-    <atom:updated>2026-12-23T18:31:49Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-70625#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3pqf-3m4r-2mp8" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 8.1 (v3.1)
-
-Summary: Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuration that allows unauthenticated remote attackers to forge valid authentication tokens. When neither BACKEND_JWT_SECRET nor SECRET_KEY is set, the backend signs and verifies JWTs with a built-in secret that is published in the project's public source code, and the instance starts with only a log warning. The vendor's standalone Docker example ships with SECRET_KEY commented out. An attacker who knows a valid user ID or base ID can sign a token with the public secret to impersonate that user, including an instance administrator, or to obtain owner permissions on that base, allowing them to read, modify, and delete its data.
-
-Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
-
-Original advisory: https://github.com/advisories/GHSA-3pqf-3m4r-2mp8
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Containers &amp; registries" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-158912#findings</atom:id>
-    <atom:title>A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified...</atom:title>
-    <atom:published>2026-12-23T18:31:23Z</atom:published>
-    <atom:updated>2026-12-23T18:31:29Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-158912#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-4m7g-4gh8-x86j" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 10 (v3.1)
-
-Summary: A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4m7g-4gh8-x86j
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings</atom:id>
-    <atom:title>Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized...</atom:title>
-    <atom:published>2026-12-10T22:20:31Z</atom:published>
-    <atom:updated>2026-12-23T17:34:35Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-139933#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-g264-53f7-q3gv" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-g264-53f7-q3gv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Unclassified" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2023-28434#findings</atom:id>
-    <atom:title>MinIO: Privilege Escalation on Linux/MacOS</atom:title>
-    <atom:published>2023-09-05T15:45:10Z</atom:published>
-    <atom:updated>2026-12-23T16:05:14Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2023-28434#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-2pxw-r47w-4p8c" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.8 (v3.1)
-
-Summary: ### Impact An attacker can use crafted requests to bypass metadata bucket name checking and put an object into any bucket while processing `PostPolicyBucket`. To carry out this attack, the attacker requires credentials with `arn:aws:s3:::*` permission, as well as enabled Console API access. ### Patches ``` commit 67f4ba154a27a1b06e48bfabda38355a010dfca5 Author: Aditya Manthramurthy &lt;donatello@users.noreply.github.com&gt; Date: Sun Mar 19 21:15:20 2023 -0700 fix: post policy request security bypass (#16849) ``` ### Workarounds Browser API access must be enabled turning off `MINIO_BROWSER=off` allows for this workaround. ### References The vulnerable code: ```go // minio/cmd/generic-handlers.go func setRequestValidityHandler(h http.Handler) http.Handler { return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { // ... // For all other requests reject access to reserved buckets b
-
-Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
-
-Original advisory: https://github.com/advisories/GHSA-2pxw-r47w-4p8c
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Applications" />
-    <atom:category term="Servers &amp; infrastructure" />
-    <atom:category term="Cloud &amp; identity" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-32274#findings</atom:id>
-    <atom:title>Black: Arbitrary file writes from unsanitized user input in cache file name</atom:title>
-    <atom:published>2026-03-12T18:33:10Z</atom:published>
-    <atom:updated>2026-12-23T15:53:55Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-32274#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3936-cmfr-pm3m" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: ### Impact Black writes a cache file, the name of which is computed from various formatting options. The value of the `--python-cell-magics` option was placed in the filename without sanitization, which allowed an attacker who controls the value of this argument to write cache files to arbitrary file system locations. ### Patches Fixed in Black 26.3.1. ### Workarounds Do not allow untrusted user input into the value of the `--python-cell-magics` option.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3936-cmfr-pm3m
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-124078#findings</atom:id>
-    <atom:title>plist has uncontrolled recursion in its binary property-list parser</atom:title>
-    <atom:published>2026-11-06T21:31:32Z</atom:published>
-    <atom:updated>2026-12-23T15:33:47Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-124078#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-rwwr-mcmf-whxp" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.5 (v3.1)
-
-Summary: plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-rwwr-mcmf-whxp
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Denial of service" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-158897#findings</atom:id>
-    <atom:title>tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows...</atom:title>
-    <atom:published>2026-12-23T15:18:57Z</atom:published>
-    <atom:updated>2026-12-23T15:31:57Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-158897#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-p9q3-q7rc-wpf3" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec_module on the host.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-p9q3-q7rc-wpf3
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-14284#findings</atom:id>
-    <atom:title>A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code...</atom:title>
-    <atom:published>2026-12-23T15:31:21Z</atom:published>
-    <atom:updated>2026-12-23T15:31:30Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-14284#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-fj6w-wwgj-m732" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.0)
-
-Summary: A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the 'module' key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True).
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-fj6w-wwgj-m732
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="AI &amp; ML tooling" />
-    <atom:category term="Remote code execution" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-146269#findings</atom:id>
-    <atom:title>In the Linux kernel, the following vulnerability has been resolved:
-
-smb: client: don't use...</atom:title>
-    <atom:published>2026-12-22T15:32:53Z</atom:published>
-    <atom:updated>2026-12-23T06:32:21Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-146269#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-3gw3-769r-76wv" type="text/html" />
-    <atom:summary type="text">Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: In the Linux kernel, the following vulnerability has been resolved: smb: client: don't use server-&gt;smbd_conn without a reference or lock smbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show() used server-&gt;smbd_conn without any locking, while cifs_abort_connection() can destroy it via smbd_destroy() at any time, which frees the smbd_connection and releases the smbdirect socket. smbd_register_mr() now uses the new smbd_get_socket() and smbd_put_socket(), which take and drop a reference on the socket of server-&gt;smbd_conn under server-&gt;srv_lock via smbdirect_socket_get() and smbdirect_socket_put(). Once the connection is destroyed, the socket is no longer connected, so smbdirect_connection_register_mr_io() fails gracefully. A registered mr has its own reference counting. smbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it holds server-&gt;srv_lock instead, which pr
-
-Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
-
-Original advisory: https://github.com/advisories/GHSA-3gw3-769r-76wv
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Servers &amp; infrastructure" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-19594#findings</atom:id>
-    <atom:title>Snowflake Python API vulnerable to confused-deputy privilege escalation through path traversal and HTTP parameter pollution</atom:title>
-    <atom:published>2026-08-12T06:30:51Z</atom:published>
-    <atom:updated>2026-12-22T22:50:57Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-19594#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-qfpg-v669-8p3h" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 8.1 (v3.1)
-
-Summary: Insufficient input sanitization in Snowflake Python API (`snowflake.core`) versions prior to 1.13.0 allowed confused-deputy privilege escalation through two related weaknesses: path traversal (CWE-22) via unencoded `..` identifier path segments, and HTTP parameter pollution (CWE-141) via unencoded `&amp;`/`#`/`=` characters in query string values. An attacker with access to a downstream application built on snowflake.core could exploit the path traversal by supplying `..` as an object name, causing `snowflake.core` to issue REST requests against a parent resource or exploit the parameter pollution by injecting `&amp;`/`#`/`=` into a free-form name field to override constraints on swap, clone, or rename operations  -  all executed under the application's privileged session. Successful exploitation requires the attacker to control an identifier or object-name string in an application built on snow
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-qfpg-v669-8p3h
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
-    <atom:category term="Privilege escalation" />
-  </atom:entry>
-  <atom:entry>
-    <atom:id>https://apps.massol.me/security-radar/?q=CVE-2026-59261#findings</atom:id>
-    <atom:title>OpenClaw : Workspace dotenv files could override provider credentials</atom:title>
-    <atom:published>2026-12-22T22:46:54Z</atom:published>
-    <atom:updated>2026-12-22T22:46:57Z</atom:updated>
-    <atom:link rel="alternate" href="https://apps.massol.me/security-radar/?q=CVE-2026-59261#findings" type="text/html" />
-    <atom:link rel="related" href="https://github.com/advisories/GHSA-4pqj-3c56-5fqq" type="text/html" />
-    <atom:summary type="text">Severity: HIGH / CVSS 7.1 (v3.1)
-
-Summary: ### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. ### Impact When the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path. ### Patched Versions The first stable patched version is `2026.5.28`. ### Mitigations Upgrade to 
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-4pqj-3c56-5fqq
-
-Watchlist match only. Local exposure has not been assessed.</atom:summary>
-    <atom:category term="Libraries &amp; dependencies" />
   </atom:entry>
 </atom:feed>
