@@ -7,7 +7,41 @@
     <language>en</language>
     <ttl>360</ttl>
     <atom:link href="https://apps.massol.me/security-radar/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 31 Dec 2026 04:12:04 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:21:12 GMT</lastBuildDate>
+    <item>
+      <title>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-133386#findings</guid>
+      <pubDate>Tue, 08 Dec 2026 18:22:12 GMT</pubDate>
+      <description>Severity: CRITICAL / CVSS 9.8
+
+Summary: Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.
+
+Suggested next step: Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.
+
+Original advisory: https://nvd.nist.gov/vuln/detail/CVE-2026-133386
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Servers &amp; infrastructure</category>
+      <atom:link rel="related" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133386" type="text/html" />
+    </item>
+    <item>
+      <title>OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright...</title>
+      <link>https://apps.massol.me/security-radar/?q=CVE-2026-162918#findings</link>
+      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-162918#findings</guid>
+      <pubDate>Thu, 31 Dec 2026 06:30:37 GMT</pubDate>
+      <description>Severity: CRITICAL
+
+Summary: OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright/artisan, /playwright/query, /playwright/select and /playwright/user) without any authentication or authorization check. The controller only verifies that ENVIRONMENT is "development" or "testing" (or that demo mode is enabled), so any remote unauthenticated attacker who can reach an instance running in such a configuration - which includes the project's Docker deployment, where CI_ENV is set to development - can invoke arbitrary Laravel Artisan commands and execute arbitrary SQL statements, including writes, against the application database. This permits disclosure and modification of all stored data (for example, user password hashes, the application key, SMTP credentials, and third-party API tokens) and execution of destructive commands such as migrate:fresh or db:wipe, resulting in a complete 
+
+Suggested next step: Check affected registry or container software versions against the vendor advisory and its recommended mitigations.
+
+Original advisory: https://github.com/advisories/GHSA-8v62-6wcm-w2qm
+
+Watchlist match only. Local exposure has not been assessed.</description>
+      <category>Containers &amp; registries</category>
+      <atom:link rel="related" href="https://github.com/advisories/GHSA-8v62-6wcm-w2qm" type="text/html" />
+    </item>
     <item>
       <title>Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()</title>
       <link>https://apps.massol.me/security-radar/?q=CVE-2026-161290#findings</link>
@@ -878,40 +912,6 @@ Watchlist match only. Local exposure has not been assessed.</description>
       <category>Libraries &amp; dependencies</category>
       <category>Authentication &amp; authorization</category>
       <atom:link rel="related" href="https://github.com/advisories/GHSA-gf43-24g3-5hw2" type="text/html" />
-    </item>
-    <item>
-      <title>cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-61522#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-61522#findings</guid>
-      <pubDate>Tue, 29 Dec 2026 21:18:49 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.8 (v3.1)
-
-Summary: cohere-terrarium through 1.0.1 contains a sandbox escape vulnerability in its Pyodide-based Python sandbox that allows attackers who can submit code for execution to run arbitrary code on the host. The ctypes module is not blocked, so sandboxed code can call ctypes.CDLL(None) to load the main program's symbol table and invoke emscripten_run_script and related functions, which execute arbitrary JavaScript in the host Node.js process. The project is no longer maintained and the repository is archived.
-
-Suggested next step: Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.
-
-Original advisory: https://github.com/advisories/GHSA-h2h5-762h-957c
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Libraries &amp; dependencies</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-h2h5-762h-957c" type="text/html" />
-    </item>
-    <item>
-      <title>The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator...</title>
-      <link>https://apps.massol.me/security-radar/?q=CVE-2026-149385#findings</link>
-      <guid isPermaLink="true">https://apps.massol.me/security-radar/?q=CVE-2026-149385#findings</guid>
-      <pubDate>Sun, 27 Dec 2026 21:30:23 GMT</pubDate>
-      <description>Severity: CRITICAL / CVSS 9.1 (v3.1)
-
-Summary: The Microsoft Azure provider's GCSToAzureBlobStorageOperator and S3ToAzureBlobStorageOperator built destination blob names from source object names without rejecting `..` segments. Someone able to create objects in the source GCS or S3 bucket could make the operator write blobs outside the configured blob prefix, including into other containers the Azure connection can write to, when the operator ran. Users are advised to upgrade to apache-airflow-providers-microsoft-azure 15.6.0 or later.
-
-Suggested next step: Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.
-
-Original advisory: https://github.com/advisories/GHSA-6hgp-296c-q35x
-
-Watchlist match only. Local exposure has not been assessed.</description>
-      <category>Cloud &amp; identity</category>
-      <atom:link rel="related" href="https://github.com/advisories/GHSA-6hgp-296c-q35x" type="text/html" />
     </item>
   </channel>
 </rss>
