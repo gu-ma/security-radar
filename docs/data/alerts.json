@@ -1,128 +1,222 @@
 {
   "alerts": [
     {
-      "affected": [],
+      "affected": [
+        "js-yaml"
+      ],
       "aliases": [
-        "CVE-2026-157741",
-        "GHSA-pwhp-6gv7-2656"
+        "CVE-2026-162278",
+        "GHSA-2xrw-5p2q-h55j"
       ],
-      "attention_score": 75,
+      "attention_score": 55,
       "categories": [
-        "infrastructure"
+        "dependencies"
       ],
-      "cvss": 9.8,
+      "cvss": 7.5,
       "cvss_version": "3.1",
-      "ecosystems": [],
+      "ecosystems": [
+        "npm"
+      ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-30T19:32:40Z",
-      "id": "CVE-2026-157741",
-      "last_seen": "2026-12-30T19:32:40Z",
+      "first_seen": "2026-12-31T06:22:46Z",
+      "id": "CVE-2026-162278",
+      "last_seen": "2026-12-31T06:22:46Z",
       "matched_topics": [
-        "Linux"
+        "npm"
       ],
-      "modified": "2026-12-30T15:31:52Z",
+      "modified": "2026-12-30T21:02:40Z",
       "priority": "review",
-      "published": "2026-12-29T12:19:10.943",
+      "published": "2026-12-30T21:02:36Z",
       "security_topics": [],
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-pwhp-6gv7-2656"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741"
+          "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j"
         }
       ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the new skb, 320 bytes on x86_64, its flags, frag list and destructor_arg included. With 2K chunks, no UMEM headroom and the default MTU, a 1514 byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048, and the sender controls the first 48 bytes. The copies of the head and the fragments also round the length up to 16 bytes, and read and write past the data, with 4K chunks past the end of the page. Size the head from the data, and copy the exact length. Heads la",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nxdp: Size zero-copy skbs...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: xdp: Size zero-copy skbs from the data, not the frame size xdp_build_skb_from_zc() gives the skb head the frame size of the XSk buffer, with the skb shared info at its end. Only multi-buffer pools reserve tailroom, so a device may fill a single-buffer XSk frame to its end. Packet data then overwrites the whole shared info of the new skb, 320 bytes on x86_64, its flags, frag list and destructor_arg included. With 2K chunks, no UMEM headroom and the default MTU, a 1514 byte frame that XDP passes on ice, idpf or gve needs 256 + 1514 + 320 = 2090 bytes and gets 2048, and the sender controls the first 48 bytes. The copies of the head and the fragments also round the length up to 16 bytes, and read and write past the data, with 4K chunks past the end of the page. Size the head from the data, and copy the exact length. Heads la"
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Summary Unbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existing guard only rejects *nested* arrays, not repeated alias references inside a flat array. - **Affected (default configuration):** js-yaml 3.x (latest 3.14.0, via `safeLoad`) and 4.x (latest 4.3.2, via `load`) Measured with the one-command PoC package (3 consecutive green runs): js-yaml 4.3.2 load() retains a 3.4 GB heap from a 972 KB document (>3,500x amplification); 3.14.0 safeLoad() 1.38 GB from 480 KB. A 1.2 MB input against a 512 MB heap cap kills the process with V8 'FATAL ERROR: JavaScript heap out of memory' (exit 134) - uncatchable by try/catch, so a service cannot convert it into a han",
+      "title": "js-yaml: Uncontrolled Resource Consumption",
+      "why_it_matters": "### Summary Unbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existing guard only rejects *nested* arrays, not repeated alias references inside a flat array. - **Affected (default configuration):** js-yaml 3.x (latest 3.14.0, via `safeLoad`) and 4.x (latest 4.3.2, via `load`) Measured with the one-command PoC package (3 consecutive green runs): js-yaml 4.3.2 load() retains a 3.4 GB heap from a 972 KB document (>3,500x amplification); 3.14.0 safeLoad() 1.38 GB from 480 KB. A 1.2 MB input against a 512 MB heap cap kills the process with V8 'FATAL ERROR: JavaScript heap out of memory' (exit 134) - uncatchable by try/catch, so a service cannot convert it into a han"
     },
     {
-      "affected": [],
+      "affected": [
+        "ws"
+      ],
       "aliases": [
-        "CVE-2026-157840",
-        "GHSA-gpqf-76j3-2jr8"
+        "CVE-2026-162253",
+        "GHSA-rx28-c24h-x234"
       ],
-      "attention_score": 75,
+      "attention_score": 55,
       "categories": [
-        "infrastructure"
+        "dependencies"
       ],
-      "cvss": 9.8,
+      "cvss": 7.5,
       "cvss_version": "3.1",
-      "ecosystems": [],
+      "ecosystems": [
+        "npm"
+      ],
       "exploited": false,
       "exposure": "not assessed",
-      "first_seen": "2026-12-30T19:32:40Z",
-      "id": "CVE-2026-157840",
-      "last_seen": "2026-12-30T19:32:40Z",
+      "first_seen": "2026-12-31T06:22:46Z",
+      "id": "CVE-2026-162253",
+      "last_seen": "2026-12-31T06:22:46Z",
       "matched_topics": [
-        "Linux"
+        "npm"
       ],
-      "modified": "2026-12-30T15:32:03Z",
+      "modified": "2026-12-30T21:10:54Z",
       "priority": "review",
-      "published": "2026-12-29T12:19:22.647",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-gpqf-76j3-2jr8"
-        },
-        {
-          "name": "NIST NVD",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157840"
-        }
-      ],
-      "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-      "summary": "In the Linux kernel, the following vulnerability has been resolved: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4 tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder (127.0.0.6) in those fields, which a remote sender can write in the quoted header, and a UDP socket bound to :: is found by port alone. The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed caches an IPv4 route in it, which the next IPv6 transmit reads as an rt6_info, 32 bytes past the end of the rtable: BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020 Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239 A destination unreachable aborts a pending IPv6 handshake, and ipv4_sk_update_pmtu() reads a cached rt6_info as an rtab",
-      "title": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for...",
-      "why_it_matters": "In the Linux kernel, the following vulnerability has been resolved: ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4 tcp_v4_err() and udp_err() look up the socket that sent the quoted packet by its IPv4 address fields, and can find an IPv6 socket that never sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder (127.0.0.6) in those fields, which a remote sender can write in the quoted header, and a UDP socket bound to :: is found by port alone. The IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed caches an IPv4 route in it, which the next IPv6 transmit reads as an rt6_info, 32 bytes past the end of the rtable: BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020 Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239 A destination unreachable aborts a pending IPv6 handshake, and ipv4_sk_update_pmtu() reads a cached rt6_info as an rtab"
-    },
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-82030",
-        "GHSA-m445-3wrc-xwpj"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "cloud-identity"
-      ],
-      "cvss": 7.4,
-      "cvss_version": "3.1",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-30T19:32:40Z",
-      "id": "CVE-2026-82030",
-      "last_seen": "2026-12-30T19:32:40Z",
-      "matched_topics": [
-        "Microsoft"
-      ],
-      "modified": "2026-12-30T18:31:48Z",
-      "priority": "review",
-      "published": "2026-12-30T18:31:40Z",
+      "published": "2026-12-30T21:10:48Z",
       "security_topics": [
-        "Authentication & authorization"
+        "Denial of service"
       ],
-      "severity": "critical",
+      "severity": "high",
       "sources": [
         {
           "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-m445-3wrc-xwpj"
+          "url": "https://github.com/advisories/GHSA-rx28-c24h-x234"
         }
       ],
-      "suggested_next_step": "Identify any relevant service or identity-product versions and consult the vendor's remediation instructions.",
-      "summary": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the OAuth login endpoint POST /api/v1/oauth_login. The password login calls verifyTwoFactor() before returning an API token, but the Google, Microsoft, and Apple sign-in paths in existingOauthUser(), handleGoogleOauth(), and loginOrCreateFromSocialite() log the user in and return an API token without checking whether the account has two-factor authentication enabled. Attackers who obtain a valid sign-in token for the victim's linked Google, Microsoft, or Apple identity can log in without the one-time password and gain full access to the victim's Invoice Ninja account.",
-      "title": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the...",
-      "why_it_matters": "Invoice Ninja through 5.14.3 contains a two-factor authentication bypass vulnerability in the OAuth login endpoint POST /api/v1/oauth_login. The password login calls verifyTwoFactor() before returning an API token, but the Google, Microsoft, and Apple sign-in paths in existingOauthUser(), handleGoogleOauth(), and loginOrCreateFromSocialite() log the user in and return an API token without checking whether the account has two-factor authentication enabled. Attackers who obtain a valid sign-in token for the victim's linked Google, Microsoft, or Apple identity can log in without the one-time password and gain full access to the victim's Invoice Ninja account."
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact A peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted. ### Proof of concept ```js import http from 'node:http'; import { WebSocketServer } from 'ws'; const maxFragments = 16 * 1024; const wss = new WebSocketServer({ maxPayload: maxFragments, maxFragments, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); let pongCount = 0; ws.on('pong', function () { if (++pongCount === 500 * maxFragments) { setInterval(function () { console.log( 'ArrayBuffer memory usage (MiB): %d', Math.round(process.memoryUsage().arrayBuffers / 1048576) ); }, 1000); } }); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: ",
+      "title": "ws: Memory exhaustion DoS via retained backing buffers",
+      "why_it_matters": "### Impact A peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted. ### Proof of concept ```js import http from 'node:http'; import { WebSocketServer } from 'ws'; const maxFragments = 16 * 1024; const wss = new WebSocketServer({ maxPayload: maxFragments, maxFragments, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); let pongCount = 0; ws.on('pong', function () { if (++pongCount === 500 * maxFragments) { setInterval(function () { console.log( 'ArrayBuffer memory usage (MiB): %d', Math.round(process.memoryUsage().arrayBuffers / 1048576) ); }, 1000); } }); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: "
+    },
+    {
+      "affected": [
+        "ws"
+      ],
+      "aliases": [
+        "CVE-2026-162252",
+        "GHSA-w7p6-25gg-jppr"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-31T06:22:46Z",
+      "id": "CVE-2026-162252",
+      "last_seen": "2026-12-31T06:22:46Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-30T21:17:45Z",
+      "priority": "review",
+      "published": "2026-12-30T21:17:40Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. ### Proof of concept ```js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Extensions': 'permessage-deflate', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==', 'Sec-WebSocket-Version': 13 } }); request.on('error', console.error); request.on('upgrade', function (response, socket) { const data = Buffer.alloc(15 * 1024 * 1024, 'a'); let payload = zlib.deflateRawSync(data, { finishFlush: zlib.con",
+      "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
+      "why_it_matters": "### Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. ### Proof of concept ```js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Extensions': 'permessage-deflate', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==', 'Sec-WebSocket-Version': 13 } }); request.on('error', console.error); request.on('upgrade', function (response, socket) { const data = Buffer.alloc(15 * 1024 * 1024, 'a'); let payload = zlib.deflateRawSync(data, { finishFlush: zlib.con"
+    },
+    {
+      "affected": [
+        "ws"
+      ],
+      "aliases": [
+        "CVE-2026-162251",
+        "GHSA-25qv-j4h4-x525"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-31T06:22:46Z",
+      "id": "CVE-2026-162251",
+      "last_seen": "2026-12-31T06:22:46Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-31T00:19:37Z",
+      "priority": "review",
+      "published": "2026-12-31T00:19:33Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact The event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks (such as single-byte chunks) to be delivered reliably, though it can also be triggered over plain TCP, where it is impractical. Stalling the event loop is a denial of service. ### Proof of concept The following example runs on `localhost`, but moving the server to a public cloud provider to reproduce real-world network conditions produces the same results. ```js // server.mjs import assert from 'node:assert'; import fs from 'node:fs'; import https from 'node:https'; import { WebSocketServer } f",
+      "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "why_it_matters": "### Impact The event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks (such as single-byte chunks) to be delivered reliably, though it can also be triggered over plain TCP, where it is impractical. Stalling the event loop is a denial of service. ### Proof of concept The following example runs on `localhost`, but moving the server to a public cloud provider to reproduce real-world network conditions produces the same results. ```js // server.mjs import assert from 'node:assert'; import fs from 'node:fs'; import https from 'node:https'; import { WebSocketServer } f"
+    },
+    {
+      "affected": [
+        "ws"
+      ],
+      "aliases": [
+        "CVE-2026-162250",
+        "GHSA-8862-65x6-997w"
+      ],
+      "attention_score": 55,
+      "categories": [
+        "dependencies",
+        "infrastructure"
+      ],
+      "cvss": 7.5,
+      "cvss_version": "3.1",
+      "ecosystems": [
+        "npm"
+      ],
+      "exploited": false,
+      "exposure": "not assessed",
+      "first_seen": "2026-12-31T06:22:46Z",
+      "id": "CVE-2026-162250",
+      "last_seen": "2026-12-31T06:22:46Z",
+      "matched_topics": [
+        "npm"
+      ],
+      "modified": "2026-12-31T00:23:14Z",
+      "priority": "review",
+      "published": "2026-12-31T00:23:09Z",
+      "security_topics": [
+        "Denial of service"
+      ],
+      "severity": "high",
+      "sources": [
+        {
+          "name": "GitHub Advisory Database",
+          "url": "https://github.com/advisories/GHSA-8862-65x6-997w"
+        }
+      ],
+      "suggested_next_step": "Check whether affected package versions are present in your dependencies and review the maintainer's fix guidance.",
+      "summary": "### Impact When `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process. ### Proof of concept ```js // server.mjs import assert from 'node:assert'; import http from 'node:http'; import process from 'node:process'; import { WebSocketServer } from 'ws'; const maxPayload = 1024 * 1024; // 1 MiB limit. const wss = new WebSocketServer({ maxPayload, noServer: true, perMessageDeflate: true }); const server = http.createServer(); server.on('upgrade', function (request, socket, head) { wss.handleUpgrade(request, socket, head, function (ws) { const expectedFrameBytes = Number( new URL(`ws://localhost${request.url}`).searchParams.get('length') ); l",
+      "title": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "why_it_matters": "### Impact When `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process. ### Proof of concept ```js // server.mjs import assert from 'node:assert'; import http from 'node:http'; import process from 'node:process'; import { WebSocketServer } from 'ws'; const maxPayload = 1024 * 1024; // 1 MiB limit. const wss = new WebSocketServer({ maxPayload, noServer: true, perMessageDeflate: true }); const server = http.createServer(); server.on('upgrade', function (request, socket, head) { wss.handleUpgrade(request, socket, head, function (ws) { const expectedFrameBytes = Number( new URL(`ws://localhost${request.url}`).searchParams.get('length') ); l"
     }
   ],
-  "generated_at": "2026-12-30T19:32:40Z",
+  "generated_at": "2026-12-31T06:22:46Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
