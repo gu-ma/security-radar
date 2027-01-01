@@ -1,44 +1,6 @@
 {
-  "alerts": [
-    {
-      "affected": [],
-      "aliases": [
-        "CVE-2026-162918",
-        "GHSA-8v62-6wcm-w2qm"
-      ],
-      "attention_score": 75,
-      "categories": [
-        "containers"
-      ],
-      "cvss": null,
-      "cvss_version": "",
-      "ecosystems": [],
-      "exploited": false,
-      "exposure": "not assessed",
-      "first_seen": "2026-12-31T19:51:32Z",
-      "id": "CVE-2026-162918",
-      "last_seen": "2026-12-31T19:51:32Z",
-      "matched_topics": [
-        "Docker"
-      ],
-      "modified": "2026-12-31T06:30:39Z",
-      "priority": "review",
-      "published": "2026-12-31T06:30:37Z",
-      "security_topics": [],
-      "severity": "critical",
-      "sources": [
-        {
-          "name": "GitHub Advisory Database",
-          "url": "https://github.com/advisories/GHSA-8v62-6wcm-w2qm"
-        }
-      ],
-      "suggested_next_step": "Check affected registry or container software versions against the vendor advisory and its recommended mitigations.",
-      "summary": "OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright/artisan, /playwright/query, /playwright/select and /playwright/user) without any authentication or authorization check. The controller only verifies that ENVIRONMENT is \"development\" or \"testing\" (or that demo mode is enabled), so any remote unauthenticated attacker who can reach an instance running in such a configuration - which includes the project's Docker deployment, where CI_ENV is set to development - can invoke arbitrary Laravel Artisan commands and execute arbitrary SQL statements, including writes, against the application database. This permits disclosure and modification of all stored data (for example, user password hashes, the application key, SMTP credentials, and third-party API tokens) and execution of destructive commands such as migrate:fresh or db:wipe, resulting in a complete ",
-      "title": "OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright...",
-      "why_it_matters": "OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright/artisan, /playwright/query, /playwright/select and /playwright/user) without any authentication or authorization check. The controller only verifies that ENVIRONMENT is \"development\" or \"testing\" (or that demo mode is enabled), so any remote unauthenticated attacker who can reach an instance running in such a configuration - which includes the project's Docker deployment, where CI_ENV is set to development - can invoke arbitrary Laravel Artisan commands and execute arbitrary SQL statements, including writes, against the application database. This permits disclosure and modification of all stored data (for example, user password hashes, the application key, SMTP credentials, and third-party API tokens) and execution of destructive commands such as migrate:fresh or db:wipe, resulting in a complete "
-    }
-  ],
-  "generated_at": "2026-12-31T19:51:32Z",
+  "alerts": [],
+  "generated_at": "2027-01-01T06:56:24Z",
   "initial_baseline": false,
   "note": "Newly published watchlist matches only; older updated advisories stay in the archive. Local exposure is not assessed."
 }
