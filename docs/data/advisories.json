@@ -26,7 +26,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-161211",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Docker",
       "npm"
@@ -787,7 +787,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-29T19:58:15Z",
     "id": "CVE-2026-149358",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T12:30:28Z",
     "priority": "information",
@@ -829,7 +829,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-28T22:28:44Z",
     "id": "CVE-2026-160777",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T18:30:23Z",
     "priority": "information",
@@ -879,7 +879,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-11T05:53:36Z",
     "id": "CVE-2026-94182",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T05:19:38.693",
     "priority": "information",
@@ -927,7 +927,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-29T07:08:06Z",
     "id": "CVE-2026-160619",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T05:19:36.863",
     "priority": "information",
@@ -976,7 +976,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-15T10:04:51Z",
     "id": "CVE-2026-13403",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T05:19:36.080",
     "priority": "information",
@@ -1023,7 +1023,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-15T10:04:51Z",
     "id": "CVE-2026-107105",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T05:19:35.630",
     "priority": "information",
@@ -1072,7 +1072,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-15T10:04:51Z",
     "id": "CVE-2026-107101",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T05:19:34.173",
     "priority": "information",
@@ -4185,7 +4185,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162738",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Quay"
     ],
@@ -5028,7 +5028,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-149566",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T00:00:00Z",
     "priority": "information",
@@ -5067,7 +5067,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-160616",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T00:00:00Z",
     "priority": "information",
@@ -5106,7 +5106,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-160618",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T00:00:00Z",
     "priority": "information",
@@ -7113,7 +7113,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-17T17:55:35Z",
     "id": "CVE-2026-133386",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Microsoft"
     ],
@@ -7192,7 +7192,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161290",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Node.js",
       "npm"
@@ -7239,7 +7239,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161288",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Node.js",
       "npm"
@@ -7286,7 +7286,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-64824",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Docker",
       "Python"
@@ -7365,7 +7365,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-157840",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Linux"
     ],
@@ -7406,7 +7406,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-157741",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Linux"
     ],
@@ -23383,7 +23383,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-155758",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23425,7 +23425,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162250",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23469,7 +23469,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162251",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23512,7 +23512,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162252",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23555,7 +23555,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162253",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23598,7 +23598,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162278",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23639,7 +23639,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-55968",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Node.js",
       "npm"
@@ -23681,7 +23681,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-63720",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Python"
     ],
@@ -23725,7 +23725,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-56624",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "OpenSSH"
     ],
@@ -23766,7 +23766,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-30933",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "Docker"
     ],
@@ -23810,7 +23810,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-54609",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23855,7 +23855,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-162103",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23897,7 +23897,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-159083",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23941,7 +23941,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161284",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -23983,7 +23983,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161286",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24024,7 +24024,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161287",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24068,7 +24068,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-162118",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24113,7 +24113,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161198",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24154,7 +24154,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-161196",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24197,7 +24197,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-162110",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -24241,7 +24241,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-162142",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [
       "npm"
     ],
@@ -38368,6 +38368,161 @@
   {
     "affected": [],
     "aliases": [
+      "CVE-2025-70293",
+      "GHSA-jgm9-xpcw-hqh9"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2027-01-02T06:17:15Z",
+    "id": "CVE-2025-70293",
+    "last_seen": "2027-01-02T06:17:15Z",
+    "matched_topics": [],
+    "modified": "2027-01-02T00:31:31Z",
+    "priority": "information",
+    "published": "2026-08-26T21:31:42Z",
+    "security_topics": [
+      "Remote code execution",
+      "Denial of service"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-jgm9-xpcw-hqh9"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability exists in function ext4fs_get_bgdtable, the size calculation can lead to under allocation and this underallocated buffer will be used in memcpy() which could lead to arbitrary code execution, a denial of service, or other unspecified impacts.",
+    "title": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability exists...",
+    "why_it_matters": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability exists in function ext4fs_get_bgdtable, the size calculation can lead to under allocation and this underallocated buffer will be used in memcpy() which could lead to arbitrary code execution, a denial of service, or other unspecified impacts."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2025-70290",
+      "GHSA-j2xx-grh4-4p3q"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2027-01-02T06:17:15Z",
+    "id": "CVE-2025-70290",
+    "last_seen": "2027-01-02T06:17:15Z",
+    "matched_topics": [],
+    "modified": "2027-01-02T00:31:30Z",
+    "priority": "information",
+    "published": "2026-08-26T21:31:42Z",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-j2xx-grh4-4p3q"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability in the ZFS filesystem support can be triggered by malformed on-disk metadata. The issue may result in incorrect memory allocation followed by out-of-bounds memory access, potentially leading to a crash or arbitrary code execution during the boot process.",
+    "title": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability in the...",
+    "why_it_matters": "An issue was discovered in Denx U-Boot before 2026.04. An integer overflow vulnerability in the ZFS filesystem support can be triggered by malformed on-disk metadata. The issue may result in incorrect memory allocation followed by out-of-bounds memory access, potentially leading to a crash or arbitrary code execution during the boot process."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-163802",
+      "GHSA-p563-pq56-fvjc"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "unclassified"
+    ],
+    "cvss": 10.0,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2027-01-02T06:17:15Z",
+    "id": "CVE-2026-163802",
+    "last_seen": "2027-01-02T06:17:15Z",
+    "matched_topics": [],
+    "modified": "2027-01-02T00:30:36Z",
+    "priority": "information",
+    "published": "2027-01-01T22:19:47.653",
+    "security_topics": [
+      "Remote code execution"
+    ],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-p563-pq56-fvjc"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163802"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function websKernalParameter of the file /bin/alphapd. Such manipulation of the argument Currenttime leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used.",
+    "title": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function...",
+    "why_it_matters": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function websKernalParameter of the file /bin/alphapd. Such manipulation of the argument Currenttime leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used."
+  },
+  {
+    "affected": [],
+    "aliases": [
+      "CVE-2026-156503",
+      "GHSA-wwf6-2456-rjmv"
+    ],
+    "attention_score": 45,
+    "categories": [
+      "applications"
+    ],
+    "cvss": 9.8,
+    "cvss_version": "3.1",
+    "ecosystems": [],
+    "exploited": false,
+    "exposure": "not assessed",
+    "first_seen": "2027-01-02T06:17:15Z",
+    "id": "CVE-2026-156503",
+    "last_seen": "2027-01-02T06:17:15Z",
+    "matched_topics": [],
+    "modified": "2027-01-01T21:30:33Z",
+    "priority": "information",
+    "published": "2027-01-01T20:18:34.843",
+    "security_topics": [],
+    "severity": "critical",
+    "sources": [
+      {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-wwf6-2456-rjmv"
+      },
+      {
+        "name": "NIST NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156503"
+      }
+    ],
+    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
+    "summary": "The TranslatePress – Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'language' parameter of trp-ajax.php. This is due to password reset emails being stored in the translation dictionary when the wp-login.php check in the wp_mail_filter function is evaded, and to an SQL comment injection that exposes every dictionary row. This makes it possible for unauthenticated attackers to extract the password reset link of any user, including administrators, with the plaintext reset key and login name, and use it to set a new password and take over the account. This affects sites on Apache servers with the default wp-config.php layout and at least one translation language configured.",
+    "title": "The TranslatePress – Translate Multilingual sites with AI Translation plugin for WordPress is...",
+    "why_it_matters": "The TranslatePress – Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.4.3 via the 'language' parameter of trp-ajax.php. This is due to password reset emails being stored in the translation dictionary when the wp-login.php check in the wp_mail_filter function is evaded, and to an SQL comment injection that exposes every dictionary row. This makes it possible for unauthenticated attackers to extract the password reset link of any user, including administrators, with the plaintext reset key and login name, and use it to set a new password and take over the account. This affects sites on Apache servers with the default wp-config.php layout and at least one translation language configured."
+  },
+  {
+    "affected": [],
+    "aliases": [
       "CVE-2027-26760",
       "GHSA-mwm6-q87c-cv66"
     ],
@@ -38382,7 +38537,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2027-26760",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:56Z",
     "priority": "information",
@@ -38421,7 +38576,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2027-26759",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:51Z",
     "priority": "information",
@@ -38456,7 +38611,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163975",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:50Z",
     "priority": "information",
@@ -38497,7 +38652,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163973",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:50Z",
     "priority": "information",
@@ -38539,7 +38694,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163962",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:44Z",
     "priority": "information",
@@ -38574,7 +38729,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2027-26730",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:44Z",
     "priority": "information",
@@ -38613,7 +38768,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2027-26756",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:40Z",
     "priority": "information",
@@ -38652,7 +38807,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163937",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T18:30:39Z",
     "priority": "information",
@@ -38687,7 +38842,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163905",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T15:30:54Z",
     "priority": "information",
@@ -38726,7 +38881,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-163891",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T15:30:54Z",
     "priority": "information",
@@ -38763,7 +38918,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-160013",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T15:30:40Z",
     "priority": "information",
@@ -38800,7 +38955,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T19:52:44Z",
     "id": "CVE-2026-156884",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T09:30:33Z",
     "priority": "information",
@@ -38835,7 +38990,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T06:56:24Z",
     "id": "CVE-2026-163768",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T03:31:27Z",
     "priority": "information",
@@ -38874,7 +39029,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T06:56:24Z",
     "id": "CVE-2026-163740",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T03:31:16Z",
     "priority": "information",
@@ -38915,7 +39070,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T06:56:24Z",
     "id": "CVE-2026-163741",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T03:31:16Z",
     "priority": "information",
@@ -38954,7 +39109,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T06:56:24Z",
     "id": "CVE-2026-162960",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T00:30:34Z",
     "priority": "information",
@@ -38995,7 +39150,7 @@
     "exposure": "not assessed",
     "first_seen": "2027-01-01T06:56:24Z",
     "id": "CVE-2026-163684",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2027-01-01T00:30:29Z",
     "priority": "information",
@@ -39065,7 +39220,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163630",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T21:30:46Z",
     "priority": "information",
@@ -39213,7 +39368,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163527",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:31:03Z",
     "priority": "information",
@@ -39252,7 +39407,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163495",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:30:53Z",
     "priority": "information",
@@ -39293,7 +39448,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163474",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:30:48Z",
     "priority": "information",
@@ -39332,7 +39487,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163473",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:30:43Z",
     "priority": "information",
@@ -39371,7 +39526,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163465",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:30:43Z",
     "priority": "information",
@@ -39410,7 +39565,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-163464",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T15:30:37Z",
     "priority": "information",
@@ -39492,7 +39647,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-162739",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T09:31:38Z",
     "priority": "information",
@@ -39533,7 +39688,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T19:51:32Z",
     "id": "CVE-2026-162740",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T09:31:34Z",
     "priority": "information",
@@ -40236,7 +40391,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162635",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T06:30:48Z",
     "priority": "information",
@@ -40345,7 +40500,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162911",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T06:30:42Z",
     "priority": "information",
@@ -40384,7 +40539,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162910",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T06:30:42Z",
     "priority": "information",
@@ -40497,7 +40652,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162896",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:31:01Z",
     "priority": "information",
@@ -40538,7 +40693,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162891",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:31:01Z",
     "priority": "information",
@@ -40649,7 +40804,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162879",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:30:54Z",
     "priority": "information",
@@ -40690,7 +40845,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2022-51038",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:30:53Z",
     "priority": "information",
@@ -40732,7 +40887,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162826",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:30:43Z",
     "priority": "information",
@@ -40775,7 +40930,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162819",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T03:30:39Z",
     "priority": "information",
@@ -40889,7 +41044,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-16T05:57:17Z",
     "id": "CVE-2026-127227",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T00:17:09Z",
     "priority": "information",
@@ -40934,7 +41089,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-59638",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-31T00:11:53Z",
     "priority": "information",
@@ -40974,7 +41129,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-15978",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:44:43Z",
     "priority": "information",
@@ -41682,7 +41837,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162279",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:23:39Z",
     "priority": "information",
@@ -41721,7 +41876,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-162280",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:22:47Z",
     "priority": "information",
@@ -41761,7 +41916,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-52680",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:22:21Z",
     "priority": "information",
@@ -41800,7 +41955,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-28812",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:19:34Z",
     "priority": "information",
@@ -41863,7 +42018,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-11-15T18:51:54Z",
     "id": "CVE-2026-109618",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:18:14.203",
     "priority": "information",
@@ -41904,7 +42059,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2024-3596",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T21:18:08.230",
     "priority": "information",
@@ -41943,7 +42098,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-18236",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T20:30:41Z",
     "priority": "information",
@@ -41983,7 +42138,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-59243",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T20:29:45Z",
     "priority": "information",
@@ -42022,7 +42177,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-66713",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T20:26:25Z",
     "priority": "information",
@@ -42063,7 +42218,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "CVE-2026-15704",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T19:58:20Z",
     "priority": "information",
@@ -42103,7 +42258,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-31T06:22:46Z",
     "id": "GHSA-3q93-h5p2-5mx8",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T19:57:19Z",
     "priority": "information",
@@ -42144,7 +42299,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-64625",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T19:18:33Z",
     "priority": "information",
@@ -42184,7 +42339,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "GHSA-9h6c-phqv-934p",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T19:16:48Z",
     "priority": "information",
@@ -42436,7 +42591,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-162577",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T18:31:33Z",
     "priority": "information",
@@ -42477,7 +42632,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-162574",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T18:31:28Z",
     "priority": "information",
@@ -42586,7 +42741,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-162566",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T18:31:26Z",
     "priority": "information",
@@ -42668,7 +42823,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-41327",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T18:08:35Z",
     "priority": "information",
@@ -42708,7 +42863,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-64609",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T17:56:52Z",
     "priority": "information",
@@ -42748,7 +42903,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-64606",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T17:46:42Z",
     "priority": "information",
@@ -43504,7 +43659,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T19:32:40Z",
     "id": "CVE-2026-162122",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T12:30:40Z",
     "priority": "information",
@@ -45131,7 +45286,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-53405",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T00:12:55Z",
     "priority": "information",
@@ -45170,7 +45325,7 @@
     "exposure": "not assessed",
     "first_seen": "2026-12-30T06:28:42Z",
     "id": "CVE-2026-57308",
-    "last_seen": "2027-01-01T19:52:44Z",
+    "last_seen": "2027-01-02T06:17:15Z",
     "matched_topics": [],
     "modified": "2026-12-30T00:11:54Z",
     "priority": "information",
@@ -96994,151 +97149,5 @@
     "summary": "WWBN AVideo before 29.9.0 contains an authentication bypass vulnerability in the LoginWordPress plugin that allows unauthenticated attackers to log in as any account by matching usernames on the configured WordPress site. Attackers holding a WordPress account with the victim's username can POST credentials to login.json.php to take over AVideo accounts, including administrators.",
     "title": "WWBN AVideo before 29.9.0 contains an authentication bypass vulnerability in the LoginWordPress...",
     "why_it_matters": "WWBN AVideo before 29.9.0 contains an authentication bypass vulnerability in the LoginWordPress plugin that allows unauthenticated attackers to log in as any account by matching usernames on the configured WordPress site. Attackers holding a WordPress account with the victim's username can POST credentials to login.json.php to take over AVideo accounts, including administrators."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-145040",
-      "GHSA-fw7v-jc4x-5774"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.8,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-05T07:47:23Z",
-    "id": "CVE-2026-145040",
-    "last_seen": "2026-12-07T08:12:58Z",
-    "matched_topics": [],
-    "modified": "2026-12-04T18:32:48Z",
-    "priority": "information",
-    "published": "2026-12-04T17:19:29.580",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-fw7v-jc4x-5774"
-      },
-      {
-        "name": "NIST NVD",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145040"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "WWBN AVideo before 29.9.0 contains a blind sql injection vulnerability that allows unauthenticated attackers to infer database contents by supplying unsafe sort keys to the public video listing ORDER BY clause. Attackers can extract users.recoverPass password reset tokens to take over any account with a publicly listed video, including administrators.",
-    "title": "WWBN AVideo before 29.9.0 contains a blind sql injection vulnerability that allows...",
-    "why_it_matters": "WWBN AVideo before 29.9.0 contains a blind sql injection vulnerability that allows unauthenticated attackers to infer database contents by supplying unsafe sort keys to the public video listing ORDER BY clause. Attackers can extract users.recoverPass password reset tokens to take over any account with a publicly listed video, including administrators."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-145038",
-      "GHSA-j553-w9gf-528v"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 8.3,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-05T07:47:23Z",
-    "id": "CVE-2026-145038",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [],
-    "modified": "2026-12-04T18:32:47Z",
-    "priority": "information",
-    "published": "2026-12-04T18:32:41Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-j553-w9gf-528v"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "SiYuan 3.8.8-alpha.4 before 3.8.11 contains a stored cross-site scripting vulnerability because the unused asset cleanup dialog for encrypted notebooks does not treat imported asset names as plain text. Attackers can supply a notebook archive with crafted asset names that execute script in the SiYuan interface when a victim imports it and opens the cleanup dialog, putting desktop files at risk.",
-    "title": "SiYuan 3.8.8-alpha.4 before 3.8.11 contains a stored cross-site scripting vulnerability because...",
-    "why_it_matters": "SiYuan 3.8.8-alpha.4 before 3.8.11 contains a stored cross-site scripting vulnerability because the unused asset cleanup dialog for encrypted notebooks does not treat imported asset names as plain text. Attackers can supply a notebook archive with crafted asset names that execute script in the SiYuan interface when a victim imports it and opens the cleanup dialog, putting desktop files at risk."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-145025",
-      "GHSA-j929-6v5w-2r4m"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.6,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-05T07:47:23Z",
-    "id": "CVE-2026-145025",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [],
-    "modified": "2026-12-04T18:32:47Z",
-    "priority": "information",
-    "published": "2026-12-04T18:32:40Z",
-    "security_topics": [
-      "Authentication & authorization"
-    ],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-j929-6v5w-2r4m"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "Grav API plugin before 1.1.21 validates the client-supplied admin_base_url or Origin header with PHP parse_url() but places the raw string in password reset links, so a backslash-containing URL passes the host check while browsers resolve it to an attacker host. An unauthenticated attacker who knows a user's email address can request a reset via /api/v1/auth/forgot-password, and when the victim clicks the genuine emailed link the reset token is sent to the attacker, enabling account takeover including super-admins.",
-    "title": "Grav API plugin before 1.1.21 validates the client-supplied admin_base_url or Origin header with...",
-    "why_it_matters": "Grav API plugin before 1.1.21 validates the client-supplied admin_base_url or Origin header with PHP parse_url() but places the raw string in password reset links, so a backslash-containing URL passes the host check while browsers resolve it to an attacker host. An unauthenticated attacker who knows a user's email address can request a reset via /api/v1/auth/forgot-password, and when the victim clicks the genuine emailed link the reset token is sent to the attacker, enabling account takeover including super-admins."
-  },
-  {
-    "affected": [],
-    "aliases": [
-      "CVE-2026-145039",
-      "GHSA-wjvj-5wgq-gf25"
-    ],
-    "attention_score": 45,
-    "categories": [
-      "unclassified"
-    ],
-    "cvss": 9.0,
-    "cvss_version": "3.1",
-    "ecosystems": [],
-    "exploited": false,
-    "exposure": "not assessed",
-    "first_seen": "2026-12-05T07:47:23Z",
-    "id": "CVE-2026-145039",
-    "last_seen": "2026-12-05T20:30:04Z",
-    "matched_topics": [],
-    "modified": "2026-12-04T18:32:42Z",
-    "priority": "information",
-    "published": "2026-12-04T18:32:41Z",
-    "security_topics": [],
-    "severity": "critical",
-    "sources": [
-      {
-        "name": "GitHub Advisory Database",
-        "url": "https://github.com/advisories/GHSA-wjvj-5wgq-gf25"
-      }
-    ],
-    "suggested_next_step": "Check whether the named product and affected versions are in use; follow the original vendor's remediation guidance.",
-    "summary": "SiYuan before 3.8.11 contains a stored cross-site scripting vulnerability in the protyle asset picker's renderAssetList, which inserts unescaped asset filenames via innerHTML. Attackers can supply a .sy.zip import with a malicious filename that runs script when the victim opens the asset picker, reaching Node APIs for code execution.",
-    "title": "SiYuan before 3.8.11 contains a stored cross-site scripting vulnerability in the protyle asset...",
-    "why_it_matters": "SiYuan before 3.8.11 contains a stored cross-site scripting vulnerability in the protyle asset picker's renderAssetList, which inserts unescaped asset filenames via innerHTML. Attackers can supply a .sy.zip import with a malicious filename that runs script when the victim opens the asset picker, reaching Node APIs for code execution."
   }
 ]
